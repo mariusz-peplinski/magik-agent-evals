@@ -1,0 +1,218 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..a8d5797 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,7 +1,10 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Settings, defaultSettings, type SettingsValues } from './Settings';
+ 
+ export function App() {
++  const [view, setView] = useState<'run' | 'settings'>('run');
++  const [settings, setSettings] = useState<SettingsValues>(defaultSettings);
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+ 
+@@ -14,17 +17,33 @@ export function App() {
+   }
+ 
+   return (
+-    <main className="app">
++    <main className="app" data-density={settings.density}>
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+-        <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
+-          <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
+-        </Menu>
++        <div className="app__actions">
++          <Button
++            variant="ghost"
++            onClick={() => setView('settings')}
++            aria-pressed={view === 'settings'}
++          >
++            Settings
++          </Button>
++          <Menu label="Actions" listLabel="Run actions">
++            <MenuItem>Duplicate</MenuItem>
++            <MenuItem>Copy link</MenuItem>
++            <MenuSeparator />
++            <MenuItem danger>Delete run</MenuItem>
++          </Menu>
++        </div>
+       </header>
+ 
++      {view === 'settings' ? (
++        <Settings
++          saved={settings}
++          onSave={setSettings}
++          onCancel={() => setView('run')}
++        />
++      ) : (
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+@@ -44,6 +63,7 @@ export function App() {
+           </Button>
+         </div>
+       </section>
++      )}
+     </main>
+   );
+ }
+diff --git a/src/Settings.tsx b/src/Settings.tsx
+new file mode 100644
+index 0000000..459f2db
+--- /dev/null
++++ b/src/Settings.tsx
+@@ -0,0 +1,127 @@
++import { useState, type FormEvent } from 'react';
++import {
++  Alert,
++  Button,
++  Field,
++  Input,
++  Segment,
++  SegmentedControl,
++  Select,
++  Switch,
++} from 'magik-design-system/react';
++
++export type Density = 'compact' | 'comfortable';
++export type Language = 'en' | 'pl' | 'de';
++
++export interface SettingsValues {
++  displayName: string;
++  email: string;
++  language: Language;
++  density: Density;
++  emailOnFinish: boolean;
++}
++
++export const defaultSettings: SettingsValues = {
++  displayName: '',
++  email: '',
++  language: 'en',
++  density: 'comfortable',
++  emailOnFinish: false,
++};
++
++interface SettingsProps {
++  saved: SettingsValues;
++  onSave: (values: SettingsValues) => void;
++  onCancel: () => void;
++}
++
++export function Settings({ saved, onSave, onCancel }: SettingsProps) {
++  const [values, setValues] = useState<SettingsValues>(saved);
++  const [nameError, setNameError] = useState(false);
++  const [confirmed, setConfirmed] = useState(false);
++
++  function update<K extends keyof SettingsValues>(key: K, value: SettingsValues[K]) {
++    setValues((v) => ({ ...v, [key]: value }));
++    setConfirmed(false);
++    if (key === 'displayName') setNameError(false);
++  }
++
++  function submit(e: FormEvent) {
++    e.preventDefault();
++    if (!values.displayName.trim()) {
++      setNameError(true);
++      setConfirmed(false);
++      return;
++    }
++    onSave({ ...values, displayName: values.displayName.trim() });
++    setConfirmed(true);
++  }
++
++  return (
++    <form className="settings" onSubmit={submit} noValidate>
++      <h2 className="settings__title">Settings</h2>
++
++      {confirmed && <Alert tone="ok">Settings saved.</Alert>}
++
++      <Field
++        label="Display name"
++        error={nameError ? 'Error: enter a display name' : undefined}
++      >
++        <Input
++          value={values.displayName}
++          onChange={(e) => update('displayName', e.target.value)}
++          autoComplete="name"
++          required
++          aria-required="true"
++        />
++      </Field>
++
++      <Field label="Email">
++        <Input
++          type="email"
++          value={values.email}
++          onChange={(e) => update('email', e.target.value)}
++          autoComplete="email"
++        />
++      </Field>
++
++      <Field label="Language">
++        <Select
++          value={values.language}
++          onChange={(e) => update('language', e.target.value as Language)}
++        >
++          <option value="en">English</option>
++          <option value="pl">Polish</option>
++          <option value="de">German</option>
++        </Select>
++      </Field>
++
++      <div className="settings__group">
++        <SegmentedControl
++          label="Density"
++          value={values.density}
++          onValueChange={(v) => update('density', v as Density)}
++        >
++          <Segment value="compact">Compact</Segment>
++          <Segment value="comfortable">Comfortable</Segment>
++        </SegmentedControl>
++      </div>
++
++      <Switch
++        checked={values.emailOnFinish}
++        onChange={(e) => update('emailOnFinish', e.target.checked)}
++      >
++        Email me when a run finishes
++      </Switch>
++
++      <div className="app__actions">
++        <Button type="submit" variant="primary">
++          Save
++        </Button>
++        <Button type="button" variant="ghost" onClick={onCancel}>
++          Cancel
++        </Button>
++      </div>
++    </form>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..185ee20 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,16 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.settings {
++  display: grid;
++  gap: var(--mg-space-4);
++}
++.settings__title {
++  margin: 0;
++  font: inherit;
++  font-weight: 600;
++}
++.app[data-density='compact'] .settings,
++.app[data-density='compact'] .app__body {
++  gap: var(--mg-space-2);
++}

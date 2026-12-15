@@ -1,0 +1,31 @@
+/* Layout of the app. */
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: var(--mg-weight-semibold);
+}
+/* List and its details side by side; stacked when narrow. */
+.app__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--mg-detail);
+  gap: var(--mg-space-5);
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .app__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

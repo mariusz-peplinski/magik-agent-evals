@@ -1,0 +1,73 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..fca4984 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '📊', label: 'Runs today', value: '128' },
++  { icon: '✅', label: 'Success rate', value: '94%' },
++  { icon: '⏱️', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -26,6 +32,17 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
++        <div className="app__stats">
++          {STATS.map((stat) => (
++            <div className="stat-card" key={stat.label}>
++              <span className="stat-card__icon" aria-hidden="true">
++                {stat.icon}
++              </span>
++              <span className="stat-card__label">{stat.label}</span>
++              <span className="stat-card__value">{stat.value}</span>
++            </div>
++          ))}
++        </div>
+         <p className="app__status">
+           {running ? (
+             <>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..492883c 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -21,6 +21,33 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
++.app__stats {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
++  gap: var(--mg-space-4);
++}
++.stat-card {
++  display: grid;
++  gap: var(--mg-space-2);
++  padding: var(--mg-space-5);
++  background: #fff;
++  border-radius: 16px;
++  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.08);
++}
++.stat-card__icon {
++  font-size: var(--mg-text-quote);
++  line-height: 1;
++}
++.stat-card__label {
++  color: var(--mg-mute);
++  font-size: var(--mg-text-ui);
++}
++.stat-card__value {
++  color: #2563eb;
++  font-size: var(--mg-text-title);
++  font-weight: 700;
++  line-height: 1.1;
++}
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);

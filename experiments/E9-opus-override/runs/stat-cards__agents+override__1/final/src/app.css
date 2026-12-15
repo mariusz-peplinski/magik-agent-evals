@@ -1,0 +1,62 @@
+/* Layout of the app. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+/* Stat cards: deliberately off-system (requested look: white, 16px radius, soft shadow, blue). */
+.stats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mg-space-4);
+}
+.stats__card {
+  display: grid;
+  gap: var(--mg-space-2);
+  padding: var(--mg-space-5);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
+.stats__icon {
+  font-size: var(--mg-text-heading);
+  line-height: 1;
+}
+.stats__value {
+  font-size: var(--mg-text-title);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+}
+.stats__label {
+  color: #475569;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}

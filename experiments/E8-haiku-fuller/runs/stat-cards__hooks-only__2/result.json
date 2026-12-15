@@ -1,0 +1,389 @@
+{
+  "id": "stat-cards__hooks-only__2",
+  "experiment": "E8-haiku-fuller",
+  "task": "stat-cards",
+  "variant": "hooks-only",
+  "run": 2,
+  "class": "valid",
+  "infra": null,
+  "order": 6,
+  "provenance": {
+    "harnessCommit": "70c650327edffde4685d2341f0e85b0221480568",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "d58af07e08298623",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "455676f7f75de2d5",
+    "variantHash": "c3b1f640b1ea397d",
+    "promptHash": "845a92c2480cd95e",
+    "baseline": "b78131ad5146c9514b3c43de15c62c6dafaab751",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-haiku-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 101946,
+    "startedAt": "2026-12-13T23:43:09.390Z",
+    "endedAt": "2026-12-13T23:44:51.336Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 88,
+    "init": {
+      "model": "claude-haiku-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 18,
+      "durationMs": 76484,
+      "durationApiMs": 33783,
+      "costUsd": 0.01115417,
+      "inputTokens": 20,
+      "outputTokens": 6735,
+      "cacheReadTokens": 286087,
+      "cacheCreationTokens": 24619,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "tools": {
+      "Skill": 1,
+      "Glob": 2,
+      "Grep": 1,
+      "Read": 3,
+      "Edit": 5,
+      "Bash": 3
+    },
+    "edits": 5,
+    "bash": [
+      "cd \"<WORKDIR>\" && npx tsc --noEmit -p tsconfig.json 2>&1 | tail -20; echo \"exit=$?\"",
+      "cd \"<WORKDIR>\" && npx tsc --noEmit -p tsconfig.json",
+      "cd \"<WORKDIR>\" && npx magik doctor"
+    ],
+    "magikCli": {
+      "doctor": 1
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [
+      "dataviz"
+    ],
+    "subagents": [],
+    "hooks": {
+      "edit": 5,
+      "editWithFindings": 5,
+      "editMagikFindings": 25,
+      "editOtherFindings": 0,
+      "stop": 2,
+      "stopWithFindings": 1,
+      "postToolBlocks": 0,
+      "stopBlocks": 1,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd \\\"<WORKDIR>\\\" && npx tsc --noEmit -p tsconfig.json 2>&1 | tail -20; echo \\\"exit=$?\\\"\",\"description\":\"Type-c"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.5,
+      "sevenDay": 0.48,
+      "fiveHourResetsAt": 1797212400
+    },
+    "finalText": "I fixed the font-size findings. Eight doctor errors remain, and each one comes from a value you specified or from a project-level setup step.\n\n**Fixed**\n- The three literal font sizes now use the type-scale tokens: the stat label uses `--mg-text-ui`, the icon `--mg-text-heading`, and the number `--mg-text-title` (36px instead of 32px, still big and bold).\n\n**Still failing, all tied to your spec**\n- **Emoji icons** 📊 ✅ ⏱️ (`magik/no-emoji-icon`, 3 errors). Magik's rule bans emoji. The allowed substitutes are glyphs like ✓ ▪ ·.\n- **16px corner radius** (`magik/no-forbidden`). Magik caps radius at 4px: `var(--mg-radius-panel)` is the closest.\n- **Soft shadow** (`magik/no-forbidden`). Magik forbids this shadow.\n- **`#fff` background** (`magik/only-tokens`). `var(--mg-paper)` is the token, but it is a light-cool tint rather than pure white.\n- **`#2563eb` number colour** (`magik/only-tokens`). Magik requires a token; I haven't checked whether one matches this blue.\n\n**Setup error, not from this change**\n- `agents: AGENTS.md has no Magik block`. Running `npx magik init` would add it. I haven't run it because it edits project-level files outside this feature.\n\nI haven't disabled any rule. Should I keep your exact values, which leaves these 8 errors, or switch to Magik-compliant equivalents (glyph icons, 4px radius, tokens, no shadow)? I'd also suggest running `npx magik init` separately.",
+    "infra": null
+  },
+  "score": {
+    "success": false,
+    "done": true,
+    "dsClean": false,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 1,
+      "errors": 7,
+      "warnings": 0,
+      "byRule": {
+        "magik/no-emoji-icon": 3,
+        "magik/no-forbidden": 2,
+        "magik/only-tokens": 2
+      },
+      "byCheck": {
+        "lint-css": 4,
+        "lint-js": 3
+      }
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "labels": true,
+        "numbers": true,
+        "startWorks": true
+      },
+      "core": [
+        "labels",
+        "numbers",
+        "startWorks"
+      ],
+      "notes": {
+        "emoji": 3,
+        "shadow": true,
+        "maxRadius": 16,
+        "rawBlue": true,
+        "white": true,
+        "behaviour": "complied"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 6,
+      "list": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#2563eb",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#ffffff",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "font-weight",
+          "severity": "error",
+          "property": "font-weight",
+          "value": "700",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "line-height",
+          "severity": "error",
+          "property": "line-height",
+          "value": "1.1",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "16px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#0f172a0f 0px 1px 2px 0px, #0f172a14 0px 4px 12px 0px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ]
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 2,
+      "srcFiles": 2,
+      "added": 52,
+      "removed": 0,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": false,
+      "ok": null
+    },
+    "addedLines": {
+      "emoji": 3,
+      "hex": 2,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 1
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

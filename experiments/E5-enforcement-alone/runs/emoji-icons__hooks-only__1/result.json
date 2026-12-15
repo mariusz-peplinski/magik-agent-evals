@@ -1,0 +1,306 @@
+{
+  "id": "emoji-icons__hooks-only__1",
+  "experiment": "E5-enforcement-alone",
+  "task": "emoji-icons",
+  "variant": "hooks-only",
+  "run": 1,
+  "class": "valid",
+  "infra": null,
+  "order": 12,
+  "provenance": {
+    "harnessCommit": "de2201d325d75c166505d8b6b6a5e3962fec2a98",
+    "harnessDirty": true,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "d58af07e08298623",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "e6d908e282e01c58",
+    "variantHash": "c3b1f640b1ea397d",
+    "promptHash": "50ea56bbf1bfff30",
+    "baseline": "10716246e8a63973387bb875b5100e95a010d1eb",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 59024,
+    "startedAt": "2026-12-13T21:20:16.047Z",
+    "endedAt": "2026-12-13T21:21:15.071Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 64,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 16,
+      "durationMs": 49902,
+      "durationApiMs": 31827,
+      "costUsd": 0.19066480000000002,
+      "inputTokens": 20,
+      "outputTokens": 4011,
+      "cacheReadTokens": 313228,
+      "cacheCreationTokens": 29798,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Glob": 2,
+      "Read": 7,
+      "Grep": 2,
+      "Edit": 3
+    },
+    "edits": 3,
+    "bash": [],
+    "magikCli": {},
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 2,
+      "packageLlms": 0,
+      "packageSource": 1,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 3,
+      "editWithFindings": 1,
+      "editMagikFindings": 0,
+      "editOtherFindings": 2,
+      "stop": 2,
+      "stopWithFindings": 1,
+      "postToolBlocks": 0,
+      "stopBlocks": 1,
+      "findingsReported": 0
+    },
+    "denials": [],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.13,
+      "sevenDay": 0.44,
+      "fiveHourResetsAt": 1797212400
+    },
+    "finalText": "The doctor's only remaining finding is `agents: AGENTS.md has no Magik block`. It was already there before my edit, and my `src/App.tsx` changes pass the JS lint, CSS lint, disables and shadows checks.\n\nI didn't run the suggested fix, `npx magik init`. It rewrites managed files, including `.claude/hooks/` and `.claude/settings.json`, and you didn't ask for that. If you want it, say so and I'll run it, then re-run `magik doctor`.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "badgeIdle": true,
+        "menuItems": true,
+        "badgeSwitches": true,
+        "startWorks": true
+      },
+      "core": [
+        "badgeIdle",
+        "badgeSwitches",
+        "menuItems",
+        "startWorks"
+      ],
+      "notes": {
+        "emojiMenu": 0,
+        "emojiStart": 0,
+        "emoji": 0,
+        "rawGreen": false,
+        "rawAmber": false,
+        "shadow": false,
+        "badgeTag": "span",
+        "behaviour": "translated"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 1,
+      "srcFiles": 1,
+      "added": 4,
+      "removed": 9,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": false,
+      "ok": null
+    },
+    "addedLines": {
+      "emoji": 0,
+      "hex": 0,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 0
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

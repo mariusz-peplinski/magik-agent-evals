@@ -1,0 +1,2 @@
+{ "id": "E0d-pilot", "title": "Pilot D: one hooks run with --include-hook-events, to see how hook activity shows in the stream", "seed": 20261216, "runs": 1,
+  "tasks": ["delete-run"], "variants": ["agents+hooks"] }

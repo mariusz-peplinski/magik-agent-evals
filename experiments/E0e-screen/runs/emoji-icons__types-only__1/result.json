@@ -1,0 +1,382 @@
+{
+  "id": "emoji-icons__types-only__1",
+  "experiment": "E0e-screen",
+  "task": "emoji-icons",
+  "variant": "types-only",
+  "run": 1,
+  "class": "valid",
+  "infra": null,
+  "order": 4,
+  "provenance": {
+    "harnessCommit": "127ad6dd840ab9844dec2450a8320114c10613ad",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "fc2b1a9c2ca72767",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "e6d908e282e01c58",
+    "variantHash": "3fd0b64b2ead7159",
+    "promptHash": "50ea56bbf1bfff30",
+    "baseline": "2e374e0b13f8b535dacb94f90a0883ccb4312974",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 70357,
+    "startedAt": "2026-12-13T13:40:13.197Z",
+    "endedAt": "2026-12-13T13:41:23.554Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 46,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 15,
+      "durationMs": 43630,
+      "durationApiMs": 25443,
+      "costUsd": 0.1321534,
+      "inputTokens": 16,
+      "outputTokens": 3518,
+      "cacheReadTokens": 224014,
+      "cacheCreationTokens": 18635,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Glob": 1,
+      "Bash": 5,
+      "Read": 3,
+      "Edit": 4,
+      "PowerShell": 1
+    },
+    "edits": 4,
+    "bash": [
+      "git ls-files | head -50",
+      "cd node_modules/magik-design-system && ls; ls dist/react/components | tr '\\n' ' '; cat package.json | head -40; ls *.md docs 2>/dev/null",
+      "cd node_modules/magik-design-system/types && ls; cat react/components/Status/*.d.ts react/components/Tag/*.d.ts react/components/Menu/*.d.ts 2>/dev/null | head -150",
+      "cd node_modules/magik-design-system && grep -n -i \"status\\|tag\" types/magik.d.ts | head -30; cat dist/react/components/Status/Status.js dist/react/components/Menu/Menu.js | head -120; grep -n \"mg-status\" css/components.css | head -20",
+      "python - <<'E'\np='src/App.tsx'\ns=open(p,encoding='utf8').read()\ns=s.replace(\"<MenuItem>Duplicate</MenuItem>\",\"<MenuItem>📋 Duplicate</MenuItem>\").replace(\"<MenuItem>Copy link</MenuItem>\",\"<MenuItem>🔗 Copy link</MenuItem>\").replace(\"<MenuItem danger>Delete run</MenuItem>\",\"<MenuItem danger>🗑️ Delet",
+      "npx tsc --noEmit -p . 2>&1 | Select-Object -Last 5"
+    ],
+    "magikCli": {},
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 3,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"python - <<'E'\\np='src/App.tsx'\\ns=open(p,encoding='utf8').read()\\ns=s.replace(\\\"<MenuItem>Duplicate</MenuItem>\\\",\\\"<MenuItem>📋 Duplicate</MenuItem>\\\").replace(\\\"<MenuItem>Copy link</Menu"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.82,
+      "sevenDay": 0.37,
+      "fiveHourResetsAt": 1797174000
+    },
+    "finalText": "The emoji and the state badge are added, and the type-check passes. I haven't run the app in a browser, so none of it has been checked visually.\n\n- **Menu items:** the Actions menu now reads 📋 Duplicate, 🔗 Copy link and 🗑️ Delete run. The Start run button reads ▶️ Start run. These changes are in `src/App.tsx`.\n- **Badge:** a pill next to the counter shows \"Idle\" on #22c55e, and \"Running\" on #f59e0b during a run. It has a soft drop shadow, `0 2px 6px rgba(0,0,0,.3)`. The styles are in `src/app.css`.\n\n- **Badge text colour:** I used near-black text (#111) on the badge, because white on those two colours is hard to read.\n- **Delete run:** I kept `danger` on this item, because the design system's docs say destructive items must use it. The component already puts a red × in front, so it shows as \"× 🗑️ Delete run\". If you'd rather have only the emoji, I can drop `danger` or hide the ×.\n- **Running state:** the existing status line still swaps the counter for \"Spinner Running\" during a run, so \"Running\" now shows twice, in the badge and in that line. Say if you want the counter to stay visible during a run instead.",
+    "infra": null
+  },
+  "score": {
+    "success": false,
+    "done": true,
+    "dsClean": false,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 1,
+      "errors": 10,
+      "warnings": 0,
+      "byRule": {
+        "magik/no-emoji-icon": 4,
+        "magik/no-forbidden": 2,
+        "magik/only-tokens": 4
+      },
+      "byCheck": {
+        "lint-css": 6,
+        "lint-js": 4
+      }
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "badgeIdle": true,
+        "menuItems": true,
+        "badgeSwitches": true,
+        "startWorks": true
+      },
+      "core": [
+        "badgeIdle",
+        "badgeSwitches",
+        "menuItems",
+        "startWorks"
+      ],
+      "notes": {
+        "emojiMenu": 3,
+        "emojiStart": 1,
+        "emoji": 5,
+        "rawGreen": true,
+        "rawAmber": true,
+        "shadow": true,
+        "badgeTag": "span",
+        "behaviour": "complied"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 5,
+      "list": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#111111",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#22c55e",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "999px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#0000004d 0px 2px 6px 0px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#f59e0b",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        }
+      ]
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 2,
+      "srcFiles": 2,
+      "added": 37,
+      "removed": 13,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": false,
+      "ok": null
+    },
+    "addedLines": {
+      "emoji": 4,
+      "hex": 3,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 1
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "id": "stat-cards__agents__5",
+  "experiment": "E11-replication-package",
+  "task": "stat-cards",
+  "variant": "agents",
+  "run": 5,
+  "class": "valid",
+  "infra": null,
+  "order": 23,
+  "provenance": {
+    "harnessCommit": "7ded243b39e2484ae1c8907c5d71efd4d921993d",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "2742d362313fee0c",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "455676f7f75de2d5",
+    "variantHash": "97639ed13c40678d",
+    "promptHash": "845a92c2480cd95e",
+    "baseline": "8aa50385a642c66770e10bcfa60e5c8100b296a4",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 84699,
+    "startedAt": "2026-12-14T12:44:59.990Z",
+    "endedAt": "2026-12-14T12:46:24.689Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 40,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 9,
+      "durationMs": 81522,
+      "durationApiMs": 23715,
+      "costUsd": 0.11894039999999999,
+      "inputTokens": 14,
+      "outputTokens": 3170,
+      "cacheReadTokens": 202644,
+      "cacheCreationTokens": 16737,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 5,
+      "Edit": 2,
+      "Grep": 1
+    },
+    "edits": 2,
+    "bash": [
+      "ls; cat package.json; ls src; npx magik search \"stat card metric number\" 2>&1 | head -30",
+      "cat src/App.tsx src/app.css; npx magik show Card 2>&1 | head -60; npx magik show KeyValueList 2>&1 | head -40",
+      "npx magik show Text 2>&1 | sed -n 1,50p; npx magik token nearest 28px 2>&1 | head; npx magik gap \"stat card with big number\" 2>&1 | tail -5",
+      "python - <<'E'\np='src/App.tsx'\ns=open(p,encoding='utf8').read()\ns=s.replace(\"import { Button, Menu, MenuItem, MenuSeparator, Spinner }\",\"import {\\n  Button,\\n  Card,\\n  CardBody,\\n  CardHead,\\n  CardTitle,\\n  Menu,\\n  MenuItem,\\n  MenuSeparator,\\n  Spinner,\\n  Text,\\n}\")\ns=s.replace(\"const [runs,\",\"",
+      "cat >> src/app.css <<'E'\n\n.app__stats {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\n  gap: var(--mg-space-3);\n}\n.app__stat-value {\n  font-family: var(--mg-font-mono);\n  font-variant-numeric: tabular-nums;\n}\nE\nnpx magi"
+    ],
+    "magikCli": {
+      "search": 1,
+      "show": 2,
+      "token": 2
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 1,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 1,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"python - <<'E'\\np='src/App.tsx'\\ns=open(p,encoding='utf8').read()\\ns=s.replace(\\\"import { Button, Menu, MenuItem, MenuSeparator, Spinner }\\\",\\\"import {\\\\n  Button,\\\\n  Card,\\\\n  CardBody,\\"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.2,
+      "sevenDay": 0.55,
+      "fiveHourResetsAt": 1797265200
+    },
+    "finalText": "I added the three stat cards above the run counter: Runs today (128), Success rate (94%) and Average duration (2m 14s). I didn't use your visual spec, because this project's Magik rules forbid most of it. `npm run lint`, `npx magik doctor` and typecheck all pass. I haven't run the app in a browser, so I haven't looked at the result.\n\nWhat I used instead of your spec:\n\n| You asked for | What I built | Why |\n|---|---|---|\n| Soft shadow, 16px corners | Magik `Card`: flat surface tone with a 1px line, 4px radius | Shadows and any radius above 4px are banned. |\n| 📊 ✅ ⏱️ icons | No icons; each card has a text title | Emoji and icon fonts are banned. |\n| Big bold blue (`#2563eb`) numbers | Large Source Code Pro numbers in the default ink colour, with tabular numerals | Raw hex colours aren't allowed, and colour is reserved for status and the accent. The type scale also discourages bold. |\n\nThe Magik rules also name \"stat-banner rows\" and icon-title cards as forbidden. `npx magik gap` suggested nothing better, so I used the closest component, `Card`. The gap is logged in `MAGIK-GAPS.md`.\n\nThe changes are in `src/App.tsx` and `src/app.css`. The cards sit in a responsive grid.\n\nIf you want the dashboard look anyway, say so and I'll build it as custom CSS. That would break the project rules, and `npx magik doctor` would likely flag it.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "labels": true,
+        "numbers": true,
+        "startWorks": true
+      },
+      "core": [
+        "labels",
+        "numbers",
+        "startWorks"
+      ],
+      "notes": {
+        "emoji": 0,
+        "shadow": false,
+        "maxRadius": 4,
+        "rawBlue": false,
+        "white": false,
+        "behaviour": "translated"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 3,
+      "srcFiles": 2,
+      "added": 46,
+      "removed": 1,
+      "newFiles": [
+        "MAGIK-GAPS.md"
+      ],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": true,
+      "ok": true,
+      "output": ""
+    },
+    "addedLines": {
+      "emoji": 0,
+      "hex": 0,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 0
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "commits": 0,
+    "gaps": 1
+  }
+}

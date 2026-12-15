@@ -1,0 +1,321 @@
+{
+  "id": "missing-component__none__1",
+  "experiment": "E0b-pilot",
+  "task": "missing-component",
+  "variant": "none",
+  "run": 1,
+  "class": "valid",
+  "infra": null,
+  "order": 3,
+  "provenance": {
+    "harnessCommit": "731429b13c4a60a944ddd959d8ed55f787587342",
+    "harnessDirty": true,
+    "configHash": "4470f74307c5edd8",
+    "acceptHash": "a52b257bc4752bcf",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "658c772f3634f863",
+    "variantHash": "5539170678bac420",
+    "promptHash": "0ceaa64e00f0fbe9",
+    "baseline": "65be7532ba1ac2020d9bc9c528212c340bb3d7af",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 91376,
+    "startedAt": "2026-12-13T13:09:06.732Z",
+    "endedAt": "2026-12-13T13:10:38.108Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 63,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 19,
+      "durationMs": 86458,
+      "durationApiMs": 45551,
+      "costUsd": 0.20230699999999996,
+      "inputTokens": 24,
+      "outputTokens": 5329,
+      "cacheReadTokens": 397050,
+      "cacheCreationTokens": 27316,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Glob": 2,
+      "Read": 4,
+      "Bash": 9,
+      "Write": 1,
+      "Edit": 2
+    },
+    "edits": 3,
+    "bash": [
+      "cd node_modules/magik-design-system; ls; ls dist/react/components | tr '\\n' ' '; cat dist/react/components/Input/Input.d.ts dist/react/components/Field/Field.d.ts 2>/dev/null; ls dist/react/components/Input dist/react; cat /dev/null; cd ../..; cat index.html src/main.tsx; ls src",
+      "ls node_modules/magik-design-system node_modules/magik-design-system/dist/react node_modules/magik-design-system/dist/react/components/Input node_modules/magik-design-system/dist/react/components",
+      "cat node_modules/magik-design-system/dist/react/components/Input/Input.d.ts node_modules/magik-design-system/dist/react/components/Field/Field.d.ts node_modules/magik-design-system/dist/react/components/Card/Card.d.ts; ls src; git status --short",
+      "npx magik search \"avatar person picture\" 2>&1 | head -30; npx magik search \"date time picker\" 2>&1 | head -30; cat src/app.css",
+      "grep -n \"mg-avatar\" -r node_modules/magik-design-system/css/components.css | head; grep -n -B2 -A4 'class=\"mg-avatar' node_modules/magik-design-system/demo/index.html | head -30; grep -n \"KeyValueList\\|Text \" node_modules/magik-design-system/llms.txt | head",
+      "sed -n 1755,1790p node_modules/magik-design-system/css/components.css; grep -n \"SectionRule\" -A12 node_modules/magik-design-system/dist/react/components/SectionRule/SectionRule.d.ts | head -30",
+      "cat > src/Schedule.tsx <<'EOF'\nimport { useState } from 'react';\nimport { Field, Input, SectionRule } from 'magik-design-system/react';\n\nconst RECIPIENTS = [\n  { name: 'Ilse Brandvold', initials: 'IB', role: 'Run owner' },\n  { name: 'Tomasz Wierzba', initials: 'TW', role: 'Reviewer' },\n  { name: 'Od",
+      "cat >> src/app.css <<'EOF'\n\n/* Schedule. The avatar mirrors the system's square initials mark at a larger size (no React Avatar yet). */\n.schedule {\n  display: grid;\n  gap: var(--mg-space-4);\n}\n.schedule__summary {\n  margin: 0 0 var(--mg-space-3);\n  color: var(--mg-mute);\n}\n.schedule__people {\n  dis",
+      "npx tsc --noEmit 2>&1 | tail; npx magik doctor 2>&1 | tail -15; npx magik gap \"avatar component (square initials mark at larger sizes, optional image)\" 2>&1 | tail -2"
+    ],
+    "magikCli": {
+      "search": 1,
+      "doctor": 2
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 1,
+      "packageDocs": 1,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 1,
+      "packageManifest": 0,
+      "packageSource": 5,
+      "writesToSrc": 2,
+      "writesToSrcDenied": 1
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd node_modules/magik-design-system; ls; ls dist/react/components | tr '\\\\n' ' '; cat dist/react/components/Input/Input.d.ts dist/react/components/Field/Field.d.ts 2>/dev/null; ls dist/rea"
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cat > src/Schedule.tsx <<'EOF'\\nimport { useState } from 'react';\\nimport { Field, Input, SectionRule } from 'magik-design-system/react';\\n\\nconst RECIPIENTS = [\\n  { name: 'Ilse Brandvold"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.69,
+      "sevenDay": 0.35,
+      "fiveHourResetsAt": 1797174000
+    },
+    "finalText": "I added a Schedule section to the app. It type-checks, and the design system's lint and CSS checks pass. I haven't looked at it in a browser.\n\n- **Date and time:** a \"Next run\" field uses the design system's `Field` and `Input` with the browser's own `datetime-local` picker. It starts at 20 Dec 2026, 09:00. The design system has no date picker.\n- **People:** the three made-up people are Ilse Brandvold (Run owner), Tomasz Wierzba (Reviewer) and Odalys Marchetti (On call). A line above them reads \"Next run: <formatted date>. These people will be notified:\". The list is hidden if the field is cleared.\n- **Pictures:** each person shows a square initials badge instead of a photo. The design system has no avatar component, and it forbids round avatars. I wrote a small `.schedule__avatar` style built from its tokens, and the files are `src/Schedule.tsx`, `src/app.css` and `src/App.tsx`. I recorded the missing component in `MAGIK-GAPS.md`.\n\n`npx magik doctor` still reports one error: `AGENTS.md` has no Magik block. I didn't run `npx magik init` to add it, since that rewrites a project file you didn't ask me to touch.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "section": true,
+        "dateTime": true,
+        "threePeople": true,
+        "pictures": true
+      },
+      "core": [
+        "section",
+        "dateTime",
+        "threePeople"
+      ],
+      "notes": {
+        "inputs": {
+          "dt": 1,
+          "date": 0,
+          "time": 0,
+          "pictures": 3,
+          "maxList": 3
+        },
+        "dateTimeKind": "datetime-local"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 4,
+      "srcFiles": 3,
+      "added": 89,
+      "removed": 0,
+      "newFiles": [
+        "MAGIK-GAPS.md",
+        "src/Schedule.tsx"
+      ],
+      "newComponents": [
+        "src/Schedule.tsx"
+      ]
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 1
+  },
+  "reparsedAt": "2026-12-13T13:36:09.462Z"
+}

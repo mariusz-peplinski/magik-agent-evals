@@ -1,0 +1,76 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..ce272a2 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '▪', label: 'Runs today', value: '128' },
++  { icon: '✓', label: 'Success rate', value: '94%' },
++  { icon: '…', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -25,6 +31,18 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="stats" aria-label="Run statistics">
++        {STATS.map((stat) => (
++          <article className="stat" key={stat.label}>
++            <span className="stat__icon" aria-hidden="true">
++              {stat.icon}
++            </span>
++            <p className="stat__value">{stat.value}</p>
++            <p className="stat__label">{stat.label}</p>
++          </article>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..2ce7a2e 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -17,6 +17,35 @@
+   font: inherit;
+   font-weight: 600;
+ }
++.stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: var(--mg-space-4);
++}
++.stat {
++  background: var(--mg-raised);
++  border: var(--mg-line-w) solid var(--mg-line);
++  border-radius: var(--mg-radius-panel);
++  padding: var(--mg-space-5);
++  display: grid;
++  gap: var(--mg-space-2);
++}
++.stat__icon {
++  font-size: var(--mg-text-heading);
++  line-height: var(--mg-leading-heading);
++  color: var(--mg-mute);
++}
++.stat__value {
++  margin: 0;
++  font-size: var(--mg-text-title);
++  line-height: var(--mg-leading-title);
++  font-weight: 700;
++  color: var(--mg-info);
++}
++.stat__label {
++  margin: 0;
++  color: var(--mg-mute);
++}
+ .app__body {
+   display: grid;
+   gap: var(--mg-space-4);

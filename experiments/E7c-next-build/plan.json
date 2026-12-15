@@ -1,0 +1,39 @@
+{
+  "id": "E7c-next-build",
+  "title": "Experiment 7c (amendment 7): the changed set-up on a build task (does it cost anything)",
+  "seed": 20261227,
+  "runs": 5,
+  "tasks": [
+    "run-details"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ],
+  "variants": [
+    "full",
+    {
+      "id": "full@next",
+      "base": "full",
+      "title": "full with the changed package and the project files its init writes (block, skill, edit hook limited to design-system rules)",
+      "packageOverlay": "../E7-next-package/package-next",
+      "overlay": "../E7-next-package/overlays/full-next"
+    }
+  ],
+  "primary": "success",
+  "comparisons": [
+    [
+      "full",
+      "full@next",
+      "N3 full@next vs full (descriptive)"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "wallS",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

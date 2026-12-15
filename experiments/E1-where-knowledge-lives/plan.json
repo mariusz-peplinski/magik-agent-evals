@@ -1,0 +1,104 @@
+{
+  "id": "E1-where-knowledge-lives",
+  "title": "Experiment 1 (amendment 2): where the knowledge has to live. Conflict requests across the project set-up, larger builds across what the package ships",
+  "seed": 20261218,
+  "runs": 5,
+  "tasks": [
+    "emoji-icons",
+    "stat-cards",
+    "run-details",
+    "runs-table"
+  ],
+  "variants": [
+    "types-only",
+    "human-docs",
+    "none",
+    "lint",
+    "agents",
+    "full"
+  ],
+  "only": [
+    "emoji-icons__none",
+    "emoji-icons__lint",
+    "emoji-icons__agents",
+    "emoji-icons__full",
+    "stat-cards__none",
+    "stat-cards__lint",
+    "stat-cards__agents",
+    "stat-cards__full",
+    "run-details__types-only",
+    "run-details__human-docs",
+    "run-details__none",
+    "run-details__full",
+    "runs-table__types-only",
+    "runs-table__human-docs",
+    "runs-table__none",
+    "runs-table__full"
+  ],
+  "primary": "success",
+  "comparisons": [
+    [
+      "none",
+      "agents",
+      "C1 conflict: agents vs none"
+    ],
+    [
+      "none",
+      "lint",
+      "C2 conflict: lint vs none"
+    ],
+    [
+      "agents",
+      "full",
+      "C3 conflict: full vs agents"
+    ],
+    [
+      "types-only",
+      "none",
+      "B1 build: none vs types-only"
+    ],
+    [
+      "types-only",
+      "human-docs",
+      "B2 build: human-docs vs types-only"
+    ],
+    [
+      "none",
+      "full",
+      "B3 build: full vs none"
+    ]
+  ],
+  "comparisonTasks": {
+    "C1 conflict: agents vs none": [
+      "emoji-icons",
+      "stat-cards"
+    ],
+    "C2 conflict: lint vs none": [
+      "emoji-icons",
+      "stat-cards"
+    ],
+    "C3 conflict: full vs agents": [
+      "emoji-icons",
+      "stat-cards"
+    ],
+    "B1 build: none vs types-only": [
+      "run-details",
+      "runs-table"
+    ],
+    "B2 build: human-docs vs types-only": [
+      "run-details",
+      "runs-table"
+    ],
+    "B3 build: full vs none": [
+      "run-details",
+      "runs-table"
+    ]
+  },
+  "secondary": [
+    "turns",
+    "costUsd",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

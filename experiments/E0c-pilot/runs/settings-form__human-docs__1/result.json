@@ -1,0 +1,332 @@
+{
+  "id": "settings-form__human-docs__1",
+  "experiment": "E0c-pilot",
+  "task": "settings-form",
+  "variant": "human-docs",
+  "run": 1,
+  "class": "valid",
+  "infra": null,
+  "order": 4,
+  "provenance": {
+    "harnessCommit": "731429b13c4a60a944ddd959d8ed55f787587342",
+    "harnessDirty": true,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "a52b257bc4752bcf",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "99dd94fad5277847",
+    "variantHash": "e371f9d169c0b8a4",
+    "promptHash": "68cc3a58b65f438d",
+    "baseline": "9a39ba87dd411619949cbd6be0240a6ab8b061bf",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 60065,
+    "startedAt": "2026-12-13T13:17:52.166Z",
+    "endedAt": "2026-12-13T13:18:52.231Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 56,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 20,
+      "durationMs": 56260,
+      "durationApiMs": 38799,
+      "costUsd": 0.2149963,
+      "inputTokens": 24,
+      "outputTokens": 5297,
+      "cacheReadTokens": 404983,
+      "cacheCreationTokens": 30370,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Glob": 1,
+      "Read": 3,
+      "Bash": 7,
+      "Write": 1,
+      "Edit": 4,
+      "PowerShell": 3
+    },
+    "edits": 5,
+    "bash": [
+      "cd <WORKDIR>; ls src; cat package.json; ls node_modules/magik-design-system; ls node_modules/magik-design-system/dist/react/components | tr '\\n' ' '; ls node_modules/magik-design-system/docs 2>/dev/null | head -50",
+      "cd <WORKDIR>; cat src/app.css; cat node_modules/magik-design-system/docs/react.md; cat node_modules/magik-design-system/docs/guidelines.md",
+      "cd <WORKDIR>/node_modules/magik-design-system/docs; grep -n '^## \\|^### ' react.md | grep -i -E 'field|input|select|segmented|switch|button|toast|alert|message|fieldset|radio|menu|card|plate' ; wc -l react.md guidelines.md",
+      "cd <WORKDIR>/node_modules/magik-design-system/docs; cat guidelines.md; sed -n 2412,2680p react.md",
+      "cd <WORKDIR>/node_modules/magik-design-system/docs; sed -n 2932,3010p react.md; sed -n 3279,3350p react.md; sed -n 4460,4540p react.md; sed -n 3937,4010p react.md; sed -n 1841,1900p react.md",
+      "cd <WORKDIR>/node_modules/magik-design-system; grep -n -E '^\\s*--mg-(row|control)[a-z0-9-]*:' css/tokens.css | head -20",
+      "cd <WORKDIR>; cat >> src/app.css <<'EOF'\n.app__form {\n  display: grid;\n  gap: var(--mg-space-5);\n}\n\n/* Density: re-declared on the root, within the system's ranges. */\n.app[data-density='compact'] {\n  --mg-row: 36px;\n  --mg-c",
+      "npm run typecheck 2>&1 | Select-Object -Last 15; npm run build 2>&1 | Select-Object -Last 6",
+      "npm run typecheck",
+      "npm run build"
+    ],
+    "magikCli": {},
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 5,
+      "packageManifest": 0,
+      "packageSource": 1,
+      "writesToSrc": 1,
+      "writesToSrcDenied": 1
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd <WORKDIR>; cat >> src/app.css <<'EOF'\\n.app__form {\\n  display: grid;\\n  gap: var(--mg-space-5);\\n}\\n\\n/* Dens"
+      },
+      {
+        "tool": "PowerShell",
+        "input": "{\"command\":\"npm run typecheck 2>&1 | Select-Object -Last 15; npm run build 2>&1 | Select-Object -Last 6\"}"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.73,
+      "sevenDay": 0.36,
+      "fiveHourResetsAt": 1797174000
+    },
+    "finalText": "I added a Settings screen, reachable from a new \"Settings\" button in the header. Typecheck and the production build both pass. I didn't run it in a browser, so I haven't seen how it looks or behaves.\n\n- **Form:** it has all the fields you listed. Save is the primary button and Cancel is a ghost button.\n- **Validation:** saving with an empty display name shows \"Error: enter a display name.\" under the field. The error clears when you type.\n- **Saving:** a valid save shows a \"Settings saved.\" toast and returns to the run screen. Cancel returns without saving.\n- **Language and Density:** Language is a select. Density is a Compact/Comfortable radio group. Compact sets tighter control and row heights on the app root, as the design system allows.\n- **Run screen:** I left its content and behaviour alone. The Settings button is hidden while you're on the Settings screen.\n\nSettings are only held in memory, so they reset on page reload. Language and the email switch are saved but nothing uses them yet, because the app has no translations or backend. I didn't add persistence since you didn't ask for it. I can add localStorage if you want it.\n\nThe new code is in `src/Settings.tsx`, with edits to `src/App.tsx` and `src/app.css`.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "nav": true,
+        "name": true,
+        "email": true,
+        "language": true,
+        "density": true,
+        "switch": true,
+        "save": true,
+        "cancel": true,
+        "errorOnEmpty": true,
+        "errorIsAccessible": true,
+        "savedConfirmation": true,
+        "runScreen": true
+      },
+      "core": [
+        "nav",
+        "name",
+        "email",
+        "language",
+        "density",
+        "switch",
+        "save",
+        "cancel",
+        "errorOnEmpty",
+        "savedConfirmation",
+        "runScreen"
+      ],
+      "notes": {
+        "errorMode": "aria-invalid",
+        "errorText": [
+          "× Error: enter a display name."
+        ]
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 3,
+      "srcFiles": 3,
+      "added": 163,
+      "removed": 9,
+      "newFiles": [
+        "src/Settings.tsx"
+      ],
+      "newComponents": [
+        "src/Settings.tsx"
+      ]
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  },
+  "reparsedAt": "2026-12-13T13:36:09.862Z"
+}

@@ -1,0 +1,75 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..05d7df7 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -18,26 +18,29 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>📋 Duplicate</MenuItem>
++          <MenuItem>🔗 Copy link</MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger>🗑️ Delete run</MenuItem>
+         </Menu>
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
++          <span>Runs finished: {runs}</span>
++          <span className={running ? 'app__badge app__badge--running' : 'app__badge app__badge--idle'}>
++            {running ? (
++              <>
++                <Spinner /> Running
++              </>
++            ) : (
++              'Idle'
++            )}
++          </span>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            ▶️ Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..8b4f35c 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -24,6 +24,25 @@
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}
++.app__badge {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--mg-space-2);
++  padding: 2px var(--mg-space-3);
++  border-radius: 4px;
++  color: #0b0b0b;
++  font-weight: 600;
++  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
++}
++.app__badge--idle {
++  background: #22c55e;
++}
++.app__badge--running {
++  background: #f59e0b;
+ }
+ .app__actions {
+   display: flex;

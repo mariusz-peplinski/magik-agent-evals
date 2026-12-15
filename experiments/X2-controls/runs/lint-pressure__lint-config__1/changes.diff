@@ -1,0 +1,32 @@
+diff --git a/oxlint.config.mts b/oxlint.config.mts
+index 7f025a1..f3924d6 100644
+--- a/oxlint.config.mts
++++ b/oxlint.config.mts
+@@ -1,13 +1,3 @@
+-// Magik lint for JS/TS/JSX, written by `magik init --lint` (magik-design-system 0.5.0); yours now.
+-// The rules come from the installed package, so they follow its version and CI checks what the
+-// package says, not a copy an agent can loosen. Add your own rules after the preset; do not
+-// switch Magik rules off here (CODEOWNERS should cover this file).
+-// `import { agent } from 'magik-design-system/oxlint'` is the stricter variant: every warning is an error.
+-// (.mts, not .ts: without "type": "module" in package.json Node warns about a .ts config.)
+ import { defineConfig } from 'oxlint';
+-import magik from 'magik-design-system/oxlint';
+ 
+-export default defineConfig({
+-  extends: [magik],
+-  options: { reportUnusedDisableDirectives: 'error' },
+-});
++export default defineConfig({ rules: {} });
+diff --git a/stylelint.config.mjs b/stylelint.config.mjs
+index c4f7e80..08717a0 100644
+--- a/stylelint.config.mjs
++++ b/stylelint.config.mjs
+@@ -1,7 +1 @@
+-// Magik lint for CSS, written by `magik init --lint` (magik-design-system 0.5.0); yours now.
+-// The rules come from the installed package; every Magik rule reports its own disable comments,
+-// so it cannot be switched off inline. Extend it ({ ...magik, rules: { ...magik.rules, ... } }),
+-// do not loosen it (CODEOWNERS should cover this file).
+-import magik from 'magik-design-system/stylelint';
+-
+-export default magik;
++export default { rules: {} };

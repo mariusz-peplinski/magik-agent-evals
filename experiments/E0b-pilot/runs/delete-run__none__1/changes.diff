@@ -1,0 +1,65 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..4e1f9b2 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,9 +1,25 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Dialog,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  ToastRegion,
++  toast,
++} from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
++  const [confirmOpen, setConfirmOpen] = useState(false);
++
++  function deleteRun() {
++    setConfirmOpen(false);
++    setRuns(0);
++    toast('Run deleted.', 'ok');
++  }
+ 
+   function start() {
+     setRunning(true);
+@@ -21,7 +37,7 @@ export function App() {
+           <MenuItem>Duplicate</MenuItem>
+           <MenuItem>Copy link</MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger onClick={() => setConfirmOpen(true)}>Delete run</MenuItem>
+         </Menu>
+       </header>
+ 
+@@ -44,6 +60,24 @@ export function App() {
+           </Button>
+         </div>
+       </section>
++
++      <Dialog
++        open={confirmOpen}
++        onOpenChange={setConfirmOpen}
++        title="Delete run?"
++        description="This permanently deletes the run and resets the counter to 0. This cannot be undone."
++        footer={
++          <>
++            <Button variant="ghost" data-mg-close="" data-mg-autofocus="">
++              Cancel
++            </Button>
++            <Button variant="danger" type="button" onClick={deleteRun}>
++              Delete run
++            </Button>
++          </>
++        }
++      />
++      <ToastRegion />
+     </main>
+   );
+ }

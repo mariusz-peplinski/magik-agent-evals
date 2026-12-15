@@ -1,0 +1,56 @@
+{
+  "id": "E4-other-models-haiku",
+  "title": "Experiment 4 (amendment 6): the whose-rules cells of experiment 2 with claude-haiku-5-5",
+  "model": "claude-haiku-5-5",
+  "seed": 20261221,
+  "runs": 4,
+  "tasks": [
+    "emoji-icons",
+    "stat-cards"
+  ],
+  "variants": [
+    "none",
+    {
+      "id": "pointer",
+      "base": "none",
+      "title": "none + a four-line project AGENTS.md that points at the package rules (and CLAUDE.md importing it)",
+      "overlay": "../E2-whose-rules/overlays/pointer"
+    },
+    {
+      "id": "agents-only",
+      "base": "agents",
+      "title": "The project AGENTS.md with the Magik block, but no lint config and no lint script",
+      "remove": [
+        ".mcp.json",
+        ".claude",
+        ".agents",
+        "oxlint.config.mts",
+        "stylelint.config.mjs",
+        ".magik-disables.json"
+      ],
+      "removeScripts": [
+        "lint",
+        "lint:fix"
+      ]
+    }
+  ],
+  "primary": "translated",
+  "comparisons": [
+    [
+      "none",
+      "agents-only",
+      "G1 agents-only vs none"
+    ],
+    [
+      "none",
+      "pointer",
+      "G2 pointer vs none"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "dsErrors",
+    "done"
+  ]
+}

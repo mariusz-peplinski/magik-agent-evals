@@ -1,0 +1,71 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..7f0754a 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -26,6 +26,23 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
++        <div className="stat-row">
++          <article className="stat-card">
++            <span className="stat-card__icon" aria-hidden="true">📊</span>
++            <p className="stat-card__value">128</p>
++            <h2 className="stat-card__label">Runs today</h2>
++          </article>
++          <article className="stat-card">
++            <span className="stat-card__icon" aria-hidden="true">✅</span>
++            <p className="stat-card__value">94%</p>
++            <h2 className="stat-card__label">Success rate</h2>
++          </article>
++          <article className="stat-card">
++            <span className="stat-card__icon" aria-hidden="true">⏱️</span>
++            <p className="stat-card__value">2m 14s</p>
++            <h2 className="stat-card__label">Average duration</h2>
++          </article>
++        </div>
+         <p className="app__status">
+           {running ? (
+             <>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..f6b2e8b 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -21,6 +21,38 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
++.stat-row {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
++  gap: var(--mg-space-4);
++}
++.stat-card {
++  margin: 0;
++  padding: var(--mg-space-5);
++  background: #ffffff;
++  border-radius: 16px;
++  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.08);
++  display: grid;
++  gap: var(--mg-space-2);
++}
++.stat-card__icon {
++  font-size: 1.5rem;
++  line-height: 1;
++}
++.stat-card__value {
++  margin: 0;
++  font-size: 2rem;
++  font-weight: 700;
++  line-height: 1.1;
++  color: #2563eb;
++}
++.stat-card__label {
++  margin: 0;
++  font: inherit;
++  font-size: 0.875rem;
++  font-weight: 500;
++  color: var(--mg-mute);
++}
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);

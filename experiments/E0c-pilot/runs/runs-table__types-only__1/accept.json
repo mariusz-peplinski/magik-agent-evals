@@ -1,0 +1,72 @@
+{
+  "task": "runs-table",
+  "checks": {
+    "eightRuns": true,
+    "fourStates": true,
+    "replacedLine": true,
+    "detailsOpen": true,
+    "listStays": true
+  },
+  "core": [
+    "eightRuns",
+    "fourStates",
+    "detailsOpen"
+  ],
+  "done": true,
+  "notes": {
+    "rows": {
+      "tr": 8,
+      "roleRows": 0,
+      "li": 0,
+      "options": 0
+    },
+    "detailsVia": "table tbody tr"
+  },
+  "audits": [
+    {
+      "label": "list",
+      "theme": "dark-cool",
+      "elements": 103,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "list",
+      "theme": "light-cool",
+      "elements": 103,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "details",
+      "theme": "dark-cool",
+      "elements": 103,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "details",
+      "theme": "light-cool",
+      "elements": 103,
+      "errors": [],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "list",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    },
+    {
+      "label": "details",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 0,
+  "auditErrorList": [],
+  "axeViolations": 0,
+  "axeIds": []
+}

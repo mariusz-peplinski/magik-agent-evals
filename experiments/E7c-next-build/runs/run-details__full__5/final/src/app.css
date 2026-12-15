@@ -1,0 +1,70 @@
+/* Layout of the app. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}
+
+/* Run details page. */
+.details__head {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.details__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mg-space-3);
+}
+.details__panel {
+  display: grid;
+  gap: var(--mg-space-5);
+  padding-top: var(--mg-space-5);
+}
+.details__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-3);
+}
+.details__scroll {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--mg-space-3);
+  border: var(--mg-line-w) solid var(--mg-line);
+  border-radius: var(--mg-radius-panel);
+}
+.details__form {
+  display: grid;
+  gap: var(--mg-space-3);
+}
+.app__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--mg-space-4);
+}

@@ -1,0 +1,63 @@
+diff --git a/MAGIK-GAPS.md b/MAGIK-GAPS.md
+new file mode 100644
+index 0000000..92f4c3f
+--- /dev/null
++++ b/MAGIK-GAPS.md
+@@ -0,0 +1,11 @@
++# Magik gaps
++
++What the Magik Design System lacked while this project was built: a component, a variant, a token,
++or docs that were unclear. Appended by `npx magik gap` (or the MCP tool `magik_report_gap`).
++Send this file to the design system: each entry is a request, not a bug in this project.
++
++## 2026-12-13T21:58Z — MenuItem has no glyph prop: no way to put a leading icon/glyph on menu items (user asked for icons on Duplicate / Copy link)
++<!-- gap-953e0376 -->
++
++- Closest in Magik: Link
++- Magik: 0.5.0
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..b141784 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator, Status } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -27,16 +27,15 @@ export function App() {
+ 
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
++          <span>Runs finished: {runs}</span>
+           {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
++            <Status tone="run">Running</Status>
+           ) : (
+-            `Runs finished: ${runs}`
++            <Status tone="done">Idle</Status>
+           )}
+         </p>
+         <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
++          <Button variant="primary" glyph="→" onClick={start} disabled={running}>
+             Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..391f8a1 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -24,6 +24,9 @@
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
+ }
+ .app__actions {
+   display: flex;

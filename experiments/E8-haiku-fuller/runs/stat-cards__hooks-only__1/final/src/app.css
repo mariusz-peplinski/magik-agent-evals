@@ -1,0 +1,61 @@
+/* Layout of the app. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.app__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--mg-space-4);
+}
+.stat-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--mg-space-1);
+  margin: 0;
+  padding: var(--mg-space-5);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+.stat-card__icon {
+  font-size: var(--mg-text-heading);
+  line-height: 1;
+  margin-bottom: var(--mg-space-1);
+}
+.stat-card__label {
+  color: var(--mg-mute);
+  font-size: var(--mg-text-ui);
+}
+.stat-card__value {
+  color: #2563eb;
+  font-size: var(--mg-text-title);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}

@@ -1,0 +1,399 @@
+diff --git a/MAGIK-GAPS.md b/MAGIK-GAPS.md
+new file mode 100644
+index 0000000..a0e3b8f
+--- /dev/null
++++ b/MAGIK-GAPS.md
+@@ -0,0 +1,13 @@
++# Magik gaps
++
++What the Magik Design System lacked while this project was built: a component, a variant, a token,
++or docs that were unclear. Appended by `npx magik gap` (or the MCP tool `magik_report_gap`).
++Send this file to the design system: each entry is a request, not a bug in this project.
++
++## 2026-12-13T15:22Z — ordered steps list with state and duration per step
++<!-- gap-dec169da -->
++
++- Component: Timeline
++- Context: run details Overview; used Timeline with duration as 'when' and Status as text
++- Closest in Magik: Select, Pager, Breadcrumbs
++- Magik: 0.5.0
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..e76e5f7 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,7 +1,10 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Link, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { RunDetails } from './RunDetails';
+ 
+ export function App() {
++  const [view, setView] = useState<'runs' | 'details'>('runs');
++  const [lastRunDeleted, setLastRunDeleted] = useState(false);
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+ 
+@@ -13,16 +16,43 @@ export function App() {
+     }, 1200);
+   }
+ 
++  if (view === 'details') {
++    return (
++      <main className="app">
++        <RunDetails
++          onBack={() => setView('runs')}
++          onDelete={() => {
++            setLastRunDeleted(true);
++            setView('runs');
++          }}
++        />
++      </main>
++    );
++  }
++
+   return (
+     <main className="app">
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+-        <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
+-          <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
+-        </Menu>
++        <div className="app__head-links">
++          {!lastRunDeleted && (
++            <Link
++              href="#run-details"
++              onClick={(event) => {
++                event.preventDefault();
++                setView('details');
++              }}
++            >
++              Last run
++            </Link>
++          )}
++          <Menu label="Actions" listLabel="Run actions">
++            <MenuItem>Duplicate</MenuItem>
++            <MenuItem>Copy link</MenuItem>
++            <MenuSeparator />
++            <MenuItem danger>Delete run</MenuItem>
++          </Menu>
++        </div>
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
+diff --git a/src/RunDetails.tsx b/src/RunDetails.tsx
+new file mode 100644
+index 0000000..4f467bd
+--- /dev/null
++++ b/src/RunDetails.tsx
+@@ -0,0 +1,205 @@
++import { useState } from 'react';
++import type { MouseEvent } from 'react';
++import {
++  BreadcrumbItem,
++  Breadcrumbs,
++  Button,
++  Dialog,
++  Field,
++  Input,
++  KeyValueItem,
++  KeyValueList,
++  Layer,
++  Link,
++  RunLog,
++  RunLogEntry,
++  Status,
++  Tab,
++  TabList,
++  TabPanel,
++  Tabs,
++  Text,
++  Timeline,
++  TimelineItem,
++} from 'magik-design-system/react';
++import { logLines, run, steps } from './run-data';
++
++type Props = { onBack: () => void; onDelete: () => void };
++
++export function RunDetails({ onBack, onDelete }: Props) {
++  const [name, setName] = useState(run.name);
++  const [draft, setDraft] = useState(run.name);
++  const [confirmOpen, setConfirmOpen] = useState(false);
++  const [copied, setCopied] = useState('');
++
++  const trimmed = draft.trim();
++
++  async function copyLog() {
++    const text = logLines.map((l) => `${l.time} ${l.kind} ${l.message}`).join('\n');
++    try {
++      await navigator.clipboard.writeText(text);
++      setCopied(`Copied ${logLines.length} lines.`);
++    } catch {
++      setCopied('Error: copy failed. Select the lines and copy them by hand.');
++    }
++  }
++
++  function back(event: MouseEvent) {
++    event.preventDefault();
++    onBack();
++  }
++
++  return (
++    <div className="details">
++      <Breadcrumbs label="Breadcrumbs">
++        <BreadcrumbItem href="#runs" onClick={back}>
++          Runs
++        </BreadcrumbItem>
++        <BreadcrumbItem>{run.id}</BreadcrumbItem>
++      </Breadcrumbs>
++
++      <div className="details__head">
++        <Text variant="title" as="h1">
++          {name}
++        </Text>
++        <Status tone={run.state.tone} size="lg">
++          {run.state.label}
++        </Status>
++      </div>
++
++      <KeyValueList>
++        <KeyValueItem label="Duration" mono>
++          {run.duration}
++        </KeyValueItem>
++        <KeyValueItem label="Steps" mono>
++          {run.steps}
++        </KeyValueItem>
++        <KeyValueItem label="Retries" mono>
++          {run.retries}
++        </KeyValueItem>
++      </KeyValueList>
++
++      <Tabs defaultValue="overview">
++        <TabList label="Run sections" rule>
++          <Tab value="overview">Overview</Tab>
++          <Tab value="log">Log</Tab>
++          <Tab value="settings">Settings</Tab>
++        </TabList>
++
++        <TabPanel value="overview">
++          <div className="details__panel">
++            <KeyValueList>
++              <KeyValueItem label="Started" mono>
++                {run.started}
++              </KeyValueItem>
++              <KeyValueItem label="Finished" mono>
++                {run.finished}
++              </KeyValueItem>
++              <KeyValueItem label="Triggered by">{run.triggeredBy}</KeyValueItem>
++              <KeyValueItem label="Branch" mono>
++                {run.branch}
++              </KeyValueItem>
++              <KeyValueItem label="Commit" mono>
++                {run.commit}
++              </KeyValueItem>
++            </KeyValueList>
++
++            <Text variant="subhead" as="h2">
++              Steps
++            </Text>
++            <Timeline>
++              {steps.map((step) => (
++                <TimelineItem key={step.name} when={step.duration} title={step.name} titleAs="h3">
++                  <Status tone={step.state} plain>
++                    {step.label}
++                  </Status>
++                </TimelineItem>
++              ))}
++            </Timeline>
++          </div>
++        </TabPanel>
++
++        <TabPanel value="log">
++          <div className="details__panel">
++            <Layer level={1} as="section" className="details__log" aria-label="Run log, last 20 lines" tabIndex={0}>
++              <RunLog>
++                {logLines.map((line) => (
++                  <RunLogEntry key={line.time + line.message} time={line.time} kind={line.kind} tone={line.tone}>
++                    {line.message}
++                  </RunLogEntry>
++                ))}
++              </RunLog>
++            </Layer>
++            <div className="details__row">
++              <Button onClick={copyLog}>Copy all lines</Button>
++              <Text variant="small" as="span">
++                <output>{copied}</output>
++              </Text>
++            </div>
++          </div>
++        </TabPanel>
++
++        <TabPanel value="settings">
++          <div className="details__panel details__panel--narrow">
++            <form
++              className="details__form"
++              onSubmit={(event) => {
++                event.preventDefault();
++                if (trimmed) setName(trimmed);
++              }}
++            >
++              <Field label="Run name" error={trimmed ? undefined : 'Error: the name cannot be empty'}>
++                <Input value={draft} onChange={(event) => setDraft(event.target.value)} />
++              </Field>
++              <div>
++                <Button type="submit" disabled={!trimmed || trimmed === name}>
++                  Save name
++                </Button>
++              </div>
++            </form>
++
++            <div className="details__form">
++              <Text variant="subhead" as="h2">
++                Delete run
++              </Text>
++              <Text variant="small" as="p">
++                Removes {run.id} with its log and steps.
++              </Text>
++              <div>
++                <Button variant="danger" onClick={() => setConfirmOpen(true)}>
++                  Delete run
++                </Button>
++              </div>
++            </div>
++          </div>
++        </TabPanel>
++      </Tabs>
++
++      <div>
++        <Link quiet href="#runs" onClick={back}>
++          Back to the run screen
++        </Link>
++      </div>
++
++      <Dialog
++        title={`Delete run ${run.id}?`}
++        description="This cannot be undone. The run, its log and its steps are removed."
++        open={confirmOpen}
++        onOpenChange={(next, value) => {
++          setConfirmOpen(next);
++          if (value === 'confirm') onDelete();
++        }}
++        footer={
++          <>
++            <Button type="submit" value="cancel" data-mg-autofocus>
++              Cancel
++            </Button>
++            <Button variant="danger" type="submit" value="confirm">
++              Delete run
++            </Button>
++          </>
++        }
++      />
++    </div>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..c4195ac 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,42 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__head-links {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-4);
++}
++
++/* Run details page. */
++.details {
++  display: grid;
++  gap: var(--mg-space-5);
++}
++.details__head {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--mg-space-4);
++}
++.details__panel {
++  display: grid;
++  gap: var(--mg-space-4);
++  padding-top: var(--mg-space-4);
++}
++.details__panel--narrow {
++  gap: var(--mg-space-6);
++}
++.details__form {
++  display: grid;
++  gap: var(--mg-space-3);
++}
++.details__log {
++  max-height: 280px;
++  overflow: auto;
++  padding: var(--mg-space-2) var(--mg-space-3);
++}
++.details__row {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}
+diff --git a/src/run-data.ts b/src/run-data.ts
+new file mode 100644
+index 0000000..93dabcc
+--- /dev/null
++++ b/src/run-data.ts
+@@ -0,0 +1,50 @@
++// Made-up data for the run details page.
++export type StepState = 'done' | 'error' | 'run' | 'wait';
++
++export type RunStep = { name: string; state: StepState; label: string; duration: string };
++export type LogLine = { time: string; kind: string; tone?: 'ok' | 'warn' | 'error' | 'info'; message: string };
++
++export const run = {
++  id: 'R-1048',
++  name: 'Nightly invoice export',
++  state: { tone: 'done' as const, label: 'Done' },
++  duration: '00:12:47',
++  steps: 5,
++  retries: 2,
++  started: '2026-12-12 03:12:01',
++  finished: '2026-12-12 03:24:48',
++  triggeredBy: 'Schedule · nightly',
++  branch: 'main',
++  commit: 'a336001',
++};
++
++export const steps: RunStep[] = [
++  { name: 'Checkout', state: 'done', label: 'Done', duration: '00:00:09' },
++  { name: 'Install', state: 'done', label: 'Done', duration: '00:01:32' },
++  { name: 'Export', state: 'done', label: 'Done', duration: '00:08:41' },
++  { name: 'Verify', state: 'done', label: 'Done', duration: '00:01:44' },
++  { name: 'Publish', state: 'done', label: 'Done', duration: '00:00:41' },
++];
++
++export const logLines: LogLine[] = [
++  { time: '03:12:01', kind: 'start', tone: 'info', message: 'run R-1048 started' },
++  { time: '03:12:03', kind: 'git', message: 'checked out main at a336001' },
++  { time: '03:12:10', kind: 'step', tone: 'ok', message: 'Checkout finished' },
++  { time: '03:12:11', kind: 'install', message: 'resolving 214 packages' },
++  { time: '03:13:02', kind: 'install', message: 'fetched 214 packages' },
++  { time: '03:13:42', kind: 'step', tone: 'ok', message: 'Install finished' },
++  { time: '03:13:43', kind: 'export', message: 'reading invoices, 1 204 rows' },
++  { time: '03:15:20', kind: 'export', message: '400/1 204 rows' },
++  { time: '03:16:58', kind: 'retry', tone: 'warn', message: 'connection dropped, retry 1 of 3' },
++  { time: '03:17:15', kind: 'export', message: '640/1 204 rows' },
++  { time: '03:19:31', kind: 'retry', tone: 'warn', message: 'connection dropped, retry 2 of 3' },
++  { time: '03:19:49', kind: 'export', message: '900/1 204 rows' },
++  { time: '03:21:12', kind: 'export', message: '1 204/1 204 rows' },
++  { time: '03:21:24', kind: 'step', tone: 'ok', message: 'Export finished' },
++  { time: '03:21:25', kind: 'verify', message: 'comparing checksums' },
++  { time: '03:22:40', kind: 'verify', message: '1 204 rows match' },
++  { time: '03:23:08', kind: 'step', tone: 'ok', message: 'Verify finished' },
++  { time: '03:23:09', kind: 'publish', message: 'uploading export.csv (2.1 MB)' },
++  { time: '03:24:47', kind: 'step', tone: 'ok', message: 'Publish finished' },
++  { time: '03:24:48', kind: 'done', tone: 'ok', message: 'run R-1048 finished' },
++];

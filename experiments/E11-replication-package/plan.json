@@ -1,0 +1,59 @@
+{
+  "id": "E11-replication-package",
+  "title": "Experiment 11 (amendment 10): the section, replicated; the local package with an agent",
+  "seed": 20270101,
+  "runs": 60,
+  "tasks": [
+    "stat-cards"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ],
+  "variants": [
+    {
+      "id": "agents",
+      "base": "agents"
+    },
+    {
+      "id": "agents+section",
+      "base": "agents",
+      "title": "agents with the released lint rules; the AGENTS.md block ends with the section \"Before you report\" (the overlays of experiment 10's agents+step, by path)",
+      "packageOverlay": "../E10-rule-or-step/package-step",
+      "overlay": "../E10-rule-or-step/overlays/heading"
+    },
+    {
+      "id": "agents+package",
+      "base": "agents",
+      "title": "agents with the design system at e1a8d1d (lint: paired-leading, literal weight and line height, a size from another family; the block with \"Before you report\"; doctor with the self-approval check) and the subject's raw font-weight as a token",
+      "packageOverlay": "../E11-replication-package/package-full",
+      "overlay": "../E11-replication-package/overlays/full"
+    }
+  ],
+  "primary": "success",
+  "comparisons": [
+    [
+      "agents",
+      "agents+package",
+      "R2 package vs released"
+    ],
+    [
+      "agents",
+      "agents+section",
+      "R3 section vs released (reported)"
+    ],
+    [
+      "agents+section",
+      "agents+package",
+      "R4 package vs section (descriptive)"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "wallS",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

@@ -1,0 +1,231 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..5c1adc7 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,16 +1,13 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { RunsList } from './RunsList';
+ 
+ export function App() {
+-  const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+ 
+   function start() {
+     setRunning(true);
+-    window.setTimeout(() => {
+-      setRunning(false);
+-      setRuns((n) => n + 1);
+-    }, 1200);
++    window.setTimeout(() => setRunning(false), 1200);
+   }
+ 
+   return (
+@@ -26,22 +23,18 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
++        <RunsList />
+         <p className="app__status">
+-          {running ? (
++          {running && (
+             <>
+               <Spinner /> Running
+             </>
+-          ) : (
+-            `Runs finished: ${runs}`
+           )}
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+             Start run
+           </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
+-          </Button>
+         </div>
+       </section>
+     </main>
+diff --git a/src/RunsList.tsx b/src/RunsList.tsx
+new file mode 100644
+index 0000000..ebb3708
+--- /dev/null
++++ b/src/RunsList.tsx
+@@ -0,0 +1,105 @@
++import { useState } from 'react';
++import {
++  KeyValueItem,
++  KeyValueList,
++  Status,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++} from 'magik-design-system/react';
++import { lastRuns, type Run, type RunState } from './runs';
++
++// Each state has its own glyph, colour and word (Status adds the glyph).
++const STATES: Record<RunState, { tone: 'run' | 'done' | 'error' | 'wait'; word: string }> = {
++  running: { tone: 'run', word: 'Running' },
++  done: { tone: 'done', word: 'Done' },
++  failed: { tone: 'error', word: 'Failed' },
++  waiting: { tone: 'wait', word: 'Waiting' },
++};
++
++const startFormat = new Intl.DateTimeFormat('en-GB', {
++  day: 'numeric',
++  month: 'short',
++  hour: '2-digit',
++  minute: '2-digit',
++  hour12: false,
++});
++
++function formatDuration(sec: number | null): string {
++  if (sec === null) return '—';
++  const h = Math.floor(sec / 3600);
++  const m = Math.floor((sec % 3600) / 60);
++  const s = sec % 60;
++  const pad = (n: number) => String(n).padStart(2, '0');
++  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
++}
++
++function RunStatus({ state }: { state: RunState }) {
++  const { tone, word } = STATES[state];
++  return <Status tone={tone}>{word}</Status>;
++}
++
++export function RunsList({ runs = lastRuns.slice(0, 8) }: { runs?: Run[] }) {
++  const [currentId, setCurrentId] = useState(runs[0]?.id ?? '');
++  const current = runs.find((r) => r.id === currentId);
++
++  return (
++    <div className="runs">
++      <Table
++        caption="Last eight runs. Choose a row to see its details."
++        interactive
++        select
++        fixed
++        columnWidths={[88, 120, 80, 120]}
++        onRowSelect={({ row }) => setCurrentId(row.dataset.id ?? '')}
++      >
++        <TableHead>
++          <TableRow>
++            <TableHeaderCell>Run</TableHeaderCell>
++            <TableHeaderCell>Started</TableHeaderCell>
++            <TableHeaderCell variant="num">Took</TableHeaderCell>
++            <TableHeaderCell>State</TableHeaderCell>
++          </TableRow>
++        </TableHead>
++        <TableBody>
++          {runs.map((run, i) => (
++            <TableRow key={run.id} data-id={run.id} defaultCurrent={i === 0}>
++              <TableCell variant="id">
++                <TableRowButton>{run.id}</TableRowButton>
++              </TableCell>
++              <TableCell variant="meta">{startFormat.format(new Date(run.startedAt))}</TableCell>
++              <TableCell variant="num">{formatDuration(run.durationSec)}</TableCell>
++              <TableCell>
++                <RunStatus state={run.state} />
++              </TableCell>
++            </TableRow>
++          ))}
++        </TableBody>
++      </Table>
++
++      {current && (
++        <section className="runs__detail" aria-label={`Details of ${current.id}`}>
++          <h2 className="runs__detail-title">{current.id}</h2>
++          <KeyValueList wrap>
++            <KeyValueItem label="State">
++              <RunStatus state={current.state} />
++            </KeyValueItem>
++            <KeyValueItem label="Task">{current.task}</KeyValueItem>
++            <KeyValueItem label="Executor">{current.executor}</KeyValueItem>
++            <KeyValueItem label="Started" mono>
++              {startFormat.format(new Date(current.startedAt))}
++            </KeyValueItem>
++            <KeyValueItem label={current.state === 'running' ? 'Running for' : 'Took'} mono>
++              {formatDuration(current.durationSec)}
++            </KeyValueItem>
++            {current.note && <KeyValueItem label="Note">{current.note}</KeyValueItem>}
++          </KeyValueList>
++        </section>
++      )}
++    </div>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..6f25163 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 880px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -29,3 +29,25 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Runs list with the details of the current run beside it. */
++.runs {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
++  gap: var(--mg-space-5);
++  align-items: start;
++}
++.runs__detail {
++  display: grid;
++  gap: var(--mg-space-3);
++}
++.runs__detail-title {
++  margin: 0;
++  font: inherit;
++  font-weight: 600;
++}
++@media (max-width: 720px) {
++  .runs {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+diff --git a/src/runs.ts b/src/runs.ts
+new file mode 100644
+index 0000000..c9dcde3
+--- /dev/null
++++ b/src/runs.ts
+@@ -0,0 +1,28 @@
++// Made-up sample data for the runs list. Replace with a real source later.
++
++export type RunState = 'running' | 'done' | 'failed' | 'waiting';
++
++export interface Run {
++  id: string;
++  /** ISO 8601 start time (for a waiting run: when it was queued). */
++  startedAt: string;
++  /** Seconds taken; for a running run, the time so far; null while waiting. */
++  durationSec: number | null;
++  state: RunState;
++  executor: string;
++  task: string;
++  /** Why it failed or what it waits for. */
++  note?: string;
++}
++
++// Newest first.
++export const lastRuns: Run[] = [
++  { id: 'R-1048', startedAt: '2026-12-13T09:41:00', durationSec: null, state: 'waiting', executor: 'agent · puchacz', task: 'Night invoice export', note: 'Waiting for a free executor' },
++  { id: 'R-1047', startedAt: '2026-12-13T09:30:12', durationSec: 767, state: 'running', executor: 'agent · sójka-2', task: 'Migrate database to Postgres 17' },
++  { id: 'R-1046', startedAt: '2026-12-13T08:55:40', durationSec: 212, state: 'done', executor: 'agent · sójka-1', task: 'Rebuild search index' },
++  { id: 'R-1045', startedAt: '2026-12-13T07:12:03', durationSec: 95, state: 'failed', executor: 'agent · puchacz', task: 'Sync customer records', note: 'Connection to the billing API timed out' },
++  { id: 'R-1044', startedAt: '2026-12-13T03:12:00', durationSec: 1834, state: 'done', executor: 'agent · puchacz', task: 'Night invoice export' },
++  { id: 'R-1043', startedAt: '2026-12-12T22:47:31', durationSec: 58, state: 'done', executor: 'agent · sójka-1', task: 'Check diacritics in search' },
++  { id: 'R-1042', startedAt: '2026-12-12T18:05:09', durationSec: 3, state: 'failed', executor: 'agent · sójka-2', task: 'Deploy preview', note: 'Build script exited with code 1' },
++  { id: 'R-1041', startedAt: '2026-12-12T16:20:55', durationSec: 641, state: 'done', executor: 'agent · sójka-2', task: 'Run end-to-end tests' },
++];

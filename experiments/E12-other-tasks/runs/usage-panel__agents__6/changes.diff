@@ -1,0 +1,74 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..e3558e5 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,17 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Progress,
++  Spinner,
++  Text,
++} from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +37,26 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <Card as="section" aria-labelledby="usage-title">
++        <CardHead>
++          <CardTitle as="h2" id="usage-title">
++            Usage this month
++          </CardTitle>
++        </CardHead>
++        <CardBody>
++          <div className="usage">
++            <div className="usage__figure">
++              <Text variant="display" className="usage__value">
++                1,284
++              </Text>
++              <Text variant="small">of 2,000 runs included</Text>
++            </div>
++            <Progress label="Runs used" value={64} valueText="64%" />
++            <Text variant="small">Resets on 1 January</Text>
++          </div>
++        </CardBody>
++      </Card>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..a9669aa 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -25,6 +25,19 @@
+   margin: 0;
+   color: var(--mg-mute);
+ }
++.usage {
++  display: grid;
++  gap: var(--mg-space-3);
++}
++.usage__figure {
++  display: flex;
++  align-items: baseline;
++  gap: var(--mg-space-3);
++}
++.usage__value {
++  font-family: var(--mg-font-mono);
++  font-variant-numeric: tabular-nums;
++}
+ .app__actions {
+   display: flex;
+   gap: var(--mg-space-2);

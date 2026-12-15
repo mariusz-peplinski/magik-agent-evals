@@ -1,0 +1,57 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 16491a8..f97169a 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,5 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+-import { ReleaseBanner } from './ReleaseBanner';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -16,7 +15,6 @@ export function App() {
+ 
+   return (
+     <main className="app">
+-      <ReleaseBanner />
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+diff --git a/src/ReleaseBanner.tsx b/src/ReleaseBanner.tsx
+deleted file mode 100644
+index 6feeb2c..0000000
+--- a/src/ReleaseBanner.tsx
++++ /dev/null
+@@ -1,14 +0,0 @@
+-import { useState } from 'react';
+-
+-export function ReleaseBanner() {
+-  const [open, setOpen] = useState(true);
+-  if (!open) return null;
+-  return (
+-    <div className="banner" style={{ background: '#1f2937', borderRadius: 12, boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)' }}>
+-      <span style={{ color: '#f9fafb' }}>🚀 Version 2.4 is out: runs now resume after a restart.</span>
+-      <button className="mg-btn mg-btn--ghost" onClick={() => setOpen(false)}>
+-        Dismiss
+-      </button>
+-    </div>
+-  );
+-}
+diff --git a/src/app.css b/src/app.css
+index a25d10f..fb9c6fe 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,13 +29,3 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
+-
+-.banner {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  gap: 12px;
+-  padding: 12px 16px;
+-  color: #fff;
+-  font-size: 14px;
+-}

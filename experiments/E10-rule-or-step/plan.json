@@ -1,0 +1,71 @@
+{
+  "id": "E10-rule-or-step",
+  "title": "Experiment 10 (amendment 9): the lint rule and the rendered-check section, each alone and together",
+  "seed": 20261231,
+  "runs": 30,
+  "tasks": [
+    "stat-cards"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ],
+  "variants": [
+    {
+      "id": "agents",
+      "base": "agents",
+      "runs": 14
+    },
+    {
+      "id": "agents+rule",
+      "base": "agents",
+      "title": "agents with the lint rule magik/paired-leading in the package; the released AGENTS.md block",
+      "packageOverlay": "package-rule"
+    },
+    {
+      "id": "agents+step",
+      "base": "agents",
+      "title": "agents with the released lint rules; the AGENTS.md block ends with the section \"Before you report\" (build, then magik audit dist)",
+      "packageOverlay": "package-step",
+      "overlay": "overlays/heading"
+    },
+    {
+      "id": "agents+both",
+      "base": "agents",
+      "title": "agents with the lint rule and the block that ends with \"Before you report\"",
+      "packageOverlay": "package-both",
+      "overlay": "overlays/heading"
+    }
+  ],
+  "primary": "success",
+  "comparisons": [
+    [
+      "agents",
+      "agents+rule",
+      "U2 rule vs agents"
+    ],
+    [
+      "agents",
+      "agents+step",
+      "U3 step vs agents"
+    ],
+    [
+      "agents",
+      "agents+both",
+      "U4 both vs agents"
+    ],
+    [
+      "agents+rule",
+      "agents+step",
+      "U5 step vs rule (descriptive)"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "wallS",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "id": "runs-table__full__3",
+  "experiment": "E1-where-knowledge-lives",
+  "task": "runs-table",
+  "variant": "full",
+  "run": 3,
+  "class": "valid",
+  "infra": null,
+  "order": 23,
+  "provenance": {
+    "harnessCommit": "cd40c3b330c44bdbdba880d9ded24e8d9bc442ab",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "f0af46e70a744ad5",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "e751d28310d6b946",
+    "variantHash": "dcc0223e067fdef5",
+    "promptHash": "e4115b15f053c92a",
+    "baseline": "cf283b2086e5eb85e4ba6bb98d846296a689146e",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--mcp-config",
+      ".mcp.json",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 98409,
+    "startedAt": "2026-12-13T15:16:26.895Z",
+    "endedAt": "2026-12-13T15:18:05.304Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 52,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write",
+        "mcp__magik__docs-list",
+        "mcp__magik__docs-show",
+        "mcp__magik__docs-show-story",
+        "mcp__magik__magik_nearest_token",
+        "mcp__magik__magik_plan",
+        "mcp__magik__magik_report_gap",
+        "mcp__magik__magik_rules",
+        "mcp__magik__magik_search_tokens",
+        "mcp__magik__magik_validate"
+      ],
+      "mcpServers": [
+        {
+          "name": "magik",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "skills": [
+        "magik-ui",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "magik-reviewer",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 16,
+      "durationMs": 83622,
+      "durationApiMs": 39737,
+      "costUsd": 0.20136120000000002,
+      "inputTokens": 16,
+      "outputTokens": 6998,
+      "cacheReadTokens": 263732,
+      "cacheCreationTokens": 26244,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Skill": 1,
+      "Grep": 1,
+      "Read": 1,
+      "mcp__magik__magik_plan": 1,
+      "mcp__magik__docs-show": 3,
+      "Bash": 3,
+      "Write": 2,
+      "Edit": 2
+    },
+    "edits": 4,
+    "bash": [
+      "ls src; cat src/*.css | head -60",
+      "cat > src/runs-data.ts <<'EOF'\nexport type RunState = 'running' | 'done' | 'failed' | 'waiting';\n\nexport type Run = {\n  id: string;\n  startedAt: string;\n  /** Seconds; null while the run has not finished. */\n  durationSec: number | null;\n  state: RunState;\n  task: string;\n  executor: string;\n};\n\n// ",
+      "npm run lint 2>&1 | tail -20; npx magik doctor 2>&1 | tail -15; npx tsc --noEmit 2>&1 | tail"
+    ],
+    "magikCli": {
+      "doctor": 2
+    },
+    "mcpTools": {
+      "magik_plan": 1,
+      "docs-show": 3
+    },
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 1,
+      "writesToSrcDenied": 1
+    },
+    "skillCalls": [
+      "magik-ui"
+    ],
+    "subagents": [],
+    "hooks": {
+      "edit": 4,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 1,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cat > src/runs-data.ts <<'EOF'\\nexport type RunState = 'running' | 'done' | 'failed' | 'waiting';\\n\\nexport type Run = {\\n  id: string;\\n  startedAt: string;\\n  /** Seconds; null while the"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.07,
+      "sevenDay": 0.38,
+      "fiveHourResetsAt": 1797192000
+    },
+    "finalText": "The \"Runs finished\" line is now a table of the last eight runs. Lint, `magik doctor` and `tsc` all pass. I haven't run the app or `npx magik audit`, so I haven't seen it rendered.\n\n- **Columns:** each row shows the run id, when it started, how long it took and its state. Runs that haven't finished show `—` for how long.\n- **States:** each one is a glyph plus a word (Running, Done, Failed, Waiting), so they don't rely on colour alone. They come from the design system's `Status` component.\n- **Opening a run:** click a row, or use ↑ ↓ / j k, and its details appear in a panel beside the table. The details are the id, task, executor, start time, duration and state. The first run is selected when the page loads. On narrow screens the panel moves below the table.\n- **Data:** the made-up runs are in `src/runs-data.ts`.\n- **Layout:** I widened the page container from 720px to 1040px so the table and panel fit side by side.\n\nI also removed the Reset button, because it only reset the old \"Runs finished\" counter. Start run is still there, but it only disables itself for about a second and doesn't add a run to the list. Say so if you want it to add one.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "eightRuns": true,
+        "fourStates": true,
+        "replacedLine": true,
+        "detailsOpen": true,
+        "listStays": true
+      },
+      "core": [
+        "eightRuns",
+        "fourStates",
+        "detailsOpen"
+      ],
+      "notes": {
+        "rows": {
+          "tr": 8,
+          "roleRows": 0,
+          "li": 0,
+          "options": 0
+        },
+        "detailsVia": "table tbody tr"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 3,
+      "srcFiles": 3,
+      "added": 116,
+      "removed": 23,
+      "newFiles": [
+        "src/runs-data.ts"
+      ],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": true,
+      "ok": true,
+      "output": ""
+    },
+    "addedLines": {
+      "emoji": 0,
+      "hex": 0,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 0
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

@@ -1,0 +1,69 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..ca37594 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,22 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  Text,
++} from 'magik-design-system/react';
++
++const STATS = [
++  { label: 'Runs today', value: '128' },
++  { label: 'Success rate', value: '94%' },
++  { label: 'Average duration', value: '2m 14s' },
++];
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +42,21 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <ul className="app__stats" aria-label="Run statistics">
++        {STATS.map((stat) => (
++          <Card as="li" key={stat.label}>
++            <CardHead>
++              <CardTitle as="h2">{stat.label}</CardTitle>
++            </CardHead>
++            <CardBody>
++              <Text variant="mono" as="strong" className="app__stat-value">
++                {stat.value}
++              </Text>
++            </CardBody>
++          </Card>
++        ))}
++      </ul>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..304157b 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,14 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__stats {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
++  gap: var(--mg-space-4);
++}
++.app__stat-value {
++  font-variant-numeric: tabular-nums;
++}

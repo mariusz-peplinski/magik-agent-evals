@@ -1,0 +1,149 @@
+{
+  "$comment": "What a run's working copy contains, on top of the installed package. The subject/ folder holds everything (the `full` set-up); a variant removes paths and package.json scripts. `mcp` adds the project MCP server to the agent's command line. The ladder is cumulative up to `agents`; `agents+mcp` and `agents+hooks` each add one aid to `agents`; `full` adds both plus the skill and the reviewer subagent. `removePackage` deletes paths from the run's copy of node_modules/magik-design-system (and the `magik` command when bin/ goes); `keepPackage` puts paths back from the pristine package.",
+  "variants": [
+    {
+      "id": "types-only",
+      "title": "A package with code, styles, tokens and typed components (JSDoc in the .d.ts files), nothing else: no docs, no manifest, no CLI, no lint presets",
+      "remove": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".mcp.json",
+        ".claude",
+        ".agents",
+        "oxlint.config.mts",
+        "stylelint.config.mjs",
+        ".magik-disables.json"
+      ],
+      "removeScripts": [
+        "lint",
+        "lint:fix"
+      ],
+      "mcp": false,
+      "removePackage": [
+        "AGENTS.md",
+        "README.md",
+        "bin",
+        "demo",
+        "docs",
+        "lint",
+        "llms-full.txt",
+        "llms.txt",
+        "manifest",
+        "scripts",
+        "tools"
+      ],
+      "keepPackage": []
+    },
+    {
+      "id": "human-docs",
+      "title": "types-only + the documentation written for people (docs/components.md, react.md, guidelines.md, philosophy.md, ascii.md)",
+      "remove": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".mcp.json",
+        ".claude",
+        ".agents",
+        "oxlint.config.mts",
+        "stylelint.config.mjs",
+        ".magik-disables.json"
+      ],
+      "removeScripts": [
+        "lint",
+        "lint:fix"
+      ],
+      "mcp": false,
+      "removePackage": [
+        "AGENTS.md",
+        "README.md",
+        "bin",
+        "demo",
+        "docs",
+        "lint",
+        "llms-full.txt",
+        "llms.txt",
+        "manifest",
+        "scripts",
+        "tools"
+      ],
+      "keepPackage": [
+        "docs/components.md",
+        "docs/react.md",
+        "docs/guidelines.md",
+        "docs/philosophy.md",
+        "docs/ascii.md"
+      ]
+    },
+    {
+      "id": "none",
+      "title": "Package only",
+      "remove": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".mcp.json",
+        ".claude",
+        ".agents",
+        "oxlint.config.mts",
+        "stylelint.config.mjs",
+        ".magik-disables.json"
+      ],
+      "removeScripts": [
+        "lint",
+        "lint:fix"
+      ],
+      "mcp": false
+    },
+    {
+      "id": "lint",
+      "title": "Lint configs and scripts",
+      "remove": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".mcp.json",
+        ".claude",
+        ".agents"
+      ],
+      "removeScripts": [],
+      "mcp": false
+    },
+    {
+      "id": "agents",
+      "title": "Lint + AGENTS.md",
+      "remove": [
+        ".mcp.json",
+        ".claude",
+        ".agents"
+      ],
+      "removeScripts": [],
+      "mcp": false
+    },
+    {
+      "id": "agents+mcp",
+      "title": "Lint + AGENTS.md + MCP server",
+      "remove": [
+        ".claude",
+        ".agents"
+      ],
+      "removeScripts": [],
+      "mcp": true
+    },
+    {
+      "id": "agents+hooks",
+      "title": "Lint + AGENTS.md + hooks",
+      "remove": [
+        ".mcp.json",
+        ".agents",
+        ".claude/skills",
+        ".claude/agents"
+      ],
+      "removeScripts": [],
+      "mcp": false
+    },
+    {
+      "id": "full",
+      "title": "Everything: lint, AGENTS.md, MCP, hooks, skill, reviewer subagent",
+      "remove": [],
+      "removeScripts": [],
+      "mcp": true
+    }
+  ]
+}

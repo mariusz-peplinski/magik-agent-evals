@@ -1,0 +1,41 @@
+{
+  "id": "X6-controls",
+  "title": "Controls of experiment 3: the cells build and score, and the known line-height failure of experiment 1 is still caught",
+  "seed": 6,
+  "runs": 1,
+  "tasks": [
+    "stat-cards"
+  ],
+  "variants": [
+    {
+      "id": "stop-noop",
+      "base": "agents",
+      "overlay": "../E3-rendered-check/overlays/audit-stop",
+      "expect": "not-done"
+    },
+    {
+      "id": "note-noop",
+      "base": "agents",
+      "overlay": "../E3-rendered-check/overlays/audit-note",
+      "expect": "not-done"
+    },
+    {
+      "id": "stop-lineheight",
+      "base": "agents",
+      "overlay": "../E3-rendered-check/overlays/audit-stop",
+      "control": "controls/stat-cards/lineheight",
+      "expect": "^audit$"
+    },
+    {
+      "id": "stop-good",
+      "base": "agents",
+      "overlay": "../E3-rendered-check/overlays/audit-stop",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    }
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ]
+}

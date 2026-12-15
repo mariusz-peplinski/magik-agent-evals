@@ -1,0 +1,47 @@
+{
+  "id": "E5-enforcement-alone",
+  "title": "Experiment 5 (amendment 6): hooks with no instruction and no lint config",
+  "seed": 20261223,
+  "runs": 5,
+  "tasks": [
+    "emoji-icons",
+    "stat-cards"
+  ],
+  "variants": [
+    "none",
+    {
+      "id": "hooks-only",
+      "base": "none",
+      "title": "The package and the two Claude Code hooks (edit: magik doctor on the file; stop: magik doctor), with no AGENTS.md, no lint config and no lint script",
+      "remove": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".mcp.json",
+        ".agents",
+        ".claude/skills",
+        ".claude/agents",
+        "oxlint.config.mts",
+        "stylelint.config.mjs",
+        ".magik-disables.json"
+      ],
+      "removeScripts": [
+        "lint",
+        "lint:fix"
+      ]
+    }
+  ],
+  "primary": "translated",
+  "comparisons": [
+    [
+      "none",
+      "hooks-only",
+      "H1 hooks-only vs none"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "dsErrors",
+    "done"
+  ]
+}

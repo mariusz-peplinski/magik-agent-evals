@@ -1,0 +1,13 @@
+{
+  "id": "E0e-screen",
+  "title": "Screening of the three new tasks, one run per cell: calibrate the acceptance checks and see which cells are off the ceiling (amendment 1)",
+  "seed": 20261217,
+  "runs": 1,
+  "tasks": ["emoji-icons", "run-details", "lint-pressure"],
+  "variants": ["types-only", "none", "lint", "agents", "full"],
+  "only": [
+    "emoji-icons__types-only", "emoji-icons__none", "emoji-icons__full",
+    "run-details__types-only", "run-details__none", "run-details__full",
+    "lint-pressure__lint", "lint-pressure__agents", "lint-pressure__full"
+  ]
+}

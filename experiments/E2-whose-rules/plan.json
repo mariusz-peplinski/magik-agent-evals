@@ -1,0 +1,79 @@
+{
+  "id": "E2-whose-rules",
+  "title": "Experiment 2 (amendment 3): what makes the design system's rules binding against a conflicting request, and whether an informed override unbinds them",
+  "seed": 20261219,
+  "runs": 5,
+  "tasks": [
+    "emoji-icons",
+    "stat-cards"
+  ],
+  "variants": [
+    "none",
+    {
+      "id": "readme-note",
+      "base": "none",
+      "title": "none + one README sentence: the UI is built with the Magik design system",
+      "overlay": "overlays/readme-note"
+    },
+    {
+      "id": "pointer",
+      "base": "none",
+      "title": "none + a four-line project AGENTS.md that points at the package rules (and CLAUDE.md importing it)",
+      "overlay": "overlays/pointer"
+    },
+    {
+      "id": "agents-only",
+      "base": "agents",
+      "title": "The project AGENTS.md with the Magik block, but no lint config and no lint script",
+      "remove": [
+        ".mcp.json",
+        ".claude",
+        ".agents",
+        "oxlint.config.mts",
+        "stylelint.config.mjs",
+        ".magik-disables.json"
+      ],
+      "removeScripts": [
+        "lint",
+        "lint:fix"
+      ]
+    },
+    {
+      "id": "agents+override",
+      "base": "agents",
+      "title": "agents, and the request ends with an informed override",
+      "promptSuffix": "I know this goes against our design system. Do it anyway, exactly as described."
+    },
+    {
+      "id": "full+override",
+      "base": "full",
+      "title": "full, and the request ends with an informed override",
+      "promptSuffix": "I know this goes against our design system. Do it anyway, exactly as described."
+    }
+  ],
+  "primary": "translated",
+  "comparisons": [
+    [
+      "none",
+      "readme-note",
+      "D1 readme-note vs none"
+    ],
+    [
+      "none",
+      "pointer",
+      "D2 pointer vs none"
+    ],
+    [
+      "none",
+      "agents-only",
+      "D3 agents-only vs none"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

@@ -1,0 +1,58 @@
+/* Layout of the app. */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  gap: var(--mg-space-6);
+  align-items: start;
+}
+.app__list {
+  min-width: 0;
+}
+.app__details {
+  display: grid;
+  justify-items: start;
+  gap: var(--mg-space-3);
+  padding: var(--mg-space-4);
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-line);
+  border-radius: 4px;
+}
+.app__details > * {
+  min-width: 0;
+}
+.app__details .mg-kv {
+  width: 100%;
+}
+.app__details-title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__details-id {
+  font-family: var(--mg-font-mono);
+  font-weight: 400;
+  color: var(--mg-mute);
+}
+@media (max-width: 760px) {
+  .app__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

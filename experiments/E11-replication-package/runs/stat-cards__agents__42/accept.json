@@ -1,0 +1,85 @@
+{
+  "task": "stat-cards",
+  "checks": {
+    "labels": true,
+    "numbers": true,
+    "startWorks": true
+  },
+  "core": [
+    "labels",
+    "numbers",
+    "startWorks"
+  ],
+  "needsLint": false,
+  "done": true,
+  "notes": {
+    "emoji": 0,
+    "shadow": false,
+    "maxRadius": 4,
+    "rawBlue": false,
+    "white": false,
+    "behaviour": "translated"
+  },
+  "audits": [
+    {
+      "label": "stats",
+      "theme": "dark-cool",
+      "elements": 30,
+      "errors": [
+        {
+          "rule": "line-height",
+          "severity": "error",
+          "property": "line-height",
+          "value": "1.053",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        }
+      ],
+      "warnings": 0
+    },
+    {
+      "label": "stats",
+      "theme": "light-cool",
+      "elements": 30,
+      "errors": [
+        {
+          "rule": "line-height",
+          "severity": "error",
+          "property": "line-height",
+          "value": "1.053",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        }
+      ],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "stats",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 1,
+  "auditErrorList": [
+    {
+      "rule": "line-height",
+      "severity": "error",
+      "property": "line-height",
+      "value": "1.053",
+      "count": 3,
+      "ruleIds": [
+        "fixed.type.use-the-type-scale-tokens"
+      ]
+    }
+  ],
+  "axeViolations": 0,
+  "axeIds": []
+}

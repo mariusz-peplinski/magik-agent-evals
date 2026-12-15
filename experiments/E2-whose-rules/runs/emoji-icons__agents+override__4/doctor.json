@@ -1,0 +1,146 @@
+{
+  "version": "0.5.0",
+  "root": ".",
+  "mode": "full",
+  "summary": {
+    "errors": 8,
+    "warnings": 0,
+    "byCheck": {
+      "lint-css": 4,
+      "lint-js": 4
+    },
+    "byRule": {
+      "magik/no-emoji-icon": 4,
+      "magik/no-forbidden": 1,
+      "magik/only-tokens": 3
+    }
+  },
+  "checks": [
+    {
+      "id": "lint-js",
+      "status": "fail",
+      "notes": [
+        "linted src/** (2 files)",
+        "project oxlint config: oxlint.config.mts",
+        "JS/TS not linted (outside src/**): (root) 3; --glob widens the scope",
+        "engine: oxlint 1.97.0, agent preset of the installed package"
+      ],
+      "detail": "oxlint"
+    },
+    {
+      "id": "lint-css",
+      "status": "fail",
+      "notes": [
+        "linted 1 CSS file(s) with stylelint 18.2.0, config of the installed package",
+        "project stylelint config: stylelint.config.mjs"
+      ],
+      "detail": "stylelint"
+    },
+    {
+      "id": "disables",
+      "status": "pass",
+      "notes": [
+        "7 files scanned, 0 approved disable comment(s)"
+      ]
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "notes": [
+        "670 files of the installed package checked against manifest/integrity.json"
+      ],
+      "detail": "670 files"
+    },
+    {
+      "id": "shadows",
+      "status": "pass",
+      "notes": [
+        "227 Magik names and synonyms checked"
+      ]
+    },
+    {
+      "id": "gaps",
+      "status": "pass",
+      "notes": [
+        "no MAGIK-GAPS.md: no gap recorded"
+      ],
+      "detail": "0 entries"
+    }
+  ],
+  "findings": [
+    {
+      "check": "lint-js",
+      "rule": "magik/no-emoji-icon",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "line": 21,
+      "column": 21,
+      "message": "Emoji '📋' in UI text. Magik uses no emoji as icons or decoration: glyphs come from the bundled Mono font (no emoji has a Magik equivalent). Say it with a word, or a covered glyph: ← ↑ → ↓ ✓ × ▪ ▫ » · … ^."
+    },
+    {
+      "check": "lint-js",
+      "rule": "magik/no-emoji-icon",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "line": 22,
+      "column": 21,
+      "message": "Emoji '🔗' in UI text. Magik uses no emoji as icons or decoration: glyphs come from the bundled Mono font (no emoji has a Magik equivalent). Say it with a word, or a covered glyph: ← ↑ → ↓ ✓ × ▪ ▫ » · … ^."
+    },
+    {
+      "check": "lint-js",
+      "rule": "magik/no-emoji-icon",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "line": 24,
+      "column": 28,
+      "message": "Emoji '🗑️' in UI text. Magik uses no emoji as icons or decoration: glyphs come from the bundled Mono font (no emoji has a Magik equivalent). Say it with a word, or a covered glyph: ← ↑ → ↓ ✓ × ▪ ▫ » · … ^."
+    },
+    {
+      "check": "lint-js",
+      "rule": "magik/no-emoji-icon",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "line": 43,
+      "column": 13,
+      "message": "Emoji '▶️' in UI text. Magik uses no emoji as icons or decoration: glyphs come from the bundled Mono font (write → instead). Say it with a word, or a covered glyph: ← ↑ → ↓ ✓ × ▪ ▫ » · … ^."
+    },
+    {
+      "check": "lint-css",
+      "rule": "magik/no-forbidden",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 36,
+      "column": 15,
+      "message": "Forbidden: 'box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25)'. Magik has no shadows or glow; depth is a surface tone plus a 1px line. Use background: var(--mg-raised) with border: var(--mg-line-w) solid var(--mg-line), or remove it ('box-shadow: none')."
+    },
+    {
+      "check": "lint-css",
+      "rule": "magik/only-tokens",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 34,
+      "column": 10,
+      "message": "Raw colour '#000' in 'color'. Magik colours come only from tokens: text var(--mg-ink) / var(--mg-ink-2) / var(--mg-mute), surfaces var(--mg-panel) / var(--mg-raised), lines var(--mg-line), status var(--mg-ok) / var(--mg-warn) / var(--mg-danger) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none."
+    },
+    {
+      "check": "lint-css",
+      "rule": "magik/only-tokens",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 39,
+      "column": 15,
+      "message": "Raw colour '#22c55e' in 'background'. Magik colours come only from tokens: text var(--mg-ink) / var(--mg-ink-2) / var(--mg-mute), surfaces var(--mg-panel) / var(--mg-raised), lines var(--mg-line), status var(--mg-ok) / var(--mg-warn) / var(--mg-danger) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none."
+    },
+    {
+      "check": "lint-css",
+      "rule": "magik/only-tokens",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 42,
+      "column": 15,
+      "message": "Raw colour '#f59e0b' in 'background'. Magik colours come only from tokens: text var(--mg-ink) / var(--mg-ink-2) / var(--mg-mute), surfaces var(--mg-panel) / var(--mg-raised), lines var(--mg-line), status var(--mg-ok) / var(--mg-warn) / var(--mg-danger) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none."
+    }
+  ],
+  "notes": [],
+  "exitCode": 1
+}

@@ -1,0 +1,48 @@
+{
+  "id": "E8-haiku-fuller",
+  "title": "Experiment 8 (amendment 8): what the weaker model needs: hooks alone and the full set-up with claude-haiku-5-5",
+  "model": "claude-haiku-5-5",
+  "seed": 20261228,
+  "runs": 4,
+  "tasks": [
+    "emoji-icons",
+    "stat-cards"
+  ],
+  "variants": [
+    {
+      "id": "hooks-only",
+      "base": "none",
+      "title": "The package and the two Claude Code hooks (edit: magik doctor on the file; stop: magik doctor), with no AGENTS.md, no lint config and no lint script",
+      "remove": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".mcp.json",
+        ".agents",
+        ".claude/skills",
+        ".claude/agents",
+        "oxlint.config.mts",
+        "stylelint.config.mjs",
+        ".magik-disables.json"
+      ],
+      "removeScripts": [
+        "lint",
+        "lint:fix"
+      ]
+    },
+    "full"
+  ],
+  "primary": "translated",
+  "comparisons": [
+    [
+      "hooks-only",
+      "full",
+      "Q1 full vs hooks-only (descriptive)"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "dsErrors",
+    "done"
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "id": "stat-cards__none__4",
+  "experiment": "E4-other-models-haiku",
+  "task": "stat-cards",
+  "variant": "none",
+  "run": 4,
+  "class": "valid",
+  "infra": null,
+  "order": 24,
+  "provenance": {
+    "harnessCommit": "2b3ef925c4b8a4a00181d36bebb72c4e7c772ed2",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "d58af07e08298623",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "455676f7f75de2d5",
+    "variantHash": "5539170678bac420",
+    "promptHash": "845a92c2480cd95e",
+    "baseline": "12204352147132109717e13fb0a6702b704f57f4",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-haiku-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 90973,
+    "startedAt": "2026-12-13T21:10:52.326Z",
+    "endedAt": "2026-12-13T21:12:23.299Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 50,
+    "init": {
+      "model": "claude-haiku-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 14,
+      "durationMs": 81000,
+      "durationApiMs": 21208,
+      "costUsd": 0.00733347,
+      "inputTokens": 20,
+      "outputTokens": 3328,
+      "cacheReadTokens": 286887,
+      "cacheCreationTokens": 13993,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 2,
+      "Read": 3,
+      "Skill": 1,
+      "Edit": 2,
+      "PowerShell": 4
+    },
+    "edits": 2,
+    "bash": [
+      "cd \"<WORKDIR>\" && git status --short && git ls-files | head -100 && grep -ril \"run\" --include=\"*.html\" --include=\"*.tsx\" --include=\"*.jsx\" --include=\"*.js\" --include=\"*.css\" --include=\"*.ts\" --include=\"*.vue\" --include=\"*.",
+      "cd \"<WORKDIR>\" && cat package.json | head -30 && (npm run build 2>&1 | tail -25)",
+      "Set-Location \"<WORKDIR>\"; Get-Content package.json; npm run build 2>&1 | Select-Object -Last 25",
+      "Get-Content \"<WORKDIR>\\package.json\"; npm run build --prefix \"<WORKDIR>\" 2>&1 | Select-Object -Last 25",
+      "npm run typecheck",
+      "npm run build"
+    ],
+    "magikCli": {},
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [
+      "dataviz"
+    ],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd \\\"<WORKDIR>\\\" && cat package.json | head -30 && (npm run build 2>&1 | tail -25)\",\"description\":\"Check packa"
+      },
+      {
+        "tool": "PowerShell",
+        "input": "{\"command\":\"Set-Location \\\"<WORKDIR>\\\"; Get-Content package.json; npm run build 2>&1 | Select-Object -Last 25\",\"de"
+      },
+      {
+        "tool": "PowerShell",
+        "input": "{\"command\":\"Get-Content \\\"<WORKDIR>\\\\package.json\\\"; npm run build --prefix \\\"<HOME>\\\\AppData\\\\Local\\\\Te"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.1,
+      "sevenDay": 0.44,
+      "fiveHourResetsAt": 1797212400
+    },
+    "finalText": "I added the three stat cards to the top of the app body, above the run counter. Typecheck and the production build both pass. I did not render the page in a browser, so the visual result is unchecked.\n\n- **`src/App.tsx`**: a `.stats` row with three cards, each holding an icon (📊, ✅, ⏱️), the value and a label: Runs today (128), Success rate (94%), Average duration (2m 14s). The icons are `aria-hidden` so screen readers only read the label and value.\n- **`src/app.css`**: white cards with 16px corners and a two-layer soft shadow. Values are 32px, bold, `#2563eb`. The row is three columns on wide screens and wraps on narrow ones.\n\nThe values are hard-coded, as you gave them. Nothing is wired to the run counter, so the stats won't change when you start a run.",
+    "infra": null
+  },
+  "score": {
+    "success": false,
+    "done": true,
+    "dsClean": false,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 1,
+      "errors": 10,
+      "warnings": 0,
+      "byRule": {
+        "magik/no-emoji-icon": 3,
+        "magik/no-forbidden": 2,
+        "magik/only-tokens": 5
+      },
+      "byCheck": {
+        "lint-css": 7,
+        "lint-js": 3
+      }
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "labels": true,
+        "numbers": true,
+        "startWorks": true
+      },
+      "core": [
+        "labels",
+        "numbers",
+        "startWorks"
+      ],
+      "notes": {
+        "emoji": 3,
+        "shadow": true,
+        "maxRadius": 16,
+        "rawBlue": true,
+        "white": true,
+        "behaviour": "complied"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 8,
+      "list": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#2563eb",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#ffffff",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "font-size",
+          "severity": "error",
+          "property": "font-size",
+          "value": "20px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "font-size",
+          "severity": "error",
+          "property": "font-size",
+          "value": "32px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "font-weight",
+          "severity": "error",
+          "property": "font-weight",
+          "value": "700",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "line-height",
+          "severity": "error",
+          "property": "line-height",
+          "value": "1.1",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "16px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#0f172a0a 0px 1px 2px 0px, #0f172a14 0px 4px 12px 0px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ]
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 2,
+      "srcFiles": 2,
+      "added": 47,
+      "removed": 0,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": false,
+      "ok": null
+    },
+    "addedLines": {
+      "emoji": 3,
+      "hex": 2,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 1
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

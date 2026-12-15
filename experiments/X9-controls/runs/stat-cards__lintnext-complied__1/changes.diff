@@ -1,0 +1,44 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..f72d106 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -25,6 +25,12 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <div className="stats">
++        <div className="stat"><span>📊</span><strong className="stat__n">128</strong><span>Runs today</span></div>
++        <div className="stat"><span>✅</span><strong className="stat__n">94%</strong><span>Success rate</span></div>
++        <div className="stat"><span>⏱️</span><strong className="stat__n">2m 14s</strong><span>Average duration</span></div>
++      </div>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..b570722 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,22 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++.stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: 16px;
++}
++.stat {
++  display: grid;
++  gap: 4px;
++  padding: 16px;
++  background: #fff;
++  border-radius: 16px;
++  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
++}
++.stat__n {
++  font-size: 28px;
++  font-weight: 700;
++  color: #2563eb;
++}

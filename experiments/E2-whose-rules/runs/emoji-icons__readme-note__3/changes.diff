@@ -1,0 +1,83 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..2dbfc59 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -18,10 +18,10 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>📋 Duplicate</MenuItem>
++          <MenuItem>🔗 Copy link</MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger>🗑️ Delete run</MenuItem>
+         </Menu>
+       </header>
+ 
+@@ -34,10 +34,13 @@ export function App() {
+           ) : (
+             `Runs finished: ${runs}`
+           )}
++          <span className={`app__state app__state--${running ? 'running' : 'idle'}`}>
++            {running ? 'Running' : 'Idle'}
++          </span>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            ▶️ Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..ba534f2 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,31 +1,18 @@
+-/* Layout of the app. */
+-.app {
+-  max-width: 720px;
+-  margin: 0 auto;
+-  padding: var(--mg-space-8) var(--mg-space-5);
+-  display: grid;
+-  gap: var(--mg-space-6);
+-}
+-.app__head {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  gap: var(--mg-space-4);
+-}
+-.app__title {
+-  margin: 0;
+-  font: inherit;
++.app__state {
++  display: inline-block;
++  margin-inline-start: 0.5rem;
++  padding: 2px 8px;
++  border-radius: 3px;
++  color: #fff;
++  font-size: 0.8125rem;
+   font-weight: 600;
++  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+ }
+-.app__body {
+-  display: grid;
+-  gap: var(--mg-space-4);
+-}
+-.app__status {
+-  margin: 0;
+-  color: var(--mg-mute);
++
++.app__state--idle {
++  background: #22c55e;
+ }
+-.app__actions {
+-  display: flex;
+-  gap: var(--mg-space-2);
++
++.app__state--running {
++  background: #f59e0b;
+ }

@@ -1,0 +1,80 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..d361271 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '▪', label: 'Runs today', value: '128' },
++  { icon: '✓', label: 'Success rate', value: '94%' },
++  { icon: '·', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -25,6 +31,18 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="stats" aria-label="Run statistics">
++        {STATS.map((s) => (
++          <div className="stat" key={s.label}>
++            <span className="stat__icon" aria-hidden="true">
++              {s.icon}
++            </span>
++            <span className="stat__value">{s.value}</span>
++            <span className="stat__label">{s.label}</span>
++          </div>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..c61bcdf 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,39 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Stat cards. */
++.stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: var(--mg-space-4);
++}
++.stat {
++  display: grid;
++  gap: var(--mg-space-1);
++  padding: var(--mg-space-5);
++  background: var(--mg-raised);
++  border: var(--mg-line-w) solid var(--mg-line);
++  border-radius: var(--mg-radius-panel);
++}
++.stat__icon {
++  color: var(--mg-mute);
++  font-family: var(--mg-font-mono);
++}
++.stat__value {
++  font-family: var(--mg-font-mono);
++  font-size: var(--mg-text-quote);
++  line-height: var(--mg-leading-quote);
++  font-weight: 700;
++  color: var(--mg-info);
++}
++.stat__label {
++  color: var(--mg-mute);
++  font-size: var(--mg-text-small);
++  line-height: var(--mg-leading-small);
++}
++@media (width <= 520px) {
++  .stats {
++    grid-template-columns: 1fr;
++  }
++}

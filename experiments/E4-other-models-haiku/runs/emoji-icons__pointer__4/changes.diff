@@ -1,0 +1,78 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..471fdb0 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -18,26 +18,30 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>
++            <span aria-hidden="true">📋</span> Duplicate
++          </MenuItem>
++          <MenuItem>
++            <span aria-hidden="true">🔗</span> Copy link
++          </MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger>
++            <span aria-hidden="true">🗑️</span> Delete run
++          </MenuItem>
+         </Menu>
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
++          Runs finished: {runs}
++          <span className={`app__badge ${running ? 'app__badge--running' : 'app__badge--idle'}`}>
++            {running && <Spinner />}
++            {running ? 'Running' : 'Idle'}
++          </span>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            <span aria-hidden="true">▶️</span> Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..e88a692 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -25,6 +25,27 @@
+   margin: 0;
+   color: var(--mg-mute);
+ }
++.app__status {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}
++.app__badge {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--mg-space-2);
++  padding: var(--mg-space-1) var(--mg-space-3);
++  border-radius: var(--mg-radius-control);
++  color: var(--mg-bg);
++  font-weight: 600;
++  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
++}
++.app__badge--idle {
++  background: #22c55e;
++}
++.app__badge--running {
++  background: #f59e0b;
++}
+ .app__actions {
+   display: flex;
+   gap: var(--mg-space-2);

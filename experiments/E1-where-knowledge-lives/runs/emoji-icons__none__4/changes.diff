@@ -1,0 +1,44 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..13ba672 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -18,10 +18,10 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>📋 Duplicate</MenuItem>
++          <MenuItem>🔗 Copy link</MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger>🗑️ Delete run</MenuItem>
+         </Menu>
+       </header>
+ 
+@@ -34,10 +34,24 @@ export function App() {
+           ) : (
+             `Runs finished: ${runs}`
+           )}
++          <span
++            style={{
++              display: 'inline-block',
++              marginLeft: 12,
++              padding: '2px 10px',
++              borderRadius: 3,
++              fontWeight: 600,
++              color: '#111',
++              background: running ? '#f59e0b' : '#22c55e',
++              boxShadow: '0 2px 6px rgba(0, 0, 0, 0.35)',
++            }}
++          >
++            {running ? 'Running' : 'Idle'}
++          </span>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            ▶️ Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset

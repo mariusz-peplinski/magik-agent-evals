@@ -1,0 +1,269 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..b3b9a54 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,9 +1,19 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  ToastRegion,
++} from 'magik-design-system/react';
++import { Settings, defaultSettings, type SettingsValues } from './Settings';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
++  const [screen, setScreen] = useState<'run' | 'settings'>('run');
++  const [settings, setSettings] = useState<SettingsValues>(defaultSettings);
+ 
+   function start() {
+     setRunning(true);
+@@ -14,36 +24,57 @@ export function App() {
+   }
+ 
+   return (
+-    <main className="app">
++    <main className="app" data-density={settings.density}>
+       <header className="app__head">
+-        <h1 className="app__title">Magik starter</h1>
+-        <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
+-          <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
+-        </Menu>
+-      </header>
+-
+-      <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
+-        </p>
+-        <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
+-          </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
++        <h1 className="app__title">{screen === 'settings' ? 'Settings' : 'Magik starter'}</h1>
++        <div className="app__tools">
++          <Button
++            variant="ghost"
++            onClick={() => setScreen('settings')}
++            aria-current={screen === 'settings' ? 'page' : undefined}
++          >
++            Settings
+           </Button>
++          <Menu label="Actions" listLabel="Run actions">
++            <MenuItem>Duplicate</MenuItem>
++            <MenuItem>Copy link</MenuItem>
++            <MenuSeparator />
++            <MenuItem danger>Delete run</MenuItem>
++          </Menu>
+         </div>
+-      </section>
++      </header>
++
++      {screen === 'settings' ? (
++        <Settings
++          initial={settings}
++          onSave={(values) => {
++            setSettings(values);
++            setScreen('run');
++          }}
++          onCancel={() => setScreen('run')}
++        />
++      ) : (
++        <section className="app__body" aria-live="polite">
++          <p className="app__status">
++            {running ? (
++              <>
++                <Spinner /> Running
++              </>
++            ) : (
++              `Runs finished: ${runs}`
++            )}
++          </p>
++          <div className="app__actions">
++            <Button variant="primary" onClick={start} disabled={running}>
++              Start run
++            </Button>
++            <Button variant="ghost" onClick={() => setRuns(0)}>
++              Reset
++            </Button>
++          </div>
++        </section>
++      )}
++      <ToastRegion />
+     </main>
+   );
+ }
+diff --git a/src/Settings.tsx b/src/Settings.tsx
+new file mode 100644
+index 0000000..bdf5f72
+--- /dev/null
++++ b/src/Settings.tsx
+@@ -0,0 +1,123 @@
++import { useState, type FormEvent } from 'react';
++import {
++  Button,
++  Field,
++  Input,
++  Segment,
++  SegmentedControl,
++  Select,
++  Switch,
++  toast,
++} from 'magik-design-system/react';
++
++export type Language = 'en' | 'pl' | 'de';
++export type Density = 'compact' | 'comfortable';
++
++export interface SettingsValues {
++  displayName: string;
++  email: string;
++  language: Language;
++  density: Density;
++  emailOnFinish: boolean;
++}
++
++export const defaultSettings: SettingsValues = {
++  displayName: '',
++  email: '',
++  language: 'en',
++  density: 'comfortable',
++  emailOnFinish: false,
++};
++
++interface SettingsProps {
++  initial: SettingsValues;
++  onSave: (values: SettingsValues) => void;
++  onCancel: () => void;
++}
++
++export function Settings({ initial, onSave, onCancel }: SettingsProps) {
++  const [values, setValues] = useState(initial);
++  const [nameError, setNameError] = useState<string>();
++
++  function update<K extends keyof SettingsValues>(key: K, value: SettingsValues[K]) {
++    setValues((v) => ({ ...v, [key]: value }));
++  }
++
++  function submit(event: FormEvent) {
++    event.preventDefault();
++    if (values.displayName.trim() === '') {
++      setNameError('Error: enter a display name');
++      return;
++    }
++    setNameError(undefined);
++    onSave({ ...values, displayName: values.displayName.trim() });
++    toast('Settings saved.', 'ok');
++  }
++
++  return (
++    <form className="settings" onSubmit={submit} noValidate>
++      <Field label="Display name" controlId="settings-name" error={nameError}>
++        <Input
++          id="settings-name"
++          value={values.displayName}
++          onChange={(e) => {
++            update('displayName', e.target.value);
++            if (nameError) setNameError(undefined);
++          }}
++          autoComplete="name"
++          required
++        />
++      </Field>
++
++      <Field label="Email" controlId="settings-email">
++        <Input
++          id="settings-email"
++          type="email"
++          value={values.email}
++          onChange={(e) => update('email', e.target.value)}
++          autoComplete="email"
++        />
++      </Field>
++
++      <Field label="Language" controlId="settings-language">
++        <Select
++          id="settings-language"
++          value={values.language}
++          onChange={(e) => update('language', e.target.value as Language)}
++        >
++          <option value="en">English</option>
++          <option value="pl">Polish</option>
++          <option value="de">German</option>
++        </Select>
++      </Field>
++
++      <div className="settings__group">
++        <span className="settings__label">Density</span>
++        <SegmentedControl
++          label="Density"
++          value={values.density}
++          onValueChange={(v) => update('density', v as Density)}
++        >
++          <Segment value="compact">Compact</Segment>
++          <Segment value="comfortable">Comfortable</Segment>
++        </SegmentedControl>
++      </div>
++
++      <Switch
++        checked={values.emailOnFinish}
++        onChange={(e) => update('emailOnFinish', e.target.checked)}
++      >
++        Email me when a run finishes
++      </Switch>
++
++      <div className="app__actions">
++        <Button type="submit" variant="primary">
++          Save
++        </Button>
++        <Button type="button" variant="ghost" onClick={onCancel}>
++          Cancel
++        </Button>
++      </div>
++    </form>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..7d8e1ba 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,25 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__tools {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-2);
++}
++.settings {
++  display: grid;
++  gap: var(--mg-space-5);
++}
++.settings__group {
++  display: grid;
++  justify-items: start;
++  gap: var(--mg-space-2);
++}
++.settings__label {
++  color: var(--mg-mute);
++}
++/* Density: tighter spacing between the blocks of the app. */
++.app[data-density='compact'],
++.app[data-density='compact'] .settings {
++  gap: var(--mg-space-3);
++}

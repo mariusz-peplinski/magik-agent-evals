@@ -1,0 +1,118 @@
+diff --git a/MAGIK-GAPS.md b/MAGIK-GAPS.md
+new file mode 100644
+index 0000000..e8b8b57
+--- /dev/null
++++ b/MAGIK-GAPS.md
+@@ -0,0 +1,20 @@
++# Magik gaps
++
++What the Magik Design System lacked while this project was built: a component, a variant, a token,
++or docs that were unclear. Appended by `npx magik gap` (or the MCP tool `magik_report_gap`).
++Send this file to the design system: each entry is a request, not a bug in this project.
++
++## 2026-12-13T13:12Z — date and time picker
++<!-- gap-26e73639 -->
++
++- Component: Input
++- Context: Schedule section; used native Input type=date and type=time
++- Closest in Magik: Select, Text, Swatches
++- Magik: 0.5.0
++
++## 2026-12-13T13:12Z — avatar component with picture
++<!-- gap-26ad8838 -->
++
++- Component: Sidebar
++- Context: Schedule recipients; mg-avatar is lint-blocked outside Sidebar; used Tag with name instead, no pictures
++- Magik: 0.5.0
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..5504e1c 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,7 +1,25 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Field,
++  Input,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  SectionRule,
++  Spinner,
++  Tag,
++} from 'magik-design-system/react';
++
++const RECIPIENTS: { name: string; color: 'blue' | 'green' | 'violet' }[] = [
++  { name: 'Zofia Żak', color: 'blue' },
++  { name: 'Tadeusz Wrona', color: 'green' },
++  { name: 'Irena Kowal', color: 'violet' },
++];
+ 
+ export function App() {
++  const [date, setDate] = useState('2026-12-14');
++  const [time, setTime] = useState('09:00');
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+ 
+@@ -44,6 +62,30 @@ export function App() {
+           </Button>
+         </div>
+       </section>
++
++      <section className="app__schedule" aria-labelledby="schedule-title">
++        <SectionRule labelId="schedule-title" meta={`${date} ${time}`}>
++          Schedule
++        </SectionRule>
++        <div className="app__when">
++          <Field label="Date of next run">
++            <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
++          </Field>
++          <Field label="Time of next run">
++            <Input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
++          </Field>
++        </div>
++        <p className="app__status" id="notify-label">
++          Will be notified
++        </p>
++        <ul className="app__people" aria-labelledby="notify-label">
++          {RECIPIENTS.map((p) => (
++            <li key={p.name} className="app__person">
++              <Tag color={p.color}>{p.name}</Tag>
++            </li>
++          ))}
++        </ul>
++      </section>
+     </main>
+   );
+ }
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..fedbe47 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,25 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++.app__schedule {
++  display: grid;
++  gap: var(--mg-space-4);
++}
++.app__when {
++  display: flex;
++  flex-wrap: wrap;
++  gap: var(--mg-space-4);
++}
++.app__people {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: grid;
++  gap: var(--mg-space-3);
++}
++.app__person {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}

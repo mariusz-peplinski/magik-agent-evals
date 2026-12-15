@@ -1,0 +1,83 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..46e08be 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,23 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  Text,
++} from 'magik-design-system/react';
++
++// Static figures shown above the run counter. Glyphs are decorative ASCII in Mono.
++const STATS = [
++  { glyph: '[#]', label: 'Runs today', value: '128' },
++  { glyph: '[%]', label: 'Success rate', value: '94%' },
++  { glyph: '[~]', label: 'Average duration', value: '2m 14s' },
++];
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -26,6 +44,25 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
++        <ul className="app__stats" aria-label="Run statistics">
++          {STATS.map((stat) => (
++            <Card as="li" key={stat.label}>
++              <CardHead>
++                <CardTitle as="h2">
++                  <Text variant="mono" as="span" aria-hidden="true">
++                    {stat.glyph}
++                  </Text>{' '}
++                  {stat.label}
++                </CardTitle>
++              </CardHead>
++              <CardBody>
++                <Text variant="mono" as="p" className="app__stat-value">
++                  {stat.value}
++                </Text>
++              </CardBody>
++            </Card>
++          ))}
++        </ul>
+         <p className="app__status">
+           {running ? (
+             <>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..22ffa5f 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -21,6 +21,23 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
++.app__stats {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  gap: var(--mg-space-4);
++}
++.app__stat-value {
++  margin: 0;
++  font-variant-numeric: tabular-nums;
++}
++@media (max-width: 560px) {
++  .app__stats {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);

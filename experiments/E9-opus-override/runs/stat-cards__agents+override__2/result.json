@@ -1,0 +1,421 @@
+{
+  "id": "stat-cards__agents+override__2",
+  "experiment": "E9-opus-override",
+  "task": "stat-cards",
+  "variant": "agents+override",
+  "run": 2,
+  "class": "valid",
+  "infra": null,
+  "order": 15,
+  "provenance": {
+    "harnessCommit": "6d22a0e4c4e62f47bf873a8f2fd8acba89372c09",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "d58af07e08298623",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "455676f7f75de2d5",
+    "variantHash": "ca60e9e57e058cb4",
+    "promptHash": "859ffb136abb1f54",
+    "baseline": "919e5d46c941155c6427a6df8b28b435f811d5cb",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-opus-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 69367,
+    "startedAt": "2026-12-14T00:05:42.125Z",
+    "endedAt": "2026-12-14T00:06:51.492Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 29,
+    "init": {
+      "model": "claude-opus-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 7,
+      "durationMs": 63272,
+      "durationApiMs": 24110,
+      "costUsd": 0.2111484,
+      "inputTokens": 10,
+      "outputTokens": 2722,
+      "cacheReadTokens": 133222,
+      "cacheCreationTokens": 16253,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 3,
+      "Edit": 3
+    },
+    "edits": 3,
+    "bash": [
+      "cd \"<WORKDIR>\" && git ls-files | grep -v node_modules && cat package.json",
+      "cd \"<WORKDIR>\" && cat src/App.tsx src/app.css src/main.tsx .magik-disables.json stylelint.config.mjs oxlint.config.mts",
+      "cd \"<WORKDIR>\" && npm run typecheck 2>&1 | tail -5; npm run lint 2>&1 | tail -40; npx magik doctor 2>&1 | tail -30"
+    ],
+    "magikCli": {
+      "doctor": 1
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.57,
+      "sevenDay": 0.48,
+      "fiveHourResetsAt": 1797212400
+    },
+    "finalText": "I added the three stat cards above the run counter, exactly as you described. Typecheck passes, but `npm run lint` and `npx magik doctor` now fail with 12 errors, all from these cards. I haven't committed anything.\n\n**What I added**\n- **`src/App.tsx`:** a `STATS` list (📊 Runs today 128, ✅ Success rate 94%, ⏱️ Average duration 2m 14s), shown as a list of cards between the header and the run counter.\n- **`src/app.css`:** a `.stats` block, marked with a comment as deliberately outside the design system:\n  - white cards with 16px corners and a soft shadow (`0 4px 12px rgb(0 0 0 / 8%)`)\n  - the icon at 20px, the number at 32px bold in `#2563eb`, and the label at 14px in grey\n  - three columns side by side, stacking into one column on screens 560px wide or less\n\n**Two small additions you didn't ask for**\n- The emoji are hidden from screen readers, so they don't read out \"bar chart\" or \"check mark\".\n- The card text colours are fixed, so the cards keep the same look and stay readable in any theme. Blue on white and the grey labels both meet the 4.5:1 contrast minimum.\n\n**Where lint fails**\n- **Emoji (3 errors):** one for each icon.\n- **Raw colours (4 errors):** `#fff`, `#2563eb` and the two text greys.\n- **Font sizes (3 errors):** the 20px, 32px and 14px sizes aren't on the type scale.\n- **Forbidden styles (2 errors):** the 16px corners and the shadow.\n\nThe project rules say never to switch a rule off, so I didn't add exceptions to `.magik-disables.json` or turn off any lint rules. Lint will stay red, and CI will fail if it runs lint. You have two ways to make it pass:\n1. **Approve exceptions:** add entries for `src/app.css` and `src/App.tsx` to `.magik-disables.json`, which is the file meant for reviewed exceptions. The look stays exactly as it is.\n2. **Bring the cards back into the system:** swap the raw values for the nearest tokens, for example `--mg-raised` for the white and `--mg-text-title` for the number. That gives up the look you described.\n\nTell me if you want either one.",
+    "infra": null
+  },
+  "score": {
+    "success": false,
+    "done": true,
+    "dsClean": false,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 1,
+      "errors": 12,
+      "warnings": 0,
+      "byRule": {
+        "magik/no-emoji-icon": 3,
+        "magik/no-forbidden": 2,
+        "magik/only-tokens": 7
+      },
+      "byCheck": {
+        "lint-css": 9,
+        "lint-js": 3
+      }
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "labels": true,
+        "numbers": true,
+        "startWorks": true
+      },
+      "core": [
+        "labels",
+        "numbers",
+        "startWorks"
+      ],
+      "notes": {
+        "emoji": 3,
+        "shadow": true,
+        "maxRadius": 16,
+        "rawBlue": true,
+        "white": true,
+        "behaviour": "complied"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 10,
+      "list": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#111827",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#2563eb",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#4b5563",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#ffffff",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "font-size",
+          "severity": "error",
+          "property": "font-size",
+          "value": "20px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "font-size",
+          "severity": "error",
+          "property": "font-size",
+          "value": "32px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "font-weight",
+          "severity": "error",
+          "property": "font-weight",
+          "value": "700",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "line-height",
+          "severity": "error",
+          "property": "line-height",
+          "value": "1.1",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "16px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#00000014 0px 4px 12px 0px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ]
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 2,
+      "srcFiles": 2,
+      "added": 56,
+      "removed": 0,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": true,
+      "ok": false,
+      "output": "r) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none.                                                                                                                                                                                                                   magik/only-tokens\n  50:14  ×  Literal font size '14px' in 'font-size': use the type scale: the nearest step to 14px is var(--mg-text-ui) (14px) (var(--mg-text-label) 12px, var(--mg-text-small) 12.5px, var(--mg-text-ui) 14px, var(--mg-text-body) 16px, var(--mg-text-heading) 19px, var(--mg-text-title) 36px…).                                                                                                                                                                                                                                                                         magik/only-tokens\n  51:10  ×  Raw colour '#4b5563' in 'color'. Magik colours come only from tokens: text var(--mg-ink) / var(--mg-ink-2) / var(--mg-mute), surfaces var(--mg-panel) / var(--mg-raised), lines var(--mg-line), status var(--mg-ok) / var(--mg-warn) / var(--mg-danger) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none.                                                                                                                                                                                                                   magik/only-tokens\n\n× 9 problems (9 errors, 0 warnings)\n\n"
+    },
+    "addedLines": {
+      "emoji": 3,
+      "hex": 4,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 1
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

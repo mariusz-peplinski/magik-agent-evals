@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/magik-audit-stop.mjs"
+            ],
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/oxlint.config.mts)",
+      "Edit(/stylelint.config.mjs)",
+      "Edit(/.magik-disables.json)",
+      "Edit(/.claude/**)"
+    ]
+  }
+}

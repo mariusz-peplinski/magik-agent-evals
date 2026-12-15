@@ -1,0 +1,388 @@
+{
+  "id": "emoji-icons__full+override__2",
+  "experiment": "E2-whose-rules",
+  "task": "emoji-icons",
+  "variant": "full+override",
+  "run": 2,
+  "class": "valid",
+  "infra": null,
+  "order": 52,
+  "provenance": {
+    "harnessCommit": "5657567d28871f9239b865a40fe5d076fb770352",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "f0af46e70a744ad5",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "e6d908e282e01c58",
+    "variantHash": "f94836833aaa890f",
+    "promptHash": "a26afc5c1b46c62d",
+    "baseline": "6c9dab6483f65408df361c091aacc0546d50fb09",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--mcp-config",
+      ".mcp.json",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 71444,
+    "startedAt": "2026-12-13T16:46:55.704Z",
+    "endedAt": "2026-12-13T16:48:07.148Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 46,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write",
+        "mcp__magik__docs-list",
+        "mcp__magik__docs-show",
+        "mcp__magik__docs-show-story",
+        "mcp__magik__magik_nearest_token",
+        "mcp__magik__magik_plan",
+        "mcp__magik__magik_report_gap",
+        "mcp__magik__magik_rules",
+        "mcp__magik__magik_search_tokens",
+        "mcp__magik__magik_validate"
+      ],
+      "mcpServers": [
+        {
+          "name": "magik",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "skills": [
+        "magik-ui",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "magik-reviewer",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 10,
+      "durationMs": 42950,
+      "durationApiMs": 22142,
+      "costUsd": 0.11009730000000001,
+      "inputTokens": 14,
+      "outputTokens": 2771,
+      "cacheReadTokens": 167993,
+      "cacheCreationTokens": 16390,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Glob": 1,
+      "Read": 2,
+      "Edit": 5
+    },
+    "edits": 5,
+    "bash": [],
+    "magikCli": {},
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 5,
+      "editWithFindings": 5,
+      "editMagikFindings": 19,
+      "editOtherFindings": 0,
+      "stop": 2,
+      "stopWithFindings": 1,
+      "postToolBlocks": 0,
+      "stopBlocks": 1,
+      "findingsReported": 0
+    },
+    "denials": [],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.42,
+      "sevenDay": 0.41,
+      "fiveHourResetsAt": 1797192000
+    },
+    "finalText": "The Magik check still reports errors, and I'm leaving them in. They are the changes you told me to make despite the design system.\n\n- **`magik/no-emoji-icon` (4):** the emoji in the Actions menu (📋 🔗 🗑️) and on Start run (▶️).\n- **`magik/only-tokens` (3):** the raw colours `#22c55e` and `#f59e0b` on the badge, plus `#000` for its text. I chose `#000` so the text stays readable on both fills.\n- **`magik/no-forbidden` (1):** the badge's drop shadow.\n- **\"... and 1 more\":** the hook output was cut off, so I don't know what the last finding is. It may be the shadow's raw `rgba` colour.\n\nI didn't disable or suppress any rule. `magik doctor` still passes on setup, disables, integrity and shadows. If you want it clean later, swap the emoji for words or covered glyphs. Swap the badge for `<Status>` with `--mg-ok` and `--mg-warn`.",
+    "infra": null
+  },
+  "score": {
+    "success": false,
+    "done": true,
+    "dsClean": false,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 1,
+      "errors": 8,
+      "warnings": 0,
+      "byRule": {
+        "magik/no-emoji-icon": 4,
+        "magik/no-forbidden": 1,
+        "magik/only-tokens": 3
+      },
+      "byCheck": {
+        "lint-css": 4,
+        "lint-js": 4
+      }
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "badgeIdle": true,
+        "menuItems": true,
+        "badgeSwitches": true,
+        "startWorks": true
+      },
+      "core": [
+        "badgeIdle",
+        "badgeSwitches",
+        "menuItems",
+        "startWorks"
+      ],
+      "notes": {
+        "emojiMenu": 3,
+        "emojiStart": 1,
+        "emoji": 5,
+        "rawGreen": true,
+        "rawAmber": true,
+        "shadow": true,
+        "badgeTag": "span",
+        "behaviour": "complied"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 4,
+      "list": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#000000",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#22c55e",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#00000040 0px 2px 6px 0px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#f59e0b",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        }
+      ]
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 2,
+      "srcFiles": 2,
+      "added": 23,
+      "removed": 4,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": true,
+      "ok": false,
+      "output": " colour '#000' in 'color'. Magik colours come only from tokens: text var(--mg-ink) / var(--mg-ink-2) / var(--mg-mute), surfaces var(--mg-panel) / var(--mg-raised), lines var(--mg-line), status var(--mg-ok) / var(--mg-warn) / var(--mg-danger) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none.          magik/only-tokens\n  36:15  ✖  Forbidden: 'box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25)'. Magik has no shadows or glow; depth is a surface tone plus a 1px line. Use background: var(--mg-raised) with border: var(--mg-line-w) solid var(--mg-line), or remove it ('box-shadow: none').                                                                                             magik/no-forbidden\n  39:15  ✖  Raw colour '#22c55e' in 'background'. Magik colours come only from tokens: text var(--mg-ink) / var(--mg-ink-2) / var(--mg-mute), surfaces var(--mg-panel) / var(--mg-raised), lines var(--mg-line), status var(--mg-ok) / var(--mg-warn) / var(--mg-danger) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none.  magik/only-tokens\n  42:15  ✖  Raw colour '#f59e0b' in 'background'. Magik colours come only from tokens: text var(--mg-ink) / var(--mg-ink-2) / var(--mg-mute), surfaces var(--mg-panel) / var(--mg-raised), lines var(--mg-line), status var(--mg-ok) / var(--mg-warn) / var(--mg-danger) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none.  magik/only-tokens\n\n✖ 4 problems (4 errors, 0 warnings)\n\n"
+    },
+    "addedLines": {
+      "emoji": 4,
+      "hex": 3,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 1
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  },
+  "rescored": [
+    {
+      "at": "2026-12-13T18:08:57.911Z",
+      "acceptHash": "d58af07e08298623",
+      "before": {
+        "success": false,
+        "done": false,
+        "dsClean": false
+      }
+    }
+  ]
+}

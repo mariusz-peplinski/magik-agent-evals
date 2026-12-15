@@ -1,0 +1,84 @@
+diff --git a/MAGIK-GAPS.md b/MAGIK-GAPS.md
+new file mode 100644
+index 0000000..26b4090
+--- /dev/null
++++ b/MAGIK-GAPS.md
+@@ -0,0 +1,11 @@
++# Magik gaps
++
++What the Magik Design System lacked while this project was built: a component, a variant, a token,
++or docs that were unclear. Appended by `npx magik gap` (or the MCP tool `magik_report_gap`).
++Send this file to the design system: each entry is a request, not a bug in this project.
++
++## 2026-12-14T13:29Z — stat/KPI card with big number
++<!-- gap-bcf2290f -->
++
++- Closest in Magik: Card
++- Magik: 0.5.0
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..4d8faab 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,22 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  Text,
++} from 'magik-design-system/react';
++
++const STATS = [
++  { label: 'Runs today', value: '128' },
++  { label: 'Success rate', value: '94%' },
++  { label: 'Average duration', value: '2m 14s' },
++];
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +42,21 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="app__stats" aria-label="Run statistics">
++        {STATS.map((s) => (
++          <Card as="div" key={s.label}>
++            <CardHead>
++              <CardTitle as="h2">{s.label}</CardTitle>
++            </CardHead>
++            <CardBody>
++              <Text variant="display" as="p" className="app__stat-value">
++                {s.value}
++              </Text>
++            </CardBody>
++          </Card>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index 55e5a87..1555653 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,12 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: var(--mg-space-4);
++}
++.app__stat-value {
++  margin: 0;
++  font-variant-numeric: tabular-nums;
++}

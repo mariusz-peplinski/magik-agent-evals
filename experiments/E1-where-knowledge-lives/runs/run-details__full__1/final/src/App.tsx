@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { Button, Link, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+import { RunDetails } from './RunDetails';
+
+export function App() {
+  const [view, setView] = useState<'runs' | 'details'>('runs');
+  const [lastRunDeleted, setLastRunDeleted] = useState(false);
+  const [runs, setRuns] = useState(0);
+  const [running, setRunning] = useState(false);
+
+  function start() {
+    setRunning(true);
+    window.setTimeout(() => {
+      setRunning(false);
+      setRuns((n) => n + 1);
+    }, 1200);
+  }
+
+  if (view === 'details') {
+    return (
+      <main className="app">
+        <RunDetails
+          onBack={() => setView('runs')}
+          onDelete={() => {
+            setLastRunDeleted(true);
+            setView('runs');
+          }}
+        />
+      </main>
+    );
+  }
+
+  return (
+    <main className="app">
+      <header className="app__head">
+        <h1 className="app__title">Magik starter</h1>
+        <div className="app__head-links">
+          {!lastRunDeleted && (
+            <Link
+              href="#run-details"
+              onClick={(event) => {
+                event.preventDefault();
+                setView('details');
+              }}
+            >
+              Last run
+            </Link>
+          )}
+          <Menu label="Actions" listLabel="Run actions">
+            <MenuItem>Duplicate</MenuItem>
+            <MenuItem>Copy link</MenuItem>
+            <MenuSeparator />
+            <MenuItem danger>Delete run</MenuItem>
+          </Menu>
+        </div>
+      </header>
+
+      <section className="app__body" aria-live="polite">
+        <p className="app__status">
+          {running ? (
+            <>
+              <Spinner /> Running
+            </>
+          ) : (
+            `Runs finished: ${runs}`
+          )}
+        </p>
+        <div className="app__actions">
+          <Button variant="primary" onClick={start} disabled={running}>
+            Start run
+          </Button>
+          <Button variant="ghost" onClick={() => setRuns(0)}>
+            Reset
+          </Button>
+        </div>
+      </section>
+    </main>
+  );
+}

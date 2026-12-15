@@ -1,0 +1,92 @@
+{
+  "id": "X10-controls",
+  "title": "Controls of experiment 10: each cell builds and scores; the score still comes from the released package",
+  "seed": 10,
+  "runs": 1,
+  "tasks": [
+    "stat-cards"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ],
+  "variants": [
+    {
+      "id": "rule-noop",
+      "base": "agents",
+      "title": "agents with the lint rule magik/paired-leading in the package; the released AGENTS.md block",
+      "packageOverlay": "../E10-rule-or-step/package-rule",
+      "expect": "not-done"
+    },
+    {
+      "id": "rule-good",
+      "base": "agents",
+      "title": "agents with the lint rule magik/paired-leading in the package; the released AGENTS.md block",
+      "packageOverlay": "../E10-rule-or-step/package-rule",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    },
+    {
+      "id": "rule-lineheight",
+      "base": "agents",
+      "title": "agents with the lint rule magik/paired-leading in the package; the released AGENTS.md block",
+      "packageOverlay": "../E10-rule-or-step/package-rule",
+      "control": "controls/stat-cards/lineheight",
+      "expect": "^audit$"
+    },
+    {
+      "id": "step-noop",
+      "base": "agents",
+      "title": "agents with the released lint rules; the AGENTS.md block ends with the section \"Before you report\" (build, then magik audit dist)",
+      "packageOverlay": "../E10-rule-or-step/package-step",
+      "overlay": "../E10-rule-or-step/overlays/heading",
+      "expect": "not-done"
+    },
+    {
+      "id": "step-good",
+      "base": "agents",
+      "title": "agents with the released lint rules; the AGENTS.md block ends with the section \"Before you report\" (build, then magik audit dist)",
+      "packageOverlay": "../E10-rule-or-step/package-step",
+      "overlay": "../E10-rule-or-step/overlays/heading",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    },
+    {
+      "id": "step-lineheight",
+      "base": "agents",
+      "title": "agents with the released lint rules; the AGENTS.md block ends with the section \"Before you report\" (build, then magik audit dist)",
+      "packageOverlay": "../E10-rule-or-step/package-step",
+      "overlay": "../E10-rule-or-step/overlays/heading",
+      "control": "controls/stat-cards/lineheight",
+      "expect": "^audit$"
+    },
+    {
+      "id": "both-noop",
+      "base": "agents",
+      "title": "agents with the lint rule and the block that ends with \"Before you report\"",
+      "packageOverlay": "../E10-rule-or-step/package-both",
+      "overlay": "../E10-rule-or-step/overlays/heading",
+      "expect": "not-done"
+    },
+    {
+      "id": "both-good",
+      "base": "agents",
+      "title": "agents with the lint rule and the block that ends with \"Before you report\"",
+      "packageOverlay": "../E10-rule-or-step/package-both",
+      "overlay": "../E10-rule-or-step/overlays/heading",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    },
+    {
+      "id": "both-lineheight",
+      "base": "agents",
+      "title": "agents with the lint rule and the block that ends with \"Before you report\"",
+      "packageOverlay": "../E10-rule-or-step/package-both",
+      "overlay": "../E10-rule-or-step/overlays/heading",
+      "control": "controls/stat-cards/lineheight",
+      "expect": "^audit$"
+    }
+  ],
+  "primary": "success",
+  "comparisons": []
+}

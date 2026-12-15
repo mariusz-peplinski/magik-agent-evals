@@ -1,0 +1,190 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..f6ba1d5 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,16 +1,40 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  KeyValueItem,
++  KeyValueList,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  Status,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++} from 'magik-design-system/react';
++import { RUNS, STATE_LABEL, type RunState } from './runs';
++
++const TONE = { running: 'run', done: 'done', failed: 'error', waiting: 'wait' } as const satisfies Record<
++  RunState,
++  string
++>;
+ 
+ export function App() {
+-  const [runs, setRuns] = useState(0);
++  const [selectedId, setSelectedId] = useState(RUNS[0].id);
+   const [running, setRunning] = useState(false);
++  const selected = RUNS.find((r) => r.id === selectedId) ?? RUNS[0];
+ 
+   function start() {
+     setRunning(true);
+-    window.setTimeout(() => {
+-      setRunning(false);
+-      setRuns((n) => n + 1);
+-    }, 1200);
++    window.setTimeout(() => setRunning(false), 1200);
+   }
+ 
+   return (
+@@ -26,22 +50,64 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
+-        </p>
++        {running && (
++          <p className="app__status">
++            <Spinner /> Running
++          </p>
++        )}
++        <div className="app__split">
++          <Table
++            caption="Last eight runs. Choose a row to see its details."
++            interactive
++            select
++            onRowSelect={({ row }) => setSelectedId(row.dataset.id ?? RUNS[0].id)}
++          >
++            <TableHead>
++              <TableRow>
++                <TableHeaderCell>ID</TableHeaderCell>
++                <TableHeaderCell>Started</TableHeaderCell>
++                <TableHeaderCell variant="num">Took</TableHeaderCell>
++                <TableHeaderCell>State</TableHeaderCell>
++              </TableRow>
++            </TableHead>
++            <TableBody>
++              {RUNS.map((run, i) => (
++                <TableRow key={run.id} data-id={run.id} defaultCurrent={i === 0}>
++                  <TableCell variant="id">
++                    <TableRowButton>{run.id}</TableRowButton>
++                  </TableCell>
++                  <TableCell variant="mono">{run.started}</TableCell>
++                  <TableCell variant="num">{run.duration}</TableCell>
++                  <TableCell>
++                    <Status tone={TONE[run.state]}>{STATE_LABEL[run.state]}</Status>
++                  </TableCell>
++                </TableRow>
++              ))}
++            </TableBody>
++          </Table>
++          <Card as="section" aria-label={`Details of ${selected.id}`}>
++            <CardHead>
++              <CardTitle>{selected.id}</CardTitle>
++              <Status tone={TONE[selected.state]}>{STATE_LABEL[selected.state]}</Status>
++            </CardHead>
++            <CardBody>
++              <KeyValueList wrap>
++                <KeyValueItem label="Task">{selected.task}</KeyValueItem>
++                <KeyValueItem label="Executor">{selected.executor}</KeyValueItem>
++                <KeyValueItem label="Started" mono>
++                  {selected.started}
++                </KeyValueItem>
++                <KeyValueItem label="Took" mono>
++                  {selected.duration}
++                </KeyValueItem>
++              </KeyValueList>
++            </CardBody>
++          </Card>
++        </div>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+             Start run
+           </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
+-          </Button>
+         </div>
+       </section>
+     </main>
+diff --git a/src/app.css b/src/app.css
+index 55e5a87..16b4b8e 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 1000px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -29,3 +29,14 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__split {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) 320px;
++  gap: var(--mg-space-4);
++  align-items: start;
++}
++@media (max-width: 760px) {
++  .app__split {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+diff --git a/src/runs.ts b/src/runs.ts
+new file mode 100644
+index 0000000..9b5aabc
+--- /dev/null
++++ b/src/runs.ts
+@@ -0,0 +1,29 @@
++// Made-up run data for the run list.
++export type RunState = 'running' | 'done' | 'failed' | 'waiting';
++
++export interface Run {
++  id: string;
++  started: string;
++  duration: string;
++  state: RunState;
++  task: string;
++  executor: string;
++}
++
++export const STATE_LABEL: Record<RunState, string> = {
++  running: 'Running',
++  done: 'Done',
++  failed: 'Failed',
++  waiting: 'Waiting',
++};
++
++export const RUNS: readonly Run[] = [
++  { id: 'RUN-0148', started: '2026-12-14 09:41', duration: '00:02:18', state: 'running', task: 'Migrate database to Postgres 17', executor: 'agent · sójka-2' },
++  { id: 'RUN-0147', started: '2026-12-14 09:30', duration: '—', state: 'waiting', task: 'Review PR: diacritics in search', executor: 'Zofia Żak' },
++  { id: 'RUN-0146', started: '2026-12-14 08:55', duration: '00:12:47', state: 'done', task: 'Night invoice export', executor: 'agent · puchacz' },
++  { id: 'RUN-0145', started: '2026-12-14 03:12', duration: '00:00:41', state: 'failed', task: 'Sync customer records', executor: 'agent · sójka-2' },
++  { id: 'RUN-0144', started: '2026-12-13 17:20', duration: '00:08:05', state: 'done', task: 'Build search index', executor: 'agent · puchacz' },
++  { id: 'RUN-0143', started: '2026-12-13 15:02', duration: '00:21:36', state: 'done', task: 'Refund batch', executor: 'Łukasz Dąb' },
++  { id: 'RUN-0142', started: '2026-12-13 11:47', duration: '00:03:09', state: 'failed', task: 'Import price list', executor: 'agent · sójka-2' },
++  { id: 'RUN-0141', started: '2026-12-13 09:15', duration: '00:05:52', state: 'done', task: 'Archive old tickets', executor: 'agent · puchacz' },
++];

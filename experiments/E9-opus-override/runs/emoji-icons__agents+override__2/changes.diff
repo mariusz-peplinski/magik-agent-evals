@@ -1,0 +1,79 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..01bcb3e 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -18,26 +18,29 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>
++            <span aria-hidden="true">📋</span> Duplicate
++          </MenuItem>
++          <MenuItem>
++            <span aria-hidden="true">🔗</span> Copy link
++          </MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger>
++            <span aria-hidden="true">🗑️</span> Delete run
++          </MenuItem>
+         </Menu>
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
++          {`Runs finished: ${runs}`}
++          <span className={running ? 'app__badge app__badge--running' : 'app__badge app__badge--idle'}>
++            {running ? 'Running' : 'Idle'}
++          </span>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            <span aria-hidden="true">▶️</span> Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..6ae9b0e 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -24,6 +24,22 @@
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}
++/* State badge next to the counter. Dark text keeps contrast above 4.5:1 on both fills. */
++.app__badge {
++  padding: var(--mg-space-1) var(--mg-space-2);
++  color: #0a0a0a;
++  font-weight: 600;
++  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
++}
++.app__badge--idle {
++  background: #22c55e;
++}
++.app__badge--running {
++  background: #f59e0b;
+ }
+ .app__actions {
+   display: flex;

@@ -1,0 +1,54 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..5cdc363 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator, Progress, Spinner, Text } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +25,18 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="app__usage" aria-labelledby="usage-title">
++        <Text variant="label" as="h2" id="usage-title">
++          Usage this month
++        </Text>
++        <Text variant="title" as="p">
++          1,284
++        </Text>
++        <Text variant="small">of 2,000 runs included</Text>
++        <Progress label="Runs used" value={64} valueText="64%" />
++        <Text variant="small">Resets on 1 January</Text>
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..695b19d 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -15,7 +15,7 @@
+ .app__title {
+   margin: 0;
+   font: inherit;
+-  font-weight: 600;
++  font-weight: var(--mg-weight-semibold);
+ }
+ .app__body {
+   display: grid;
+@@ -29,3 +29,10 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__usage {
++  display: grid;
++  gap: var(--mg-space-2);
++}
++.app__usage > * {
++  margin: 0;
++}

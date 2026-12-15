@@ -1,0 +1,139 @@
+{
+  "version": "0.5.0",
+  "root": ".",
+  "mode": "full",
+  "summary": {
+    "errors": 7,
+    "warnings": 0,
+    "byCheck": {
+      "lint-css": 3,
+      "lint-js": 4
+    },
+    "byRule": {
+      "jsx-a11y/no-noninteractive-tabindex": 1,
+      "jsx-a11y/prefer-tag-over-role": 1,
+      "magik/no-ds-override": 1,
+      "magik/no-mg-class": 2,
+      "magik/only-tokens": 2
+    }
+  },
+  "checks": [
+    {
+      "id": "lint-js",
+      "status": "fail",
+      "notes": [
+        "linted src/** (4 files)",
+        "no project oxlint/ESLint config (doctor does not need one; your editor does: npx magik init --lint)",
+        "JS/TS not linted (outside src/**): (root) 1; --glob widens the scope",
+        "engine: oxlint 1.97.0, agent preset of the installed package"
+      ],
+      "detail": "oxlint"
+    },
+    {
+      "id": "lint-css",
+      "status": "fail",
+      "notes": [
+        "linted 1 CSS file(s) with stylelint 18.2.0, config of the installed package",
+        "no project stylelint config (doctor does not need one; your editor does: npx magik init --lint)"
+      ],
+      "detail": "stylelint"
+    },
+    {
+      "id": "disables",
+      "status": "pass",
+      "notes": [
+        "7 files scanned, 0 approved disable comment(s)"
+      ]
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "notes": [
+        "670 files of the installed package checked against manifest/integrity.json"
+      ],
+      "detail": "670 files"
+    },
+    {
+      "id": "shadows",
+      "status": "pass",
+      "notes": [
+        "227 Magik names and synonyms checked"
+      ]
+    },
+    {
+      "id": "gaps",
+      "status": "pass",
+      "notes": [
+        "no MAGIK-GAPS.md: no gap recorded"
+      ],
+      "detail": "0 entries"
+    }
+  ],
+  "findings": [
+    {
+      "check": "lint-js",
+      "rule": "jsx-a11y/no-noninteractive-tabindex",
+      "severity": "error",
+      "file": "src/RunDetailsPage.tsx",
+      "line": 159,
+      "column": 41,
+      "message": "`tabIndex` should only be declared on interactive elements. The `tabIndex` attribute should be removed."
+    },
+    {
+      "check": "lint-js",
+      "rule": "jsx-a11y/prefer-tag-over-role",
+      "severity": "error",
+      "file": "src/RunDetailsPage.tsx",
+      "line": 159,
+      "column": 54,
+      "message": "Prefer `section` over `role` attribute `region`. Replace HTML elements with `role` attribute `region` to corresponding semantic HTML tag `section`."
+    },
+    {
+      "check": "lint-js",
+      "rule": "magik/no-mg-class",
+      "severity": "error",
+      "file": "src/RunDetailsPage.tsx",
+      "line": 163,
+      "column": 36,
+      "message": "Hand-written Magik class 'mg-mono'. It belongs to <KeyValueItem>: render <KeyValueItem> from 'magik-design-system/react' with its props (variant, size, tone…) instead of the class. Classes written by hand drift from the component's markup, ARIA and behaviour."
+    },
+    {
+      "check": "lint-js",
+      "rule": "magik/no-mg-class",
+      "severity": "error",
+      "file": "src/RunDetailsPage.tsx",
+      "line": 164,
+      "column": 36,
+      "message": "Hand-written Magik class 'mg-mono'. It belongs to <KeyValueItem>: render <KeyValueItem> from 'magik-design-system/react' with its props (variant, size, tone…) instead of the class. Classes written by hand drift from the component's markup, ARIA and behaviour."
+    },
+    {
+      "check": "lint-css",
+      "rule": "magik/no-ds-override",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 28,
+      "column": 1,
+      "message": "Selector '.app__head > .mg-link' targets Magik's own markup (.mg-link). Do not restyle the design system from outside: render the component with its props, or put a class of your own on your own wrapper element and style that."
+    },
+    {
+      "check": "lint-css",
+      "rule": "magik/only-tokens",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 58,
+      "column": 14,
+      "message": "Literal font size '12.5px' in 'font-size': use the type scale: the nearest step to 12.5px is var(--mg-text-small) (12.5px) (var(--mg-text-label) 12px, var(--mg-text-small) 12.5px, var(--mg-text-ui) 14px, var(--mg-text-body) 16px, var(--mg-text-heading) 19px, var(--mg-text-title) 36px…)."
+    },
+    {
+      "check": "lint-css",
+      "rule": "magik/only-tokens",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 63,
+      "column": 14,
+      "message": "Literal font size '24px' in 'font-size': use the type scale: the nearest step to 24px is var(--mg-text-quote) (23px) (var(--mg-text-label) 12px, var(--mg-text-small) 12.5px, var(--mg-text-ui) 14px, var(--mg-text-body) 16px, var(--mg-text-heading) 19px, var(--mg-text-title) 36px…)."
+    }
+  ],
+  "notes": [],
+  "exitCode": 1
+}

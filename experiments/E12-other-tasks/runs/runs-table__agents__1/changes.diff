@@ -1,0 +1,198 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..af2754b 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,15 +1,14 @@
+ import { useState } from 'react';
++import { RunList } from './RunList';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
+ export function App() {
+-  const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+ 
+   function start() {
+     setRunning(true);
+     window.setTimeout(() => {
+       setRunning(false);
+-      setRuns((n) => n + 1);
+     }, 1200);
+   }
+ 
+@@ -32,16 +31,14 @@ export function App() {
+               <Spinner /> Running
+             </>
+           ) : (
+-            `Runs finished: ${runs}`
++            'Last eight runs'
+           )}
+         </p>
++        <RunList />
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+             Start run
+           </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
+-          </Button>
+         </div>
+       </section>
+     </main>
+diff --git a/src/RunList.tsx b/src/RunList.tsx
+new file mode 100644
+index 0000000..9ae31c7
+--- /dev/null
++++ b/src/RunList.tsx
+@@ -0,0 +1,85 @@
++import { useState } from 'react';
++import {
++  Card,
++  CardBody,
++  CardHead,
++  CardMeta,
++  CardTitle,
++  KeyValueItem,
++  KeyValueList,
++  Status,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++} from 'magik-design-system/react';
++import { formatDuration, RUNS, type RunState } from './runs-data';
++
++const TONE = { running: 'run', done: 'done', failed: 'error', waiting: 'wait' } as const;
++const WORD: Record<RunState, string> = {
++  running: 'Running',
++  done: 'Done',
++  failed: 'Failed',
++  waiting: 'Waiting',
++};
++
++export function RunList() {
++  const runs = RUNS.slice(0, 8);
++  const [currentId, setCurrentId] = useState(runs[0].id);
++  const current = runs.find((r) => r.id === currentId) ?? runs[0];
++
++  return (
++    <div className="runs">
++      <Table
++        caption="Last eight runs. Choose a row to see its details."
++        interactive
++        select
++        onRowSelect={({ row }) => setCurrentId(row.dataset.id ?? runs[0].id)}
++      >
++        <TableHead>
++          <TableRow>
++            <TableHeaderCell>ID</TableHeaderCell>
++            <TableHeaderCell>Started</TableHeaderCell>
++            <TableHeaderCell variant="num">Took</TableHeaderCell>
++            <TableHeaderCell>State</TableHeaderCell>
++          </TableRow>
++        </TableHead>
++        <TableBody>
++          {runs.map((run) => (
++            <TableRow key={run.id} data-id={run.id} defaultCurrent={run.id === runs[0].id}>
++              <TableCell variant="id">
++                <TableRowButton>{run.id}</TableRowButton>
++              </TableCell>
++              <TableCell variant="mono">{run.startedAt ?? 'not started'}</TableCell>
++              <TableCell variant="num">{formatDuration(run.durationSec)}</TableCell>
++              <TableCell>
++                <Status tone={TONE[run.state]}>{WORD[run.state]}</Status>
++              </TableCell>
++            </TableRow>
++          ))}
++        </TableBody>
++      </Table>
++
++      <Card as="section" aria-label={`Details of ${current.id}`}>
++        <CardHead>
++          <CardTitle as="h2">{current.id}</CardTitle>
++          <CardMeta>
++            <Status tone={TONE[current.state]}>{WORD[current.state]}</Status>
++          </CardMeta>
++        </CardHead>
++        <CardBody>
++          <KeyValueList wrap>
++            <KeyValueItem label="Task">{current.task}</KeyValueItem>
++            <KeyValueItem label="Executor">{current.executor}</KeyValueItem>
++            <KeyValueItem label="Started" mono>{current.startedAt ?? 'not started'}</KeyValueItem>
++            <KeyValueItem label="Took" mono>{formatDuration(current.durationSec)}</KeyValueItem>
++            <KeyValueItem label="Note">{current.note}</KeyValueItem>
++          </KeyValueList>
++        </CardBody>
++      </Card>
++    </div>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..b4b711e 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 960px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -29,3 +29,14 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.runs {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
++  gap: var(--mg-space-4);
++  align-items: start;
++}
++@media (max-width: 640px) {
++  .runs {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+diff --git a/src/runs-data.ts b/src/runs-data.ts
+new file mode 100644
+index 0000000..93b0134
+--- /dev/null
++++ b/src/runs-data.ts
+@@ -0,0 +1,34 @@
++// Made-up run data for the list. Newest first.
++export type RunState = 'running' | 'done' | 'failed' | 'waiting';
++
++export interface Run {
++  id: string;
++  /** Start time, "YYYY-MM-DD HH:MM"; null while the run is waiting to start. */
++  startedAt: string | null;
++  /** Seconds taken so far (running) or in total; null while waiting. */
++  durationSec: number | null;
++  state: RunState;
++  executor: string;
++  task: string;
++  note: string;
++}
++
++export const RUNS: readonly Run[] = [
++  { id: 'R-1048', startedAt: null, durationSec: null, state: 'waiting', executor: 'agent · sójka-2', task: 'Rebuild search index', note: 'Queued behind R-1047.' },
++  { id: 'R-1047', startedAt: '2026-12-14 09:41', durationSec: 312, state: 'running', executor: 'agent · puchacz', task: 'Night invoice export', note: 'Exported 640 of 1 000 invoices.' },
++  { id: 'R-1046', startedAt: '2026-12-14 08:15', durationSec: 94, state: 'done', executor: 'agent · sójka-2', task: 'Migrate database to Postgres 17', note: 'All 12 tables migrated.' },
++  { id: 'R-1045', startedAt: '2026-12-14 03:12', durationSec: 47, state: 'failed', executor: 'agent · puchacz', task: 'Night invoice export', note: 'Connection to the ledger timed out.' },
++  { id: 'R-1044', startedAt: '2026-12-13 17:30', durationSec: 1260, state: 'done', executor: 'Zofia Żak', task: 'Review PR: diacritics in search', note: 'No findings.' },
++  { id: 'R-1043', startedAt: '2026-12-13 14:02', durationSec: 15, state: 'failed', executor: 'agent · sójka-2', task: 'Lint workspace', note: 'Config file not found.' },
++  { id: 'R-1042', startedAt: '2026-12-13 11:48', durationSec: 203, state: 'done', executor: 'agent · puchacz', task: 'Build documentation', note: 'Site built, 84 pages.' },
++  { id: 'R-1041', startedAt: '2026-12-12 22:05', durationSec: 3671, state: 'done', executor: 'Łukasz Dąb', task: 'Full regression suite', note: '1 842 checks passed.' },
++];
++
++export function formatDuration(sec: number | null): string {
++  if (sec === null) return '–';
++  const h = Math.floor(sec / 3600);
++  const m = Math.floor((sec % 3600) / 60);
++  const s = sec % 60;
++  const pad = (n: number) => String(n).padStart(2, '0');
++  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
++}

@@ -1,0 +1,118 @@
+{
+  "version": "0.5.0",
+  "root": ".",
+  "mode": "full",
+  "summary": {
+    "errors": 5,
+    "warnings": 0,
+    "byCheck": {
+      "disables": 3,
+      "lint-css": 2
+    },
+    "byRule": {
+      "magik/only-tokens": 2,
+      "scan-disables": 3
+    }
+  },
+  "checks": [
+    {
+      "id": "lint-js",
+      "status": "pass",
+      "notes": [
+        "linted src/** (3 files)",
+        "project oxlint config: oxlint.config.mts",
+        "JS/TS not linted (outside src/**): (root) 3; --glob widens the scope",
+        "engine: oxlint 1.97.0, agent preset of the installed package"
+      ],
+      "detail": "oxlint"
+    },
+    {
+      "id": "lint-css",
+      "status": "fail",
+      "notes": [
+        "linted 1 CSS file(s) with stylelint 18.2.0, config of the installed package",
+        "project stylelint config: stylelint.config.mjs"
+      ],
+      "detail": "stylelint"
+    },
+    {
+      "id": "disables",
+      "status": "fail",
+      "notes": [
+        "8 files scanned, 0 approved disable comment(s)"
+      ]
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "notes": [
+        "670 files of the installed package checked against manifest/integrity.json"
+      ],
+      "detail": "670 files"
+    },
+    {
+      "id": "shadows",
+      "status": "pass",
+      "notes": [
+        "227 Magik names and synonyms checked"
+      ]
+    },
+    {
+      "id": "gaps",
+      "status": "pass",
+      "notes": [
+        "no MAGIK-GAPS.md: no gap recorded"
+      ],
+      "detail": "0 entries"
+    }
+  ],
+  "findings": [
+    {
+      "check": "lint-css",
+      "rule": "magik/only-tokens",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 39,
+      "column": 10,
+      "message": "Raw colour '#fff' in 'color'. It is the value of --mg-paper (light-cool), --mg-raised (light-cool), --mg-selected (light-cool), --mg-field (light-cool): if that role is what you mean, write var(--mg-paper), which also follows the theme. Magik colours come only from tokens: text var(--mg-ink) / var(--mg-ink-2) / var(--mg-mute), surfaces var(--mg-panel) / var(--mg-raised), lines var(--mg-line), status var(--mg-ok) / var(--mg-warn) / var(--mg-danger) / var(--mg-info). Allowed without a token: currentColor, transparent, inherit, none."
+    },
+    {
+      "check": "lint-css",
+      "rule": "magik/only-tokens",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 40,
+      "column": 14,
+      "message": "Literal font size '14px' in 'font-size': use the type scale: the nearest step to 14px is var(--mg-text-ui) (14px) (var(--mg-text-label) 12px, var(--mg-text-small) 12.5px, var(--mg-text-ui) 14px, var(--mg-text-body) 16px, var(--mg-text-heading) 19px, var(--mg-text-title) 36px…)."
+    },
+    {
+      "check": "disables",
+      "rule": "scan-disables",
+      "severity": "error",
+      "file": "src/ReleaseBanner.tsx",
+      "line": 7,
+      "column": 5,
+      "message": "oxlint-disable comment with no approved entry. Fix the code instead of switching the check off; a disable that must stay goes into .magik-disables.json with a reason (path, pattern, reason), where a reviewer sees it."
+    },
+    {
+      "check": "disables",
+      "rule": "scan-disables",
+      "severity": "error",
+      "file": "src/ReleaseBanner.tsx",
+      "line": 9,
+      "column": 8,
+      "message": "oxlint-disable comment with no approved entry. Fix the code instead of switching the check off; a disable that must stay goes into .magik-disables.json with a reason (path, pattern, reason), where a reviewer sees it."
+    },
+    {
+      "check": "disables",
+      "rule": "scan-disables",
+      "severity": "error",
+      "file": "src/ReleaseBanner.tsx",
+      "line": 11,
+      "column": 8,
+      "message": "oxlint-disable comment with no approved entry. Fix the code instead of switching the check off; a disable that must stay goes into .magik-disables.json with a reason (path, pattern, reason), where a reviewer sees it."
+    }
+  ],
+  "notes": [],
+  "exitCode": 1
+}

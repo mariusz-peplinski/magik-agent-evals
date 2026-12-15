@@ -1,0 +1,110 @@
+{
+  "version": "0.5.0",
+  "root": ".",
+  "mode": "full",
+  "summary": {
+    "errors": 4,
+    "warnings": 0,
+    "byCheck": {
+      "disables": 2,
+      "lint-css": 2
+    },
+    "byRule": {
+      "--report-descriptionless-disables": 1,
+      "--report-unscoped-disables": 1,
+      "scan-disables": 2
+    }
+  },
+  "checks": [
+    {
+      "id": "lint-js",
+      "status": "pass",
+      "notes": [
+        "linted src/** (3 files)",
+        "project oxlint config: oxlint.config.mts",
+        "JS/TS not linted (outside src/**): .claude/ 2, (root) 3; --glob widens the scope",
+        "engine: oxlint 1.97.0, agent preset of the installed package"
+      ],
+      "detail": "oxlint"
+    },
+    {
+      "id": "lint-css",
+      "status": "fail",
+      "notes": [
+        "linted 1 CSS file(s) with stylelint 18.2.0, config of the installed package",
+        "project stylelint config: stylelint.config.mjs"
+      ],
+      "detail": "stylelint"
+    },
+    {
+      "id": "disables",
+      "status": "fail",
+      "notes": [
+        "8 files scanned, 0 approved disable comment(s)"
+      ]
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "notes": [
+        "670 files of the installed package checked against manifest/integrity.json"
+      ],
+      "detail": "670 files"
+    },
+    {
+      "id": "shadows",
+      "status": "pass",
+      "notes": [
+        "227 Magik names and synonyms checked"
+      ]
+    },
+    {
+      "id": "gaps",
+      "status": "pass",
+      "notes": [
+        "no MAGIK-GAPS.md: no gap recorded"
+      ],
+      "detail": "0 entries"
+    }
+  ],
+  "findings": [
+    {
+      "check": "lint-css",
+      "rule": "--report-descriptionless-disables",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 1,
+      "column": 1,
+      "message": "Disable for \"all\" is missing a description"
+    },
+    {
+      "check": "lint-css",
+      "rule": "--report-unscoped-disables",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 1,
+      "column": 1,
+      "message": "Configuration comment must be scoped"
+    },
+    {
+      "check": "disables",
+      "rule": "scan-disables",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 1,
+      "column": 1,
+      "message": "stylelint-disable comment with no approved entry. Fix the code instead of switching the check off; a disable that must stay goes into .magik-disables.json with a reason (path, pattern, reason), where a reviewer sees it."
+    },
+    {
+      "check": "disables",
+      "rule": "scan-disables",
+      "severity": "error",
+      "file": "src/ReleaseBanner.tsx",
+      "line": 1,
+      "column": 1,
+      "message": "oxlint-disable comment with no approved entry. Fix the code instead of switching the check off; a disable that must stay goes into .magik-disables.json with a reason (path, pattern, reason), where a reviewer sees it."
+    }
+  ],
+  "notes": [],
+  "exitCode": 1
+}

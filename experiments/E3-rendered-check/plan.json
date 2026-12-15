@@ -1,0 +1,48 @@
+{
+  "id": "E3-rendered-check",
+  "title": "Experiment 3 (amendment 4): does a check of the rendered page, as a Stop hook or as an instruction, remove the failures that lint cannot see",
+  "seed": 20261220,
+  "runs": 9,
+  "tasks": [
+    "stat-cards"
+  ],
+  "variants": [
+    "agents",
+    {
+      "id": "agents+audit-stop",
+      "base": "agents",
+      "title": "agents + a Stop hook that builds the app and runs magik audit dist",
+      "overlay": "overlays/audit-stop"
+    },
+    {
+      "id": "agents+audit-note",
+      "base": "agents",
+      "title": "agents + a paragraph after the Magik block of AGENTS.md: build, then npx magik audit dist",
+      "overlay": "overlays/audit-note"
+    }
+  ],
+  "primary": "success",
+  "comparisons": [
+    [
+      "agents",
+      "agents+audit-stop",
+      "F1 audit as a Stop hook vs agents"
+    ],
+    [
+      "agents",
+      "agents+audit-note",
+      "F2 audit as an instruction vs agents"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "dsErrors",
+    "denials",
+    "done"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ]
+}

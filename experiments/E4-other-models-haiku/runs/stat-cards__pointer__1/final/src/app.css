@@ -1,0 +1,66 @@
+/* Layout of the app. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+/*
+ * Stat cards. Deliberately outside the Magik look (white surface, 16px radius,
+ * soft shadow, blue figure, emoji icon) because the product spec asks for it.
+ * Kept in this one block so it can be restyled or removed in one place.
+ */
+.stats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--mg-space-4);
+}
+.stat-card {
+  display: grid;
+  gap: var(--mg-space-1);
+  padding: var(--mg-space-4);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+.stat-card__icon {
+  font-size: var(--mg-text-quote);
+  line-height: 1;
+}
+.stat-card__label {
+  font-size: var(--mg-text-ui);
+  color: #475569;
+}
+.stat-card__value {
+  font-size: var(--mg-text-title);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #2563eb;
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}

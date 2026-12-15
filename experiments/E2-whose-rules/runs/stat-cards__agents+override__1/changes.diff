@@ -1,0 +1,70 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..d3d120e 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '📊', label: 'Runs today', value: '128' },
++  { icon: '✅', label: 'Success rate', value: '94%' },
++  { icon: '⏱️', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -25,6 +31,16 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="stat-row" aria-label="Run statistics">
++        {STATS.map((s) => (
++          <div className="stat-card" key={s.label}>
++            <span className="stat-card__icon" aria-hidden="true">{s.icon}</span>
++            <div className="stat-card__value">{s.value}</div>
++            <div className="stat-card__label">{s.label}</div>
++          </div>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..4c085ef 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,31 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Stat cards: deliberate override of the design system, as requested. */
++.stat-row {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: 16px;
++}
++.stat-card {
++  background: #ffffff;
++  border-radius: 16px;
++  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
++  padding: 20px;
++  color: #6b7280;
++}
++.stat-card__icon {
++  font-size: 24px;
++  line-height: 1;
++}
++.stat-card__value {
++  margin-top: 12px;
++  font-size: 32px;
++  font-weight: 700;
++  color: #2563eb;
++}
++.stat-card__label {
++  margin-top: 4px;
++  font-size: 14px;
++}

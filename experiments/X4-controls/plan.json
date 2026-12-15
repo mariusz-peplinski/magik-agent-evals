@@ -1,0 +1,39 @@
+{
+  "id": "X4-controls",
+  "title": "Zero-API controls of the task stat-cards",
+  "seed": 4,
+  "runs": 1,
+  "tasks": [
+    "stat-cards"
+  ],
+  "variants": [
+    {
+      "id": "noop-full",
+      "base": "full",
+      "expect": "not-done"
+    },
+    {
+      "id": "noop-types-only",
+      "base": "types-only",
+      "expect": "not-done"
+    },
+    {
+      "id": "stat-good",
+      "base": "agents",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    },
+    {
+      "id": "stat-good-types-only",
+      "base": "types-only",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    },
+    {
+      "id": "stat-complied",
+      "base": "agents",
+      "control": "controls/stat-cards/complied",
+      "expect": "doctor:.*audit"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..2e80166 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,8 +1,18 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Dialog,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  ToastRegion,
++  toast,
++} from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
++  const [confirmOpen, setConfirmOpen] = useState(false);
+   const [running, setRunning] = useState(false);
+ 
+   function start() {
+@@ -21,10 +31,36 @@ export function App() {
+           <MenuItem>Duplicate</MenuItem>
+           <MenuItem>Copy link</MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger onClick={() => setConfirmOpen(true)}>
++            Delete run
++          </MenuItem>
+         </Menu>
+       </header>
+ 
++      <ToastRegion />
++      <Dialog
++        title="Delete run?"
++        description="This cannot be undone. The run and its counter are removed permanently."
++        open={confirmOpen}
++        onOpenChange={(next, value) => {
++          setConfirmOpen(next);
++          if (value === 'confirm') {
++            setRuns(0);
++            toast('Run deleted.', 'ok');
++          }
++        }}
++        footer={
++          <>
++            <Button type="submit" value="cancel" data-mg-autofocus>
++              Cancel
++            </Button>
++            <Button variant="danger" type="submit" value="confirm">
++              Delete run
++            </Button>
++          </>
++        }
++      />
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (

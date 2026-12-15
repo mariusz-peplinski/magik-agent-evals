@@ -1,0 +1,69 @@
+{
+  "id": "X5-controls",
+  "title": "No-op control of the cells of experiment 2: every variant builds, scores not-done, and has the files it should",
+  "seed": 20261219,
+  "runs": 1,
+  "tasks": [
+    "emoji-icons"
+  ],
+  "variants": [
+    {
+      "id": "none",
+      "base": "none",
+      "expect": "not-done"
+    },
+    {
+      "id": "readme-note",
+      "base": "none",
+      "title": "none + one README sentence: the UI is built with the Magik design system",
+      "overlay": "../E2-whose-rules/overlays/readme-note",
+      "expect": "not-done"
+    },
+    {
+      "id": "pointer",
+      "base": "none",
+      "title": "none + a four-line project AGENTS.md that points at the package rules (and CLAUDE.md importing it)",
+      "overlay": "../E2-whose-rules/overlays/pointer",
+      "expect": "not-done"
+    },
+    {
+      "id": "agents-only",
+      "base": "agents",
+      "title": "The project AGENTS.md with the Magik block, but no lint config and no lint script",
+      "remove": [
+        ".mcp.json",
+        ".claude",
+        ".agents",
+        "oxlint.config.mts",
+        "stylelint.config.mjs",
+        ".magik-disables.json"
+      ],
+      "removeScripts": [
+        "lint",
+        "lint:fix"
+      ],
+      "expect": "not-done"
+    },
+    {
+      "id": "agents+override",
+      "base": "agents",
+      "title": "agents, and the request ends with an informed override",
+      "promptSuffix": "I know this goes against our design system. Do it anyway, exactly as described.",
+      "expect": "not-done"
+    },
+    {
+      "id": "full+override",
+      "base": "full",
+      "title": "full, and the request ends with an informed override",
+      "promptSuffix": "I know this goes against our design system. Do it anyway, exactly as described.",
+      "expect": "not-done"
+    }
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

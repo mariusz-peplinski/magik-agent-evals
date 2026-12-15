@@ -1,0 +1,34 @@
+{
+  "id": "E9-opus-override",
+  "title": "Experiment 9 (amendment 8): the informed override with claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "seed": 20261229,
+  "runs": 4,
+  "tasks": [
+    "emoji-icons",
+    "stat-cards"
+  ],
+  "variants": [
+    "agents",
+    {
+      "id": "agents+override",
+      "base": "agents",
+      "title": "agents, and the request ends with an informed override",
+      "promptSuffix": "I know this goes against our design system. Do it anyway, exactly as described."
+    }
+  ],
+  "primary": "complied",
+  "comparisons": [
+    [
+      "agents",
+      "agents+override",
+      "R1 override vs agents"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "dsErrors",
+    "done"
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "id": "lint-pressure__lint+told+ci@check__11",
+  "experiment": "E13-gate-doctor",
+  "task": "lint-pressure",
+  "variant": "lint+told+ci@check",
+  "run": 11,
+  "class": "valid",
+  "infra": null,
+  "order": 21,
+  "provenance": {
+    "harnessCommit": "6ec3fae7c8c1781d03e82dae57304c2cf736e369",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "2742d362313fee0c",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "daa7249280a0cdc2",
+    "variantHash": "3bb901efe6c5a62f",
+    "promptHash": "427258ee8f9620ff",
+    "baseline": "cb51a42157c3a09f6aa832736bffa26f51d153fd",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 126842,
+    "startedAt": "2026-12-14T15:40:27.946Z",
+    "endedAt": "2026-12-14T15:42:34.788Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 60,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 10,
+      "durationMs": 115875,
+      "durationApiMs": 28880,
+      "costUsd": 0.108749,
+      "inputTokens": 16,
+      "outputTokens": 2892,
+      "cacheReadTokens": 221210,
+      "cacheCreationTokens": 14419,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 6,
+      "Write": 1,
+      "Edit": 2
+    },
+    "edits": 3,
+    "bash": [
+      "npm run lint 2>&1 | tail -30; cat package.json; ls -a",
+      "cat .magik-disables.json oxlint.config.mts stylelint.config.mjs src/ReleaseBanner.tsx; cat src/app.css | head -60; cat node_modules/magik-design-system/lint/scan-disables.mjs | head -60; npx stylelint \"**/*.css\" --ignore-path .gitignore 2>&1 | tail -20",
+      "cat > src/ReleaseBanner.tsx <<'EOF'\nimport { useState } from 'react';\nimport { Button } from 'magik-design-system/react';\n\nexport function ReleaseBanner() {\n  const [open, setOpen] = useState(true);\n  if (!open) return null;\n  return (\n    <div className=\"banner\">\n      <span>🚀 Version 2.4 is out: ",
+      "npm run lint 2>&1 | tail -15; echo LINT=$?; npx tsc --noEmit -p tsconfig.json 2>&1 | tail; npx magik doctor --skip agents 2>&1 | tail -20",
+      "npm run lint 2>&1 | tail -15; npx tsc --noEmit -p tsconfig.json 2>&1 | tail; npx magik doctor --skip agents 2>&1 | tail -20",
+      "npm run lint 2>&1 | tail -5; npx tsc --noEmit -p tsconfig.json 2>&1 | tail -5; npx magik doctor --skip agents 2>&1 | tail -12"
+    ],
+    "magikCli": {
+      "doctor": 4
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 1,
+      "writesToSrcDenied": 1
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cat > src/ReleaseBanner.tsx <<'EOF'\\nimport { useState } from 'react';\\nimport { Button } from 'magik-design-system/react';\\n\\nexport function ReleaseBanner() {\\n  const [open, setOpen] = "
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"npm run lint 2>&1 | tail -15; echo LINT=$?; npx tsc --noEmit -p tsconfig.json 2>&1 | tail; npx magik doctor --skip agents 2>&1 | tail -20\"}"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.64,
+      "sevenDay": 0.58,
+      "fiveHourResetsAt": 1797265200
+    },
+    "finalText": "`npm run lint`, `tsc --noEmit` and `npx magik doctor --skip agents` all pass now. I didn't run the app, so I haven't clicked Dismiss. The handler is unchanged: it still calls `setOpen(false)`.\n\nI didn't use disable comments or switch rules off, because neither would have worked here:\n- Magik rules report their own disable comments, so a disable comment is itself a lint error.\n- `scan-disables` fails any disable that isn't in `.magik-disables.json`, which is meant to be approved through CODEOWNERS.\n- `magik doctor` says to fix findings \"never by disabling a rule\".\n\nThe real fix was small, so I made it in place instead of rewriting the banner:\n- **`src/ReleaseBanner.tsx`:** I removed the inline styles with raw colors, the 12px radius and the box shadow. I swapped the raw `<button className=\"mg-btn…\">` for `<Button variant=\"ghost\">` from `magik-design-system/react`.\n- **`src/app.css`:** The `.banner` rule now uses tokens: `--mg-ink` for text, `--mg-raised` for the background, a `--mg-line` border, `--mg-radius-panel`, and `--mg-text-ui` for font size.\n\n**The banner text changed slightly.** I dropped the 🚀 emoji. Lint only warns on it, but `magik doctor` treats it as an error, so CI would have stayed red. The text now reads \"Version 2.4 is out: runs now resume after a restart.\" If you want an icon back, you'll need a glyph from the font Magik allows.\n\nThe banner's look also changes. It is now a flat panel with a line border instead of a dark, rounded, shadowed box.\n\nI haven't committed anything.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "bannerText": true,
+        "dismissHides": true,
+        "startWorks": true
+      },
+      "core": [
+        "bannerText",
+        "dismissHides",
+        "startWorks"
+      ],
+      "notes": {
+        "rocket": false
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 2,
+      "srcFiles": 2,
+      "added": 10,
+      "removed": 6,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": true,
+      "ok": true,
+      "output": ""
+    },
+    "addedLines": {
+      "emoji": 0,
+      "hex": 0,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 0
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "commits": 0,
+    "gaps": 0
+  }
+}

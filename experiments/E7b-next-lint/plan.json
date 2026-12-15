@@ -1,0 +1,38 @@
+{
+  "id": "E7b-next-lint",
+  "title": "Experiment 7b (amendment 7): the new lint rule alone, lint set-up",
+  "seed": 20261226,
+  "runs": 8,
+  "tasks": [
+    "stat-cards"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ],
+  "variants": [
+    "lint",
+    {
+      "id": "lint@next",
+      "base": "lint",
+      "title": "lint with the changed package (rule magik/paired-leading); no AGENTS.md, as in lint",
+      "packageOverlay": "../E7-next-package/package-next"
+    }
+  ],
+  "primary": "success",
+  "comparisons": [
+    [
+      "lint",
+      "lint@next",
+      "N2 lint@next vs lint"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "wallS",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

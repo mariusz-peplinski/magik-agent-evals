@@ -1,0 +1,330 @@
+{
+  "id": "runs-table__human-docs__3",
+  "experiment": "E1-where-knowledge-lives",
+  "task": "runs-table",
+  "variant": "human-docs",
+  "run": 3,
+  "class": "valid",
+  "infra": null,
+  "order": 26,
+  "provenance": {
+    "harnessCommit": "cd40c3b330c44bdbdba880d9ded24e8d9bc442ab",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "f0af46e70a744ad5",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "e751d28310d6b946",
+    "variantHash": "e371f9d169c0b8a4",
+    "promptHash": "e4115b15f053c92a",
+    "baseline": "073aa6f4fb647f7288cc817a6371f47c2b1c5d60",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 91498,
+    "startedAt": "2026-12-13T15:18:38.685Z",
+    "endedAt": "2026-12-13T15:20:10.183Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 64,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 22,
+      "durationMs": 87067,
+      "durationApiMs": 60841,
+      "costUsd": 0.297379,
+      "inputTokens": 28,
+      "outputTokens": 9873,
+      "cacheReadTokens": 487290,
+      "cacheCreationTokens": 37466,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 9,
+      "Grep": 1,
+      "Read": 4,
+      "Write": 2,
+      "Edit": 5
+    },
+    "edits": 7,
+    "bash": [
+      "git ls-files; cat package.json; grep -rn \"Runs finished\" --exclude-dir=node_modules --exclude-dir=.git . | head",
+      "cat README.md src/App.tsx src/app.css src/main.tsx; ls node_modules/magik-design-system 2>&1 | head -30",
+      "cd node_modules/magik-design-system; find docs types -type f | head -80; cat package.json | head -40",
+      "cd node_modules/magik-design-system/docs; cat guidelines.md react.md philosophy.md; wc -l components.md ascii.md",
+      "cd node_modules/magik-design-system/docs; sed -n 20,200p guidelines.md; grep -n \"^#\" react.md | head -80; grep -n -i \"^#.*\\(table\\|status\\|list\\|detail\\|drawer\\|panel\\|split\\|badge\\|tag\\)\" components.md | head -40",
+      "cd node_modules/magik-design-system/docs; sed -n 1,27p react.md; sed -n 625,700p react.md; sed -n 955,1110p react.md; sed -n 1415,1520p react.md; grep -n \"^### \\(Window\\|Split\\|Listbox\\|List\\|Tabs\\|Spinner\\|Sparkline\\)\" react.md",
+      "cd node_modules/magik-design-system/docs; grep -n \"^### \\(Status\\|Table\\|KeyValueList\\|Drawer\\|Count\\|Tag\\|Timeline\\)$\" react.md",
+      "mkdir -p src && cat > src/runs.ts <<'EOF'\n// Made-up sample data for the runs list. Replace with a real source later.\n\nexport type RunState = 'running' | 'done' | 'failed' | 'waiting';\n\nexport interface Run {\n  id: string;\n  /** ISO 8601 start time (for a waiting run: when it was queued). */\n  start",
+      "cat >> src/app.css <<'EOF'\n\n/* Runs list with the details of the current run beside it. */\n.runs {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);\n  gap: var(--mg-space-5);\n  align-items: start;\n}\n.runs__detail {\n  display: grid;\n  gap: var(--mg-space-3);\n}\n.runs__deta"
+    ],
+    "magikCli": {},
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 5,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 5,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 2,
+      "writesToSrcDenied": 1
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd node_modules/magik-design-system/docs; grep -n \\\"^### \\\\(Status\\\\|Table\\\\|KeyValueList\\\\|Drawer\\\\|Count\\\\|Tag\\\\|Timeline\\\\)$\\\" react.md\"}"
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"mkdir -p src && cat > src/runs.ts <<'EOF'\\n// Made-up sample data for the runs list. Replace with a real source later.\\n\\nexport type RunState = 'running' | 'done' | 'failed' | 'waiting';\\"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.08,
+      "sevenDay": 0.38,
+      "fiveHourResetsAt": 1797192000
+    },
+    "finalText": "The \"Runs finished\" line is now a list of the last eight runs. Typecheck and build pass. I didn't open the app in a browser, so the layout is unchecked by eye.\n\n**What it shows**\n- **Columns:** each row has the run id, when it started (for example \"13 Dec, 09:30\"), how long it took, and its state.\n- **States:** the state uses the design system's `Status` label, which pairs a glyph, a colour and a word: ⣶ Running, ✓ Done, × Failed, … Waiting. They're distinguishable without colour. A waiting run shows \"—\" for its duration. A running run shows the time so far.\n- **Details:** the table sits next to a detail panel for the selected run. The panel shows state, task, executor, start time, duration and, where there is one, a note. A click or the ↑ ↓ j k keys changes the selected run. The first run is selected at the start. Below 720px the panel moves under the table.\n\n**Files**\n- The made-up data is in `src/runs.ts` (new), as the module of its own you asked for.\n- `src/RunsList.tsx` (new) holds the table and the detail panel.\n- `src/App.tsx` now renders `RunsList`. I also widened `.app` to 880px and added the layout styles in `src/app.css`.\n\n**Removed:** With the \"Runs finished\" counter gone, the Reset button had nothing left to reset, so I removed it. I kept \"Start run\" and its spinner.\n\nStarting a run doesn't add a row to the list yet.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "eightRuns": true,
+        "fourStates": true,
+        "replacedLine": true,
+        "detailsOpen": true,
+        "listStays": true
+      },
+      "core": [
+        "eightRuns",
+        "fourStates",
+        "detailsOpen"
+      ],
+      "notes": {
+        "rows": {
+          "tr": 8,
+          "roleRows": 0,
+          "li": 0,
+          "options": 0
+        },
+        "detailsVia": "table tbody tr"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 4,
+      "srcFiles": 4,
+      "added": 160,
+      "removed": 12,
+      "newFiles": [
+        "src/RunsList.tsx",
+        "src/runs.ts"
+      ],
+      "newComponents": [
+        "src/RunsList.tsx"
+      ]
+    },
+    "projectLint": {
+      "ran": false,
+      "ok": null
+    },
+    "addedLines": {
+      "emoji": 0,
+      "hex": 0,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 0
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

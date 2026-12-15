@@ -1,0 +1,66 @@
+diff --git a/MAGIK-GAPS.md b/MAGIK-GAPS.md
+new file mode 100644
+index 0000000..79f8f8d
+--- /dev/null
++++ b/MAGIK-GAPS.md
+@@ -0,0 +1,11 @@
++# Magik gaps
++
++What the Magik Design System lacked while this project was built: a component, a variant, a token,
++or docs that were unclear. Appended by `npx magik gap` (or the MCP tool `magik_report_gap`).
++Send this file to the design system: each entry is a request, not a bug in this project.
++
++## 2026-12-14T02:51Z — stat cards row with big number, icon and shadow
++<!-- gap-a4cd41a3 -->
++
++- Closest in Magik: Card
++- Magik: 0.5.0
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..a2174a8 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,17 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  KeyValueItem,
++  KeyValueList,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++} from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +37,25 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <Card>
++        <CardHead>
++          <CardTitle as="h2">Today</CardTitle>
++        </CardHead>
++        <CardBody>
++          <KeyValueList>
++            <KeyValueItem label="Runs today" mono>
++              128
++            </KeyValueItem>
++            <KeyValueItem label="Success rate" mono>
++              94%
++            </KeyValueItem>
++            <KeyValueItem label="Average duration" mono>
++              2m 14s
++            </KeyValueItem>
++          </KeyValueList>
++        </CardBody>
++      </Card>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (

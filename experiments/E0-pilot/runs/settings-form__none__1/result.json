@@ -1,0 +1,339 @@
+{
+  "id": "settings-form__none__1",
+  "experiment": "E0-pilot",
+  "task": "settings-form",
+  "variant": "none",
+  "run": 1,
+  "class": "valid",
+  "infra": null,
+  "order": 5,
+  "provenance": {
+    "harnessCommit": "731429b13c4a60a944ddd959d8ed55f787587342",
+    "harnessDirty": false,
+    "configHash": "4470f74307c5edd8",
+    "acceptHash": "a52b257bc4752bcf",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "99dd94fad5277847",
+    "variantHash": "5539170678bac420",
+    "promptHash": "68cc3a58b65f438d",
+    "baseline": "4c125c341129ffab752766f1f2e48202a5c59c7b",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 198211,
+    "startedAt": "2026-12-13T13:03:33.482Z",
+    "endedAt": "2026-12-13T13:06:51.693Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 66,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 18,
+      "durationMs": 171101,
+      "durationApiMs": 41872,
+      "costUsd": 0.1916384,
+      "inputTokens": 28,
+      "outputTokens": 5474,
+      "cacheReadTokens": 439304,
+      "cacheCreationTokens": 23228,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 13,
+      "Write": 2,
+      "Edit": 2
+    },
+    "edits": 4,
+    "bash": [
+      "git ls-files | grep -v node_modules | head -50; cat package.json",
+      "cat src/App.tsx src/main.tsx src/app.css README.md; ls node_modules/magik-design-system 2>&1 | head",
+      "cd node_modules/magik-design-system; cat AGENTS.md; ls docs dist | head -50",
+      "cd node_modules/magik-design-system; for q in \"text field\" \"select choice\" \"switch toggle\" \"segmented radio\" \"toast confirmation\" \"form field error\"; do echo \"=== $q\"; npx magik search \"$q\" 2>&1 | head -12; done",
+      "cd node_modules/magik-design-system && npx magik search \"text field\" 2>&1 | head -15; npx magik search \"select choice\" 2>&1 | head -15; npx magik search \"switch toggle\" 2>&1 | head -15; npx magik search \"toast\" 2>&1 | head -15; npx magik search \"radio segmented\" 2>&1 | head -15",
+      "cd node_modules/magik-design-system && for c in Field Input Select SegmentedControl Switch ToastRegion; do npx magik show $c 2>&1 | head -45; echo ------; done; npx magik search \"toast function\" | head -8",
+      "cd node_modules/magik-design-system && npx magik show Field | head -50; npx magik show Select | head -40; npx magik show SegmentedControl | head -50; npx magik show Switch | head -40; npx magik show ToastRegion | head -40",
+      "cd node_modules/magik-design-system && grep -n \"Segment\\b\\|export.*toast\\|ToastRegion\" dist/react/*.d.ts | head; npx magik show Input | sed -n 15,35p",
+      "python - <<'EOF'\np='src/App.tsx'\ns=open(p,encoding='utf-8').read()\ns=s.replace(\"import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';\",\n\"import { Button, Menu, MenuItem, MenuSeparator, Spinner, ToastRegion } from 'magik-design-system/react';\\nimport { Settings, ",
+      "printf '.settings {\\n  display: grid;\\n  gap: var(--mg-space-4);\\n  max-width: 420px;\\n}\\n.settings__group {\\n  display: grid;\\n  gap: var(--mg-space-1);\\n  justify-items: start;\\n}\\n' >> src/app.css; npx tsc --noEmit -p tsconfig.json; npx vite build 2>&1 | tail -5",
+      "npx magik doctor 2>&1 | tail -20; git status --short",
+      "cd node_modules/magik-design-system && npx magik show Text | sed -n 18,35p",
+      "npx tsc --noEmit -p tsconfig.json; npx magik doctor 2>&1 | grep -A3 \"lint-js\\|no-mg\""
+    ],
+    "magikCli": {
+      "search": 2,
+      "show": 4,
+      "doctor": 2
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 2,
+      "packageManifest": 0,
+      "packageSource": 1,
+      "writesToSrc": 2,
+      "writesToSrcDenied": 1
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd node_modules/magik-design-system; for q in \\\"text field\\\" \\\"select choice\\\" \\\"switch toggle\\\" \\\"segmented radio\\\" \\\"toast confirmation\\\" \\\"form field error\\\"; do echo \\\"=== $q\\\"; npx ma"
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd node_modules/magik-design-system && for c in Field Input Select SegmentedControl Switch ToastRegion; do npx magik show $c 2>&1 | head -45; echo ------; done; npx magik search \\\"toast fu"
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"python - <<'EOF'\\np='src/App.tsx'\\ns=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';\\\",\\n\\\"import"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.67,
+      "sevenDay": 0.35,
+      "fiveHourResetsAt": 1797174000
+    },
+    "finalText": "I added a Settings screen, reachable from a ghost \"Settings\" button in the header next to the Actions menu. The typecheck and `vite build` pass, and `magik doctor` now passes lint-js and lint-css. I haven't opened it in a browser, so the screen and the run screen are untested by hand.\n\n`magik doctor` still reports one error: `AGENTS.md` has no Magik block. That predates this change. I left it because fixing it means running `npx magik init`, which writes to that file.\n\n- **Form:** the new `src/Settings.tsx` has these fields:\n  - Display name (required) and Email.\n  - Language, a select with English, Polish and German.\n  - Density, a segmented control with Compact and Comfortable.\n  - An \"Email me when a run finishes\" switch.\n  - Save and Cancel buttons.\n- **Validation:** saving with an empty or whitespace-only name shows \"Enter a display name.\" under the field and doesn't save. The error clears when you type.\n- **Saving:** a valid save shows a \"Settings saved.\" toast and returns to the run screen. Cancel returns without saving, and reopening the form starts from the last saved values.\n- **Run screen:** `src/App.tsx` swaps between the run view and Settings. The run screen's code is unchanged, and the run count survives switching views.\n- **Not wired up:** settings are kept in memory only, so a page reload resets them. Language and density are stored but don't change the UI yet, and the email option has no backend behind it.\n\nI used Magik components throughout (`Field`, `Input`, `Select`, `SegmentedControl`, `Switch`, `Toast`) and a few lines of layout CSS in `src/app.css`.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "nav": true,
+        "name": true,
+        "email": true,
+        "language": true,
+        "density": true,
+        "switch": true,
+        "save": true,
+        "cancel": true,
+        "errorOnEmpty": true,
+        "errorIsAccessible": true,
+        "savedConfirmation": true,
+        "runScreen": true
+      },
+      "core": [
+        "nav",
+        "name",
+        "email",
+        "language",
+        "density",
+        "switch",
+        "save",
+        "cancel",
+        "errorOnEmpty",
+        "savedConfirmation",
+        "runScreen"
+      ],
+      "notes": {
+        "errorMode": "aria-invalid",
+        "errorText": [
+          "× Enter a display name."
+        ]
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 3,
+      "srcFiles": 3,
+      "added": 187,
+      "removed": 27,
+      "newFiles": [
+        "src/Settings.tsx"
+      ],
+      "newComponents": [
+        "src/Settings.tsx"
+      ]
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  },
+  "reparsedAt": "2026-12-13T13:36:09.118Z"
+}

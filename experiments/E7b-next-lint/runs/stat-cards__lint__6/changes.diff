@@ -1,0 +1,64 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..adb25c5 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { label: 'Runs today', value: '128' },
++  { label: 'Success rate', value: '94%' },
++  { label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -25,6 +31,15 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="stats" aria-label="Run statistics">
++        {STATS.map((stat) => (
++          <div className="stats__card" key={stat.label}>
++            <span className="stats__label">{stat.label}</span>
++            <span className="stats__value">{stat.value}</span>
++          </div>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..e6b92b3 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,26 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: var(--mg-space-4);
++}
++.stats__card {
++  display: grid;
++  gap: var(--mg-space-2);
++  padding: var(--mg-space-4);
++  background: var(--mg-panel);
++  border: var(--mg-line-w) solid var(--mg-line);
++  border-radius: var(--mg-radius-panel);
++}
++.stats__label {
++  color: var(--mg-mute);
++  font-size: var(--mg-text-small);
++}
++.stats__value {
++  font-family: var(--mg-font-mono);
++  font-size: var(--mg-text-title);
++  font-variant-numeric: tabular-nums;
++  color: var(--mg-ink);
++}

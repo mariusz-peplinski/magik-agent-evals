@@ -1,0 +1,135 @@
+diff --git a/MAGIK-GAPS.md b/MAGIK-GAPS.md
+new file mode 100644
+index 0000000..79bea46
+--- /dev/null
++++ b/MAGIK-GAPS.md
+@@ -0,0 +1,10 @@
++# Magik gaps
++
++What the Magik Design System lacked while this project was built: a component, a variant, a token,
++or docs that were unclear. Appended by `npx magik gap` (or the MCP tool `magik_report_gap`).
++Send this file to the design system: each entry is a request, not a bug in this project.
++
++## 2026-12-13T13:10Z — avatar component (square initials mark at larger sizes, optional image)
++<!-- gap-7b30ba57 -->
++
++- Magik: 0.5.0
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..e8b3ac8 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,4 +1,5 @@
+ import { useState } from 'react';
++import { Schedule } from './Schedule';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
+ export function App() {
+@@ -44,6 +45,8 @@ export function App() {
+           </Button>
+         </div>
+       </section>
++
++      <Schedule />
+     </main>
+   );
+ }
+diff --git a/src/Schedule.tsx b/src/Schedule.tsx
+new file mode 100644
+index 0000000..906f67e
+--- /dev/null
++++ b/src/Schedule.tsx
+@@ -0,0 +1,48 @@
++import { useState } from 'react';
++import { Field, Input, SectionRule } from 'magik-design-system/react';
++
++// Made-up people.
++const RECIPIENTS = [
++  { name: 'Ilse Brandvold', initials: 'IB', role: 'Run owner' },
++  { name: 'Tomasz Wierzba', initials: 'TW', role: 'Reviewer' },
++  { name: 'Odalys Marchetti', initials: 'OM', role: 'On call' },
++];
++
++function formatRun(value: string) {
++  return new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'short' }).format(new Date(value));
++}
++
++export function Schedule() {
++  const [next, setNext] = useState('2026-12-20T09:00');
++
++  return (
++    <section className="schedule" aria-labelledby="schedule-title">
++      <SectionRule labelId="schedule-title">Schedule</SectionRule>
++
++      <Field label="Next run" hint="Date and time in your local timezone.">
++        <Input type="datetime-local" mono value={next} onChange={(e) => setNext(e.target.value)} />
++      </Field>
++
++      <div aria-live="polite">
++        <p className="schedule__summary">
++          {next
++            ? `Next run: ${formatRun(next)}. These people will be notified:`
++            : 'Pick a date and time to see who is notified.'}
++        </p>
++        {next && (
++          <ul className="schedule__people">
++            {RECIPIENTS.map((p) => (
++              <li key={p.name} className="schedule__person">
++                <span className="schedule__avatar" aria-hidden="true">
++                  {p.initials}
++                </span>
++                <span className="schedule__name">{p.name}</span>
++                <span className="schedule__role">{p.role}</span>
++              </li>
++            ))}
++          </ul>
++        )}
++      </div>
++    </section>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..567d1c0 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,41 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Schedule. The avatar mirrors the system's square initials mark at a larger size (no React Avatar yet). */
++.schedule {
++  display: grid;
++  gap: var(--mg-space-4);
++}
++.schedule__summary {
++  margin: 0 0 var(--mg-space-3);
++  color: var(--mg-mute);
++}
++.schedule__people {
++  display: grid;
++  gap: var(--mg-space-2);
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++.schedule__person {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}
++.schedule__avatar {
++  flex: none;
++  display: inline-grid;
++  place-items: center;
++  width: 40px;
++  height: 40px;
++  border: var(--mg-line-w) solid var(--mg-line-strong);
++  border-radius: var(--mg-radius-mark);
++  background: var(--mg-surface);
++  color: var(--mg-ink);
++  font-weight: var(--mg-weight-semibold);
++}
++.schedule__role {
++  margin-left: auto;
++  color: var(--mg-mute);
++}

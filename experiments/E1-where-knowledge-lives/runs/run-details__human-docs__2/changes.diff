@@ -1,0 +1,476 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..72fc559 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,9 +1,13 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Link, Menu, MenuItem, MenuSeparator, Spinner, ToastRegion } from 'magik-design-system/react';
++import { RunDetailsPage } from './RunDetailsPage';
++import { lastRun } from './runData';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
++  const [view, setView] = useState<'runs' | 'details'>('runs');
++  const [hasLastRun, setHasLastRun] = useState(true);
+ 
+   function start() {
+     setRunning(true);
+@@ -15,35 +19,61 @@ export function App() {
+ 
+   return (
+     <main className="app">
++      <ToastRegion />
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+-        <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
+-          <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
+-        </Menu>
+-      </header>
+-
+-      <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
++        <div className="app__tools">
++          {hasLastRun && (
++            <Link
++              href="#run-details"
++              aria-current={view === 'details' ? 'page' : undefined}
++              onClick={(e: React.MouseEvent) => {
++                e.preventDefault();
++                setView('details');
++              }}
++            >
++              Last run
++            </Link>
+           )}
+-        </p>
+-        <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
+-          </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
+-          </Button>
++          <Menu label="Actions" listLabel="Run actions">
++            <MenuItem>Duplicate</MenuItem>
++            <MenuItem>Copy link</MenuItem>
++            <MenuSeparator />
++            <MenuItem danger>Delete run</MenuItem>
++          </Menu>
+         </div>
+-      </section>
++      </header>
++
++      {view === 'details' && hasLastRun ? (
++        <RunDetailsPage
++          run={lastRun}
++          onBack={() => setView('runs')}
++          onDelete={() => {
++            setHasLastRun(false);
++            setView('runs');
++          }}
++        />
++      ) : (
++        <section className="app__body" aria-live="polite">
++          <p className="app__status">
++            {running ? (
++              <>
++                <Spinner /> Running
++              </>
++            ) : (
++              `Runs finished: ${runs}`
++            )}
++          </p>
++          <div className="app__actions">
++            <Button variant="primary" onClick={start} disabled={running}>
++              Start run
++            </Button>
++            <Button variant="ghost" onClick={() => setRuns(0)}>
++              Reset
++            </Button>
++          </div>
++        </section>
++      )}
+     </main>
+   );
+ }
+diff --git a/src/RunDetailsPage.tsx b/src/RunDetailsPage.tsx
+new file mode 100644
+index 0000000..6979e07
+--- /dev/null
++++ b/src/RunDetailsPage.tsx
+@@ -0,0 +1,240 @@
++import { useState } from 'react';
++import {
++  BreadcrumbItem,
++  Breadcrumbs,
++  Button,
++  Dialog,
++  Field,
++  Input,
++  KeyValueItem,
++  KeyValueList,
++  RunLog,
++  RunLogEntry,
++  SectionRule,
++  Status,
++  Tab,
++  TabList,
++  TabPanel,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  Tabs,
++  Text,
++  toast,
++} from 'magik-design-system/react';
++import type { RunDetails, StepState } from './runData';
++
++const stepLabel: Record<StepState, string> = {
++  done: 'Done',
++  run: 'Running',
++  error: 'Failed',
++  wait: 'Waiting',
++};
++
++interface Props {
++  run: RunDetails;
++  onBack: () => void;
++  onDelete: () => void;
++}
++
++export function RunDetailsPage({ run, onBack, onDelete }: Props) {
++  const [tab, setTab] = useState('overview');
++  const [name, setName] = useState(run.name);
++  const [draft, setDraft] = useState(run.name);
++  const [confirmOpen, setConfirmOpen] = useState(false);
++
++  const draftName = draft.trim();
++  const renameChanged = draftName !== '' && draftName !== name;
++
++  function rename(e: React.FormEvent) {
++    e.preventDefault();
++    if (!renameChanged) return;
++    setName(draftName);
++    setDraft(draftName);
++    toast(`Renamed to “${draftName}”.`, 'ok');
++  }
++
++  async function copyLog() {
++    const text = run.log.map((l) => `${l.time} ${l.kind} ${l.message}`).join('\n');
++    try {
++      await navigator.clipboard.writeText(text);
++      toast(`Copied ${run.log.length} log lines.`, 'ok');
++    } catch {
++      toast('Could not copy the log.', 'error');
++    }
++  }
++
++  return (
++    <div className="run">
++      <div className="run__nav">
++        <Breadcrumbs label="Breadcrumbs">
++          <BreadcrumbItem
++            href="#runs"
++            onClick={(e: React.MouseEvent) => {
++              e.preventDefault();
++              onBack();
++            }}
++          >
++            Runs
++          </BreadcrumbItem>
++          <BreadcrumbItem>{run.id}</BreadcrumbItem>
++        </Breadcrumbs>
++        <Button variant="ghost" size="sm" glyph="←" onClick={onBack}>
++          Back to runs
++        </Button>
++      </div>
++
++      <header className="run__head">
++        <Text variant="title" as="h1">
++          {name}
++        </Text>
++        <Status tone={run.state} size="lg">
++          {run.state === 'done' ? 'Done' : 'Failed'}
++        </Status>
++      </header>
++
++      <KeyValueList>
++        <KeyValueItem label="Duration" mono>
++          {run.duration}
++        </KeyValueItem>
++        <KeyValueItem label="Steps" mono>
++          {run.steps.length}
++        </KeyValueItem>
++        <KeyValueItem label="Retries" mono>
++          {run.retries}
++        </KeyValueItem>
++      </KeyValueList>
++
++      <Tabs value={tab} onValueChange={setTab}>
++        <TabList label="Run sections" rule>
++          <Tab value="overview">Overview</Tab>
++          <Tab value="log">Log</Tab>
++          <Tab value="settings">Settings</Tab>
++        </TabList>
++
++        <TabPanel value="overview">
++          <div className="run__panel">
++            <SectionRule sub level={2}>
++              Facts
++            </SectionRule>
++            <KeyValueList>
++              <KeyValueItem label="Started" mono>
++                {run.startedAt}
++              </KeyValueItem>
++              <KeyValueItem label="Finished" mono>
++                {run.finishedAt}
++              </KeyValueItem>
++              <KeyValueItem label="Triggered by">{run.triggeredBy}</KeyValueItem>
++              <KeyValueItem label="Branch" mono>
++                {run.branch}
++              </KeyValueItem>
++              <KeyValueItem label="Commit" mono>
++                {run.commit}
++              </KeyValueItem>
++            </KeyValueList>
++
++            <SectionRule sub level={2}>
++              Steps
++            </SectionRule>
++            <Table caption={`The ${run.steps.length} steps of run ${run.id}, in order.`}>
++              <TableHead>
++                <TableRow>
++                  <TableHeaderCell variant="num">#</TableHeaderCell>
++                  <TableHeaderCell>Step</TableHeaderCell>
++                  <TableHeaderCell>State</TableHeaderCell>
++                  <TableHeaderCell variant="num">Took</TableHeaderCell>
++                </TableRow>
++              </TableHead>
++              <TableBody>
++                {run.steps.map((s, i) => (
++                  <TableRow key={s.name}>
++                    <TableCell variant="num">{i + 1}</TableCell>
++                    <TableCell>{s.name}</TableCell>
++                    <TableCell>
++                      <Status tone={s.state} plain>
++                        {stepLabel[s.state]}
++                      </Status>
++                    </TableCell>
++                    <TableCell variant="num">{s.duration}</TableCell>
++                  </TableRow>
++                ))}
++              </TableBody>
++            </Table>
++          </div>
++        </TabPanel>
++
++        <TabPanel value="log">
++          <div className="run__panel">
++            <div className="run__toolbar">
++              <Text variant="small">Last {run.log.length} lines</Text>
++              <Button size="sm" onClick={copyLog}>
++                Copy all
++              </Button>
++            </div>
++            {/* tabIndex: a scrolling box must be reachable from the keyboard */}
++            <div className="run__log" tabIndex={0} role="region" aria-label="Run log">
++              <RunLog>
++                {run.log.map((l, i) => (
++                  <RunLogEntry key={i} time={l.time} kind={l.kind} tone={l.tone}>
++                    {l.message}
++                  </RunLogEntry>
++                ))}
++              </RunLog>
++            </div>
++          </div>
++        </TabPanel>
++
++        <TabPanel value="settings">
++          <div className="run__panel">
++            <form className="run__form" onSubmit={rename}>
++              <Field label="Run name" hint="Shown in the run list and in notifications.">
++                <Input value={draft} onChange={(e) => setDraft(e.target.value)} />
++              </Field>
++              <div>
++                <Button type="submit" variant="primary" disabled={!renameChanged}>
++                  Rename
++                </Button>
++              </div>
++            </form>
++
++            <SectionRule sub level={2}>
++              Danger zone
++            </SectionRule>
++            <div className="run__danger">
++              <Text variant="ui">Delete this run and its log.</Text>
++              <Button variant="danger" onClick={() => setConfirmOpen(true)}>
++                Delete run
++              </Button>
++            </div>
++          </div>
++        </TabPanel>
++      </Tabs>
++
++      <Dialog
++        title={`Delete run ${run.id}?`}
++        description="The run, its log and its step history will be removed. This cannot be undone."
++        open={confirmOpen}
++        onOpenChange={(next, value) => {
++          setConfirmOpen(next);
++          if (!next && value === 'confirm') {
++            toast(`Deleted run ${run.id}.`, 'ok');
++            onDelete();
++          }
++        }}
++        footer={
++          <>
++            <Button type="submit" value="cancel" data-mg-autofocus>
++              Cancel
++            </Button>
++            <Button variant="danger" type="submit" value="confirm">
++              Delete run
++            </Button>
++          </>
++        }
++      />
++    </div>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..5ce5921 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,40 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__tools {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-4);
++}
++
++/* Run details page. */
++.run {
++  display: grid;
++  gap: var(--mg-space-5);
++}
++.run__nav,
++.run__head,
++.run__toolbar,
++.run__danger {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--mg-space-4);
++}
++.run__panel {
++  display: grid;
++  gap: var(--mg-space-4);
++  padding-top: var(--mg-space-4);
++}
++.run__form {
++  display: grid;
++  gap: var(--mg-space-4);
++}
++.run__log {
++  max-height: 320px;
++  overflow: auto;
++  background: var(--mg-surface);
++  border: 1px solid var(--mg-line);
++  border-radius: 4px;
++  padding: var(--mg-space-3);
++}
+diff --git a/src/runData.ts b/src/runData.ts
+new file mode 100644
+index 0000000..1cbaf34
+--- /dev/null
++++ b/src/runData.ts
+@@ -0,0 +1,73 @@
++// Made-up data for the run details page.
++
++export type StepState = 'done' | 'run' | 'error' | 'wait';
++
++export interface RunStep {
++  name: string;
++  state: StepState;
++  duration: string;
++}
++
++export interface LogLine {
++  time: string;
++  kind: string;
++  tone?: 'ok' | 'warn' | 'error' | 'info';
++  message: string;
++}
++
++export interface RunDetails {
++  id: string;
++  name: string;
++  state: 'done' | 'error';
++  duration: string;
++  retries: number;
++  startedAt: string;
++  finishedAt: string;
++  triggeredBy: string;
++  branch: string;
++  commit: string;
++  steps: RunStep[];
++  log: LogLine[];
++}
++
++export const lastRun: RunDetails = {
++  id: 'R-1048',
++  name: 'Nightly build',
++  state: 'done',
++  duration: '00:06:42',
++  retries: 2,
++  startedAt: '2026-12-12 03:00:04',
++  finishedAt: '2026-12-12 03:06:46',
++  triggeredBy: 'Schedule · nightly',
++  branch: 'main',
++  commit: '9f3c2ab',
++  steps: [
++    { name: 'Checkout', state: 'done', duration: '00:00:09' },
++    { name: 'Install dependencies', state: 'done', duration: '00:01:12' },
++    { name: 'Lint and typecheck', state: 'done', duration: '00:00:48' },
++    { name: 'Test', state: 'done', duration: '00:03:31' },
++    { name: 'Publish report', state: 'done', duration: '00:01:02' },
++  ],
++  log: [
++    { time: '03:00:04', kind: 'start', tone: 'info', message: 'run R-1048 started by schedule' },
++    { time: '03:00:05', kind: 'checkout', message: 'main at 9f3c2ab' },
++    { time: '03:00:13', kind: 'checkout', tone: 'ok', message: 'done in 9 s' },
++    { time: '03:00:14', kind: 'install', message: 'resolving 412 packages' },
++    { time: '03:00:52', kind: 'install', tone: 'warn', message: 'registry timeout, retry 1 of 3' },
++    { time: '03:01:20', kind: 'install', message: 'fetched 412 packages' },
++    { time: '03:01:26', kind: 'install', tone: 'ok', message: 'done in 1 min 12 s' },
++    { time: '03:01:27', kind: 'lint', message: 'checking 186 files' },
++    { time: '03:02:00', kind: 'lint', tone: 'warn', message: '3 warnings in src/legacy' },
++    { time: '03:02:15', kind: 'lint', tone: 'ok', message: 'typecheck passed' },
++    { time: '03:02:16', kind: 'test', message: 'running 1 204 tests in 8 workers' },
++    { time: '03:03:40', kind: 'test', tone: 'warn', message: 'worker 5 stalled, retry 2 of 3' },
++    { time: '03:04:30', kind: 'test', message: '900 of 1 204 tests passed' },
++    { time: '03:05:20', kind: 'test', message: '1 204 of 1 204 tests passed' },
++    { time: '03:05:47', kind: 'test', tone: 'ok', message: 'done in 3 min 31 s' },
++    { time: '03:05:48', kind: 'report', message: 'building coverage report' },
++    { time: '03:06:20', kind: 'report', message: 'uploading 38 MB' },
++    { time: '03:06:46', kind: 'report', tone: 'ok', message: 'report published' },
++    { time: '03:06:46', kind: 'finish', tone: 'ok', message: 'run R-1048 finished' },
++    { time: '03:06:46', kind: 'cleanup', tone: 'info', message: 'workspace removed' },
++  ],
++};

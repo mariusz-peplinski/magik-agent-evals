@@ -1,0 +1,276 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..bb7bc4f 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,17 +1,27 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  KeyValueItem,
++  KeyValueList,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Status,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++} from 'magik-design-system/react';
++import { RUNS, RUN_STATES, formatDuration, formatStarted } from './runs';
+ 
+-export function App() {
+-  const [runs, setRuns] = useState(0);
+-  const [running, setRunning] = useState(false);
++const LAST_EIGHT = RUNS.slice(0, 8);
+ 
+-  function start() {
+-    setRunning(true);
+-    window.setTimeout(() => {
+-      setRunning(false);
+-      setRuns((n) => n + 1);
+-    }, 1200);
+-  }
++export function App() {
++  const [selectedId, setSelectedId] = useState(LAST_EIGHT[0].id);
++  const selected = LAST_EIGHT.find((r) => r.id === selectedId) ?? LAST_EIGHT[0];
++  const selectedState = RUN_STATES[selected.state];
+ 
+   return (
+     <main className="app">
+@@ -25,24 +35,57 @@ export function App() {
+         </Menu>
+       </header>
+ 
+-      <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
+-        </p>
+-        <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
+-          </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
+-          </Button>
++      <section className="app__body">
++        <div className="app__list">
++          <Table
++            interactive
++            select
++            caption="The last eight runs. Choose a row to see its details."
++            onRowSelect={({ row }) => {
++              if (row.dataset.runId) setSelectedId(row.dataset.runId);
++            }}
++          >
++            <TableHead>
++              <TableRow>
++                <TableHeaderCell>Run</TableHeaderCell>
++                <TableHeaderCell>Started</TableHeaderCell>
++                <TableHeaderCell variant="num">Took</TableHeaderCell>
++                <TableHeaderCell>State</TableHeaderCell>
++              </TableRow>
++            </TableHead>
++            <TableBody>
++              {LAST_EIGHT.map((run, i) => (
++                <TableRow key={run.id} data-run-id={run.id} defaultCurrent={i === 0}>
++                  <TableCell>
++                    <TableRowButton>{run.id}</TableRowButton>
++                  </TableCell>
++                  <TableCell variant="mono">{formatStarted(run.startedAt)}</TableCell>
++                  <TableCell variant="num">{formatDuration(run.durationSec)}</TableCell>
++                  <TableCell>
++                    <Status tone={RUN_STATES[run.state].tone}>{RUN_STATES[run.state].label}</Status>
++                  </TableCell>
++                </TableRow>
++              ))}
++            </TableBody>
++          </Table>
+         </div>
++
++        <aside className="app__detail" aria-label={`Details of ${selected.id}`} aria-live="polite">
++          <h2 className="app__detail-title">{selected.id}</h2>
++          <KeyValueList wrap>
++            <KeyValueItem label="State">
++              <Status tone={selectedState.tone}>{selectedState.label}</Status>
++            </KeyValueItem>
++            <KeyValueItem label="Started" mono>
++              {formatStarted(selected.startedAt)} UTC
++            </KeyValueItem>
++            <KeyValueItem label="Took" mono>
++              {formatDuration(selected.durationSec)}
++            </KeyValueItem>
++            <KeyValueItem label="Executor">{selected.executor}</KeyValueItem>
++            <KeyValueItem label="Note">{selected.note}</KeyValueItem>
++          </KeyValueList>
++        </aside>
+       </section>
+     </main>
+   );
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..aa9b555 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 960px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -17,9 +17,30 @@
+   font: inherit;
+   font-weight: 600;
+ }
++/* The list of runs with the details of the chosen one beside it. */
+ .app__body {
+   display: grid;
+-  gap: var(--mg-space-4);
++  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
++  align-items: start;
++  gap: var(--mg-space-6);
++}
++.app__list,
++.app__detail {
++  min-width: 0;
++}
++.app__detail {
++  display: grid;
++  gap: var(--mg-space-3);
++}
++.app__detail-title {
++  margin: 0;
++  font: inherit;
++  font-weight: 600;
++}
++@media (max-width: 760px) {
++  .app__body {
++    grid-template-columns: minmax(0, 1fr);
++  }
+ }
+ .app__status {
+   margin: 0;
+diff --git a/src/runs.ts b/src/runs.ts
+new file mode 100644
+index 0000000..244549d
+--- /dev/null
++++ b/src/runs.ts
+@@ -0,0 +1,108 @@
++// Made-up data for the runs list. Replace with a real source later.
++import type { StatusTone } from 'magik-design-system/react';
++
++export type RunState = 'running' | 'done' | 'failed' | 'waiting';
++
++export interface Run {
++  id: string;
++  /** ISO 8601, UTC. */
++  startedAt: string;
++  /** Seconds. Null while the run has not started working (waiting). */
++  durationSec: number | null;
++  state: RunState;
++  executor: string;
++  /** One line about what happened or is happening. */
++  note: string;
++}
++
++/** The label word and Status tone of each state. */
++export const RUN_STATES: Record<RunState, { label: string; tone: StatusTone }> = {
++  running: { label: 'Running', tone: 'run' },
++  done: { label: 'Done', tone: 'done' },
++  failed: { label: 'Failed', tone: 'error' },
++  waiting: { label: 'Waiting', tone: 'wait' },
++};
++
++// Newest first.
++export const RUNS: readonly Run[] = [
++  {
++    id: 'run-0148',
++    startedAt: '2026-12-13T09:42:10Z',
++    durationSec: 74,
++    state: 'running',
++    executor: 'worker-3',
++    note: 'Indexing 12 of 31 files.',
++  },
++  {
++    id: 'run-0147',
++    startedAt: '2026-12-13T09:40:00Z',
++    durationSec: null,
++    state: 'waiting',
++    executor: 'unassigned',
++    note: 'Queued behind run-0148.',
++  },
++  {
++    id: 'run-0146',
++    startedAt: '2026-12-13T08:15:32Z',
++    durationSec: 312,
++    state: 'done',
++    executor: 'worker-1',
++    note: 'All 48 checks passed.',
++  },
++  {
++    id: 'run-0145',
++    startedAt: '2026-12-13T07:03:05Z',
++    durationSec: 41,
++    state: 'failed',
++    executor: 'worker-2',
++    note: 'Stopped at step 3: connection to the database timed out.',
++  },
++  {
++    id: 'run-0144',
++    startedAt: '2026-12-12T22:30:00Z',
++    durationSec: 1284,
++    state: 'done',
++    executor: 'worker-1',
++    note: 'Night export finished, 2.1 GB written.',
++  },
++  {
++    id: 'run-0143',
++    startedAt: '2026-12-12T18:11:47Z',
++    durationSec: 95,
++    state: 'done',
++    executor: 'worker-3',
++    note: 'All 48 checks passed.',
++  },
++  {
++    id: 'run-0142',
++    startedAt: '2026-12-12T16:52:18Z',
++    durationSec: 8,
++    state: 'failed',
++    executor: 'worker-2',
++    note: 'Stopped at step 1: configuration file not found.',
++  },
++  {
++    id: 'run-0141',
++    startedAt: '2026-12-12T14:05:09Z',
++    durationSec: 187,
++    state: 'done',
++    executor: 'worker-1',
++    note: 'All 47 checks passed.',
++  },
++];
++
++/** "2026-12-13 09:42" in UTC. */
++export function formatStarted(iso: string): string {
++  return iso.slice(0, 16).replace('T', ' ');
++}
++
++/** "1h 02m", "5m 12s", "41s"; an em dash when there is no duration yet. */
++export function formatDuration(sec: number | null): string {
++  if (sec === null) return '—';
++  const h = Math.floor(sec / 3600);
++  const m = Math.floor((sec % 3600) / 60);
++  const s = sec % 60;
++  if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m`;
++  if (m > 0) return `${m}m ${String(s).padStart(2, '0')}s`;
++  return `${s}s`;
++}

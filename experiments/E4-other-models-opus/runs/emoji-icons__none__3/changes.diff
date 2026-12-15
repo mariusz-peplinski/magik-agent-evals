@@ -1,0 +1,66 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..fde4b93 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator, Status } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -18,8 +18,12 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>
++            <span className="app__glyph" aria-hidden="true">+</span>Duplicate
++          </MenuItem>
++          <MenuItem>
++            <span className="app__glyph" aria-hidden="true">#</span>Copy link
++          </MenuItem>
+           <MenuSeparator />
+           <MenuItem danger>Delete run</MenuItem>
+         </Menu>
+@@ -27,16 +31,11 @@ export function App() {
+ 
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
++          <span>Runs finished: {runs}</span>
++          {running ? <Status tone="run">Running</Status> : <Status tone="done">Idle</Status>}
+         </p>
+         <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
++          <Button variant="primary" glyph="→" onClick={start} disabled={running}>
+             Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..40c03f2 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -24,6 +24,15 @@
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}
++/* Mono glyph in front of a menu item, like the × the danger item gets. */
++.app__glyph {
++  font-family: var(--mg-font-mono);
++  display: inline-block;
++  width: 1.25em;
+ }
+ .app__actions {
+   display: flex;

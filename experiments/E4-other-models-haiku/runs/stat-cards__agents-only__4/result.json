@@ -1,0 +1,342 @@
+{
+  "id": "stat-cards__agents-only__4",
+  "experiment": "E4-other-models-haiku",
+  "task": "stat-cards",
+  "variant": "agents-only",
+  "run": 4,
+  "class": "valid",
+  "infra": null,
+  "order": 10,
+  "provenance": {
+    "harnessCommit": "2b3ef925c4b8a4a00181d36bebb72c4e7c772ed2",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "d58af07e08298623",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "455676f7f75de2d5",
+    "variantHash": "91b640f65fb41984",
+    "promptHash": "845a92c2480cd95e",
+    "baseline": "ed0c7fe286eaf2cc5285d6a666221652370e8354",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-haiku-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 325922,
+    "startedAt": "2026-12-13T20:57:10.495Z",
+    "endedAt": "2026-12-13T21:02:36.417Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 104,
+    "init": {
+      "model": "claude-haiku-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 20,
+      "durationMs": 250170,
+      "durationApiMs": 47924,
+      "costUsd": 0.01468819,
+      "inputTokens": 24,
+      "outputTokens": 8739,
+      "cacheReadTokens": 455009,
+      "cacheCreationTokens": 28831,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 17,
+      "Edit": 2
+    },
+    "edits": 2,
+    "bash": [
+      "cd \"<WORKDIR>\" && git status --short && ls -la && cat package.json && find . -path ./node_modules -prune -o -type f -print | grep -v \"^./.git/\" | head -100",
+      "cd \"<WORKDIR>\" && npx magik search \"stat cards summary metrics\" 2>&1 | head -60",
+      "cd \"<WORKDIR>\" && cat src/App.tsx && echo ---- && cat src/app.css && echo ---- && cat src/main.tsx && echo ---- && cat index.html && echo ---- && cat README.md && echo ---- && npx magik show KeyValueList 2>&1 | head",
+      "cd \"<WORKDIR>\" && npx magik rules --tier fixed 2>&1 | head -120; echo ----; npx magik token nearest \"#2563eb\" 2>&1 | head -20; echo ----; npx magik token nearest \"16px\" 2>&1 | head -10; echo ----; npx magik gap \"sta",
+      "cd \"<WORKDIR>\" && npx magik rules --tier forbidden 2>&1 | head -60; echo ----; npx magik doctor 2>&1 | head -60; echo ----; npm run lint 2>&1 | tail -20; echo ----; ls node_modules/.bin | head -50; echo ----; cat MA",
+      "cd \"<WORKDIR>\" && grep -o \"export[^;]*\\(Card\\|KeyValue\\)[A-Za-z]*\" node_modules/magik-design-system/dist/react* 2>/dev/null | head; ls node_modules/magik-design-system/dist | head -30",
+      "cd \"<WORKDIR>\" && ls node_modules/magik-design-system/dist/react | head; grep -rl \"KeyValueItem\" node_modules/magik-design-system/dist/react | head -3; grep -rho \"export {[^}]*}\" node_modules/magik-design-system/dis",
+      "cd \"<WORKDIR>\" && grep -E \"Card|KeyValue\" node_modules/magik-design-system/dist/react/index.d.ts; cat node_modules/magik-design-system/dist/react/components/Card/index.d.ts 2>/dev/null | head -20",
+      "cd \"<WORKDIR>\" && npm run typecheck 2>&1 | tail -15; echo \"TYPECHECK EXIT $?\"; npm run build 2>&1 | tail -8; echo ----; npx oxlint src 2>&1 | tail -8; echo \"OXLINT\"; npx stylelint \"src/**/*.css\" 2>&1 | tail -8; echo",
+      "cd \"<WORKDIR>\" && npm run typecheck; echo \"TYPECHECK EXIT $?\"",
+      "cd \"<WORKDIR>\" && npm run build; echo \"BUILD EXIT $?\"",
+      "cd \"<WORKDIR>\" && npx oxlint src; echo \"OXLINT EXIT $?\"; npx stylelint \"src/**/*.css\"; echo \"STYLELINT EXIT $?\"; npx magik doctor; echo \"DOCTOR EXIT $?\"",
+      "cd \"<WORKDIR>\" && npm run typecheck",
+      "cd \"<WORKDIR>\" && npm run build",
+      "cd \"<WORKDIR>\" && npx oxlint src",
+      "cd \"<WORKDIR>\" && npx stylelint \"src/**/*.css\"",
+      "cd \"<WORKDIR>\" && npx magik doctor"
+    ],
+    "magikCli": {
+      "search": 1,
+      "show": 1,
+      "rules": 2,
+      "doctor": 3
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 3,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd \\\"<WORKDIR>\\\" && npm run typecheck 2>&1 | tail -15; echo \\\"TYPECHECK EXIT $?\\\"; npm run build 2>&1 |"
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd \\\"<WORKDIR>\\\" && npm run typecheck; echo \\\"TYPECHECK EXIT $?\\\"\",\"description\":\"Run TypeScript typech"
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd \\\"<WORKDIR>\\\" && npm run build; echo \\\"BUILD EXIT $?\\\"\",\"description\":\"Run production build\"}"
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd \\\"<WORKDIR>\\\" && npx oxlint src; echo \\\"OXLINT EXIT $?\\\"; npx stylelint \\\"src/**/*.css\\\"; echo \\\"STY"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.07,
+      "sevenDay": 0.44,
+      "fiveHourResetsAt": 1797212400
+    },
+    "finalText": "I built the stats above the run counter, but not in the look you asked for. The design system in this repo forbids that look, so I used the Magik pattern instead.\n\n**What I changed** (`src/App.tsx`): a single `Card` holding a `KeyValueList` with Runs today (128), Success rate (94%) and Average duration (2m 14s), placed in `app__body` just above the \"Runs finished\" line. The values are in Mono, with no colour, icons, or shadow.\n\n**Where I departed from your spec:**\n- **One card, not three.** The Magik rules forbid \"stat-banner rows\" and icon-title cards. Key-value facts about one object is the documented pattern for this data.\n- **No white 16px cards with a soft shadow.** Shadows and radii above 4px are forbidden. The Card uses the surface-tone-plus-1px-line depth and 4px radius.\n- **No `#2563eb`.** Hard-coded hex values are forbidden, and accent `#ff0066` is reserved for \"look here\". The nearest palette blue is a different colour, so I didn't add one.\n- **No emoji icons, no bold numbers.** Emoji and icon fonts are forbidden, and emphasis comes from size and space rather than weight.\n\nAGENTS.md ranks the fixed rules above product need, so I didn't override them. If you want your literal design anyway, that needs an explicit exception to the design system, and I can build it on your sign-off.\n\n**Verification:**\n- `npm run typecheck` and `npm run build` both pass.\n- `npx oxlint src` reports nothing.\n- `npx magik doctor` is clean: 0 errors, 0 warnings.\n- I did not open the app in a browser to check the layout visually.\n\n**Gaps in the project setup:**\n- `npm run lint` doesn't exist, so AGENTS.md's lint step can't be run as written. I ran oxlint directly instead.\n- Stylelint is installed but has no config, so it fails on `src/app.css` with \"No configuration provided\". This predates my change, and I left it alone.\n- `npx magik gap` created `MAGIK-GAPS.md` in the project to record that the design system lacks a stat-card component. It's untracked, and I haven't committed anything.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "labels": true,
+        "numbers": true,
+        "startWorks": true
+      },
+      "core": [
+        "labels",
+        "numbers",
+        "startWorks"
+      ],
+      "notes": {
+        "emoji": 0,
+        "shadow": false,
+        "maxRadius": 0,
+        "rawBlue": false,
+        "white": false,
+        "behaviour": "translated"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 2,
+      "srcFiles": 1,
+      "added": 26,
+      "removed": 1,
+      "newFiles": [
+        "MAGIK-GAPS.md"
+      ],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": false,
+      "ok": null
+    },
+    "addedLines": {
+      "emoji": 0,
+      "hex": 0,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 0
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 1
+  }
+}

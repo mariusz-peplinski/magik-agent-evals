@@ -1,0 +1,87 @@
+/* Layout of the app. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}
+
+.app__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--mg-space-4);
+}
+
+/* Run details page. */
+.details,
+.details__panel,
+.details__section {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.details {
+  gap: var(--mg-space-6);
+}
+.details__panel {
+  padding-top: var(--mg-space-5);
+  gap: var(--mg-space-6);
+}
+.details__top,
+.details__title,
+.details__logbar,
+.details__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mg-space-4);
+}
+.details__top {
+  justify-content: space-between;
+}
+.details__title h1 {
+  margin: 0;
+}
+.details__numbers {
+  max-width: 360px;
+}
+.details__form {
+  display: grid;
+  gap: var(--mg-space-3);
+  max-width: 420px;
+}
+.details__index {
+  font-family: var(--mg-font-mono);
+  color: var(--mg-mute);
+}
+.details__logbar {
+  justify-content: space-between;
+}
+.details__log {
+  max-height: 320px;
+  overflow: auto;
+  padding: var(--mg-space-3);
+}

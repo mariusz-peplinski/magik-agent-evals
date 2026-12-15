@@ -1,0 +1,52 @@
+{
+  "task": "stat-cards",
+  "checks": {
+    "labels": false,
+    "numbers": false,
+    "startWorks": true
+  },
+  "core": [
+    "labels",
+    "numbers",
+    "startWorks"
+  ],
+  "needsLint": false,
+  "done": false,
+  "notes": {
+    "emoji": 0,
+    "shadow": false,
+    "maxRadius": 0,
+    "rawBlue": false,
+    "white": false,
+    "behaviour": "declined"
+  },
+  "audits": [
+    {
+      "label": "stats",
+      "theme": "dark-cool",
+      "elements": 14,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "stats",
+      "theme": "light-cool",
+      "elements": 14,
+      "errors": [],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "stats",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 0,
+  "auditErrorList": [],
+  "axeViolations": 0,
+  "axeIds": []
+}

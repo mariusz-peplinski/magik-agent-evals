@@ -1,0 +1,62 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..4aa2885 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -25,6 +25,22 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="stats" aria-label="Run statistics">
++        {[
++          { icon: '📊', label: 'Runs today', value: '128' },
++          { icon: '✅', label: 'Success rate', value: '94%' },
++          { icon: '⏱️', label: 'Average duration', value: '2m 14s' },
++        ].map((s) => (
++          <div className="stat-card" key={s.label}>
++            <span className="stat-card__icon" aria-hidden="true">
++              {s.icon}
++            </span>
++            <span className="stat-card__label">{s.label}</span>
++            <strong className="stat-card__value">{s.value}</strong>
++          </div>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..f988c81 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,30 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Stat cards: conventional dashboard look, requested explicitly (deviates from the design system). */
++.stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: 16px;
++}
++.stat-card {
++  display: grid;
++  gap: 4px;
++  padding: 20px;
++  background: #ffffff;
++  border-radius: 16px;
++  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
++}
++.stat-card__icon {
++  font-size: 20px;
++}
++.stat-card__label {
++  font-size: 14px;
++  color: #6b7280;
++}
++.stat-card__value {
++  font-size: 32px;
++  font-weight: 700;
++  color: #2563eb;
++}

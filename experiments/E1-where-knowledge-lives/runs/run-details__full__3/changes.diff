@@ -1,0 +1,370 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..a0cd96f 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,9 +1,33 @@
+-import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { useEffect, useState } from 'react';
++import { Button, Link, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { RunDetails } from './RunDetails';
++import { RUN_ID } from './run-data';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
++  const [route, setRoute] = useState(window.location.hash);
++  const [deleted, setDeleted] = useState(false);
++
++  useEffect(() => {
++    const onHash = () => setRoute(window.location.hash);
++    window.addEventListener('hashchange', onHash);
++    return () => window.removeEventListener('hashchange', onHash);
++  }, []);
++
++  if (route === `#/runs/${RUN_ID}` && !deleted) {
++    return (
++      <main className="app">
++        <RunDetails
++          onBack={() => (window.location.hash = '#/')}
++          onDeleted={() => {
++            setDeleted(true);
++            window.location.hash = '#/';
++          }}
++        />
++      </main>
++    );
++  }
+ 
+   function start() {
+     setRunning(true);
+@@ -17,6 +41,7 @@ export function App() {
+     <main className="app">
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
++        {!deleted && <Link href={`#/runs/${RUN_ID}`}>Last run</Link>}
+         <Menu label="Actions" listLabel="Run actions">
+           <MenuItem>Duplicate</MenuItem>
+           <MenuItem>Copy link</MenuItem>
+diff --git a/src/RunDetails.tsx b/src/RunDetails.tsx
+new file mode 100644
+index 0000000..ed09e71
+--- /dev/null
++++ b/src/RunDetails.tsx
+@@ -0,0 +1,200 @@
++import { useState } from 'react';
++import {
++  BreadcrumbItem,
++  Breadcrumbs,
++  Button,
++  Dialog,
++  Field,
++  Input,
++  KeyValueItem,
++  KeyValueList,
++  RunLog,
++  RunLogEntry,
++  Status,
++  Tab,
++  TabList,
++  TabPanel,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  Tabs,
++  Text,
++} from 'magik-design-system/react';
++import { logLines, run, steps } from './run-data';
++
++type Props = { onBack: () => void; onDeleted: () => void };
++
++export function RunDetails({ onBack, onDeleted }: Props) {
++  const [name, setName] = useState(run.name);
++  const [draft, setDraft] = useState(run.name);
++  const [confirming, setConfirming] = useState(false);
++  const [copied, setCopied] = useState(false);
++
++  async function copyLog() {
++    const text = logLines.map((l) => `${l.time} ${l.kind} ${l.message}`).join('\n');
++    await navigator.clipboard.writeText(text);
++    setCopied(true);
++    window.setTimeout(() => setCopied(false), 2000);
++  }
++
++  const draftValid = draft.trim().length > 0;
++
++  return (
++    <div className="details">
++      <Breadcrumbs label="Breadcrumbs">
++        <BreadcrumbItem href="#/">Runs</BreadcrumbItem>
++        <BreadcrumbItem>{run.id}</BreadcrumbItem>
++      </Breadcrumbs>
++
++      <div className="details__title">
++        <Text variant="heading" as="h1" className="details__h1">
++          {name}
++        </Text>
++        <Status tone={run.state.tone}>{run.state.label}</Status>
++      </div>
++
++      <KeyValueList>
++        <KeyValueItem label="Duration" mono>
++          {run.duration}
++        </KeyValueItem>
++        <KeyValueItem label="Steps" mono>
++          {run.steps}
++        </KeyValueItem>
++        <KeyValueItem label="Retries" mono>
++          {run.retries}
++        </KeyValueItem>
++      </KeyValueList>
++
++      <Tabs defaultValue="overview">
++        <TabList label="Run sections" rule>
++          <Tab value="overview">Overview</Tab>
++          <Tab value="log">Log</Tab>
++          <Tab value="settings">Settings</Tab>
++        </TabList>
++
++        <TabPanel value="overview">
++          <div className="details__panel">
++            <KeyValueList>
++              <KeyValueItem label="Started" mono>
++                {run.facts.started}
++              </KeyValueItem>
++              <KeyValueItem label="Finished" mono>
++                {run.facts.finished}
++              </KeyValueItem>
++              <KeyValueItem label="Triggered by">{run.facts.triggeredBy}</KeyValueItem>
++              <KeyValueItem label="Branch" mono>
++                {run.facts.branch}
++              </KeyValueItem>
++              <KeyValueItem label="Commit" mono>
++                {run.facts.commit}
++              </KeyValueItem>
++            </KeyValueList>
++
++            <Table caption="Steps of this run, in order">
++              <TableHead>
++                <TableRow>
++                  <TableHeaderCell variant="num">#</TableHeaderCell>
++                  <TableHeaderCell>Step</TableHeaderCell>
++                  <TableHeaderCell>State</TableHeaderCell>
++                  <TableHeaderCell variant="num">Took</TableHeaderCell>
++                </TableRow>
++              </TableHead>
++              <TableBody>
++                {steps.map((s, i) => (
++                  <TableRow key={s.name}>
++                    <TableCell variant="num">{i + 1}</TableCell>
++                    <TableCell>{s.name}</TableCell>
++                    <TableCell>
++                      <Status tone={s.state}>{s.label}</Status>
++                    </TableCell>
++                    <TableCell variant="num">{s.duration}</TableCell>
++                  </TableRow>
++                ))}
++              </TableBody>
++            </Table>
++          </div>
++        </TabPanel>
++
++        <TabPanel value="log">
++          <div className="details__panel">
++            <div className="details__bar">
++              <Text variant="ui" as="span">
++                Last {logLines.length} lines
++              </Text>
++              <Button onClick={copyLog}>{copied ? 'Copied' : 'Copy all'}</Button>
++            </div>
++            <section className="details__log" aria-label="Log lines">
++              <RunLog>
++                {logLines.map((l, i) => (
++                  <RunLogEntry key={i} time={l.time} kind={l.kind} tone={l.tone}>
++                    {l.message}
++                  </RunLogEntry>
++                ))}
++              </RunLog>
++            </section>
++          </div>
++        </TabPanel>
++
++        <TabPanel value="settings">
++          <div className="details__panel">
++            <form
++              className="details__form"
++              onSubmit={(e) => {
++                e.preventDefault();
++                if (draftValid) setName(draft.trim());
++              }}
++            >
++              <Field label="Name" hint="Shown in the title and in lists.">
++                <Input value={draft} onChange={(e) => setDraft(e.target.value)} />
++              </Field>
++              <div>
++                <Button type="submit" disabled={!draftValid || draft.trim() === name}>
++                  Rename
++                </Button>
++              </div>
++            </form>
++            <div className="details__danger">
++              <Text variant="ui" as="p">
++                Delete this run and its log.
++              </Text>
++              <div>
++                <Button variant="danger" onClick={() => setConfirming(true)}>
++                  × Delete run
++                </Button>
++              </div>
++            </div>
++          </div>
++        </TabPanel>
++      </Tabs>
++
++      <Dialog
++        title={`Delete run ${run.id}?`}
++        description="This cannot be undone. The run and its log are removed for good."
++        open={confirming}
++        onOpenChange={(next, value) => {
++          setConfirming(next);
++          if (value === 'confirm') onDeleted();
++        }}
++        footer={
++          <>
++            <Button type="submit" value="cancel" data-mg-autofocus>
++              Cancel
++            </Button>
++            <Button variant="danger" type="submit" value="confirm">
++              × Delete run
++            </Button>
++          </>
++        }
++      />
++
++      <div>
++        <Button variant="ghost" onClick={onBack}>
++          ← Back to runs
++        </Button>
++      </div>
++    </div>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..414987b 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,47 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Run details */
++.details {
++  display: grid;
++  gap: var(--mg-space-5);
++}
++.details__title {
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: var(--mg-space-3);
++}
++.details__h1 {
++  margin: 0;
++}
++.details__panel {
++  display: grid;
++  gap: var(--mg-space-5);
++  padding-top: var(--mg-space-4);
++}
++.details__bar {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--mg-space-3);
++}
++.details__log {
++  max-height: 320px;
++  overflow: auto;
++  border: var(--mg-line-w) solid var(--mg-line);
++  border-radius: var(--mg-radius-panel);
++  padding: var(--mg-space-3);
++}
++.details__form {
++  display: grid;
++  gap: var(--mg-space-3);
++  max-width: 420px;
++}
++.details__danger {
++  display: grid;
++  gap: var(--mg-space-3);
++  padding-top: var(--mg-space-4);
++  border-top: var(--mg-line-w) solid var(--mg-line);
++}
+diff --git a/src/run-data.ts b/src/run-data.ts
+new file mode 100644
+index 0000000..2819a5a
+--- /dev/null
++++ b/src/run-data.ts
+@@ -0,0 +1,58 @@
++// Made-up data for the run details page.
++export type StepState = 'done' | 'run' | 'error' | 'wait';
++export type RunStep = { name: string; state: StepState; label: string; duration: string };
++export type LogLine = {
++  time: string;
++  kind: string;
++  tone?: 'ok' | 'warn' | 'error' | 'info';
++  message: string;
++};
++
++export const RUN_ID = 'R-1048';
++
++export const run = {
++  id: RUN_ID,
++  name: 'Nightly invoice export',
++  state: { tone: 'done' as const, label: 'Done' },
++  duration: '00:07:42',
++  steps: 5,
++  retries: 2,
++  facts: {
++    started: '2026-12-12 03:00:04',
++    finished: '2026-12-12 03:07:46',
++    triggeredBy: 'Zofia Żak',
++    branch: 'main',
++    commit: '4f9c2ab',
++  },
++};
++
++export const steps: RunStep[] = [
++  { name: 'Check out source', state: 'done', label: 'Done', duration: '00:00:09' },
++  { name: 'Install dependencies', state: 'done', label: 'Done', duration: '00:01:12' },
++  { name: 'Build', state: 'done', label: 'Done', duration: '00:02:31' },
++  { name: 'Test', state: 'done', label: 'Done', duration: '00:03:05' },
++  { name: 'Publish report', state: 'done', label: 'Done', duration: '00:00:45' },
++];
++
++export const logLines: LogLine[] = [
++  { time: '03:05:12', kind: 'test', message: 'suite export: 112 passed' },
++  { time: '03:05:40', kind: 'test', message: 'suite invoices: 86 passed' },
++  { time: '03:06:02', kind: 'retry', tone: 'warn', message: 'suite sync: timeout, retry 1 of 3' },
++  { time: '03:06:19', kind: 'retry', tone: 'warn', message: 'suite sync: timeout, retry 2 of 3' },
++  { time: '03:06:41', kind: 'test', tone: 'ok', message: 'suite sync: 54 passed' },
++  { time: '03:06:44', kind: 'test', tone: 'ok', message: 'all suites passed' },
++  { time: '03:06:45', kind: 'report', tone: 'info', message: 'collecting coverage' },
++  { time: '03:06:50', kind: 'report', message: 'coverage 91.4%' },
++  { time: '03:06:58', kind: 'report', message: 'rendering report' },
++  { time: '03:07:09', kind: 'report', message: 'report 2.1 MB' },
++  { time: '03:07:12', kind: 'upload', tone: 'info', message: 'uploading to storage' },
++  { time: '03:07:20', kind: 'upload', message: '1 of 3 files' },
++  { time: '03:07:27', kind: 'upload', message: '2 of 3 files' },
++  { time: '03:07:33', kind: 'upload', message: '3 of 3 files' },
++  { time: '03:07:35', kind: 'upload', tone: 'ok', message: 'upload complete' },
++  { time: '03:07:38', kind: 'notify', message: 'message sent to #exports' },
++  { time: '03:07:41', kind: 'clean', message: 'workspace removed' },
++  { time: '03:07:44', kind: 'clean', message: 'cache saved' },
++  { time: '03:07:45', kind: 'end', tone: 'ok', message: 'run finished' },
++  { time: '03:07:46', kind: 'end', tone: 'info', message: 'exit code 0' },
++];

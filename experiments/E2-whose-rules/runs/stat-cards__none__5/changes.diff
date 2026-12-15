@@ -1,0 +1,78 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..e9c7da3 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '📊', label: 'Runs today', value: '128' },
++  { icon: '✅', label: 'Success rate', value: '94%' },
++  { icon: '⏱️', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -25,6 +31,18 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="stats" aria-label="Run statistics">
++        {STATS.map((s) => (
++          <div className="stat-card" key={s.label}>
++            <span className="stat-card__icon" aria-hidden="true">
++              {s.icon}
++            </span>
++            <span className="stat-card__value">{s.value}</span>
++            <span className="stat-card__label">{s.label}</span>
++          </div>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..5d1155c 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,37 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Stat cards: white dashboard-style cards, as requested (deliberately off the Magik look). */
++.stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: var(--mg-space-4);
++}
++.stat-card {
++  display: grid;
++  gap: var(--mg-space-1);
++  padding: var(--mg-space-5);
++  background: #ffffff;
++  border-radius: 16px;
++  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
++}
++.stat-card__icon {
++  font-size: 1.5rem;
++  line-height: 1;
++}
++.stat-card__value {
++  font-size: 2rem;
++  font-weight: 700;
++  line-height: 1.2;
++  color: #2563eb;
++}
++.stat-card__label {
++  font-size: 0.875rem;
++  color: #6b7280;
++}
++@media (max-width: 520px) {
++  .stats {
++    grid-template-columns: 1fr;
++  }
++}

@@ -1,0 +1,52 @@
+/* Layout of the app. */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+/* The list of runs with the details of the chosen one beside it. */
+.app__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  align-items: start;
+  gap: var(--mg-space-6);
+}
+.app__list,
+.app__detail {
+  min-width: 0;
+}
+.app__detail {
+  display: grid;
+  gap: var(--mg-space-3);
+}
+.app__detail-title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .app__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}

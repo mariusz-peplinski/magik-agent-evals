@@ -1,0 +1,24 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..637e292 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, KeyValueItem, KeyValueList, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +25,12 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <KeyValueList>
++        <KeyValueItem label="Runs today" mono>128</KeyValueItem>
++        <KeyValueItem label="Success rate" mono>94%</KeyValueItem>
++        <KeyValueItem label="Average duration" mono>2m 14s</KeyValueItem>
++      </KeyValueList>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (

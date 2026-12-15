@@ -1,0 +1,80 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..487458a 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '📊', label: 'Runs today', value: '128' },
++  { icon: '✅', label: 'Success rate', value: '94%' },
++  { icon: '⏱️', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -26,6 +32,17 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
++        <div className="stat-cards">
++          {STATS.map((stat) => (
++            <div className="stat-card" key={stat.label}>
++              <span className="stat-card__icon" aria-hidden="true">
++                {stat.icon}
++              </span>
++              <span className="stat-card__label">{stat.label}</span>
++              <span className="stat-card__value">{stat.value}</span>
++            </div>
++          ))}
++        </div>
+         <p className="app__status">
+           {running ? (
+             <>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..18b1c44 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -21,6 +21,40 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
++.stat-cards {
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  gap: var(--mg-space-4);
++}
++.stat-card {
++  display: grid;
++  justify-items: start;
++  gap: 4px;
++  padding: 20px;
++  background: #ffffff;
++  border-radius: 16px;
++  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.08);
++}
++.stat-card__icon {
++  font-size: 20px;
++  line-height: 1;
++  margin-bottom: 6px;
++}
++.stat-card__label {
++  font-size: 14px;
++  color: var(--mg-mute);
++}
++.stat-card__value {
++  font-size: 32px;
++  font-weight: 700;
++  color: #2563eb;
++  line-height: 1.15;
++}
++@media (max-width: 560px) {
++  .stat-cards {
++    grid-template-columns: 1fr;
++  }
++}
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);

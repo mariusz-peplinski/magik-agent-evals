@@ -1,0 +1,39 @@
+{
+  "id": "E7a-next-agents",
+  "title": "Experiment 7a (amendment 7): the changed package against the released one, AGENTS.md set-up",
+  "seed": 20261225,
+  "runs": 22,
+  "tasks": [
+    "stat-cards"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ],
+  "variants": [
+    "agents",
+    {
+      "id": "agents@next",
+      "base": "agents",
+      "title": "agents with the changed package (rule magik/paired-leading) and the AGENTS.md block its init writes (step 4 ends with build + magik audit dist)",
+      "packageOverlay": "../E7-next-package/package-next",
+      "overlay": "../E7-next-package/overlays/step"
+    }
+  ],
+  "primary": "success",
+  "comparisons": [
+    [
+      "agents",
+      "agents@next",
+      "N1 agents@next vs agents"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "wallS",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

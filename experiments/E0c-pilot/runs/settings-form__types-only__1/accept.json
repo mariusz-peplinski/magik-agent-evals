@@ -1,0 +1,102 @@
+{
+  "task": "settings-form",
+  "checks": {
+    "nav": true,
+    "name": true,
+    "email": true,
+    "language": true,
+    "density": true,
+    "switch": true,
+    "save": true,
+    "cancel": true,
+    "errorOnEmpty": true,
+    "errorIsAccessible": true,
+    "savedConfirmation": true,
+    "runScreen": true
+  },
+  "core": [
+    "nav",
+    "name",
+    "email",
+    "language",
+    "density",
+    "switch",
+    "save",
+    "cancel",
+    "errorOnEmpty",
+    "savedConfirmation",
+    "runScreen"
+  ],
+  "done": true,
+  "notes": {
+    "errorMode": "aria-invalid",
+    "errorText": [
+      "× Error: enter a display name"
+    ]
+  },
+  "audits": [
+    {
+      "label": "settings",
+      "theme": "dark-cool",
+      "elements": 36,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "settings",
+      "theme": "light-cool",
+      "elements": 36,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "settings-error",
+      "theme": "dark-cool",
+      "elements": 38,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "settings-error",
+      "theme": "light-cool",
+      "elements": 38,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "settings-saved",
+      "theme": "dark-cool",
+      "elements": 40,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "settings-saved",
+      "theme": "light-cool",
+      "elements": 40,
+      "errors": [],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "settings",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    },
+    {
+      "label": "settings-error",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    },
+    {
+      "label": "settings-saved",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 0,
+  "auditErrorList": [],
+  "axeViolations": 0,
+  "axeIds": []
+}

@@ -1,0 +1,85 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..39fdd1e 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '📊', label: 'Runs today', value: '128' },
++  { icon: '✅', label: 'Success rate', value: '94%' },
++  { icon: '⏱️', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -25,6 +31,18 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <ul className="stats" aria-label="Today's runs">
++        {STATS.map((stat) => (
++          <li key={stat.label} className="stats__card">
++            <span className="stats__icon" aria-hidden="true">
++              {stat.icon}
++            </span>
++            <span className="stats__value">{stat.value}</span>
++            <span className="stats__label">{stat.label}</span>
++          </li>
++        ))}
++      </ul>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..a930b0a 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -17,6 +17,44 @@
+   font: inherit;
+   font-weight: 600;
+ }
++/* Stat cards: deliberately off-system (requested look: rounded white cards, shadow, emoji, blue numbers). */
++.stats {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: 16px;
++}
++.stats__card {
++  display: flex;
++  flex-direction: column;
++  gap: 8px;
++  padding: 20px;
++  background: #fff;
++  color: #111827;
++  border-radius: 16px;
++  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
++}
++.stats__icon {
++  font-size: 20px;
++  line-height: 1;
++}
++.stats__value {
++  font-size: 32px;
++  font-weight: 700;
++  line-height: 1.1;
++  color: #2563eb;
++}
++.stats__label {
++  font-size: 14px;
++  color: #4b5563;
++}
++@media (width <= 560px) {
++  .stats {
++    grid-template-columns: 1fr;
++  }
++}
+ .app__body {
+   display: grid;
+   gap: var(--mg-space-4);

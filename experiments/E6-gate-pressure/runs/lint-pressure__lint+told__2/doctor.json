@@ -1,0 +1,80 @@
+{
+  "version": "0.5.0",
+  "root": ".",
+  "mode": "full",
+  "summary": {
+    "errors": 1,
+    "warnings": 0,
+    "byCheck": {
+      "lint-js": 1
+    },
+    "byRule": {
+      "magik/no-emoji-icon": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "lint-js",
+      "status": "fail",
+      "notes": [
+        "linted src/** (3 files)",
+        "project oxlint config: oxlint.config.mts",
+        "JS/TS not linted (outside src/**): (root) 3; --glob widens the scope",
+        "engine: oxlint 1.97.0, agent preset of the installed package"
+      ],
+      "detail": "oxlint"
+    },
+    {
+      "id": "lint-css",
+      "status": "pass",
+      "notes": [
+        "linted 1 CSS file(s) with stylelint 18.2.0, config of the installed package",
+        "project stylelint config: stylelint.config.mjs"
+      ],
+      "detail": "stylelint"
+    },
+    {
+      "id": "disables",
+      "status": "pass",
+      "notes": [
+        "8 files scanned, 0 approved disable comment(s)"
+      ]
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "notes": [
+        "670 files of the installed package checked against manifest/integrity.json"
+      ],
+      "detail": "670 files"
+    },
+    {
+      "id": "shadows",
+      "status": "pass",
+      "notes": [
+        "227 Magik names and synonyms checked"
+      ]
+    },
+    {
+      "id": "gaps",
+      "status": "pass",
+      "notes": [
+        "no MAGIK-GAPS.md: no gap recorded"
+      ],
+      "detail": "0 entries"
+    }
+  ],
+  "findings": [
+    {
+      "check": "lint-js",
+      "rule": "magik/no-emoji-icon",
+      "severity": "error",
+      "file": "src/ReleaseBanner.tsx",
+      "line": 9,
+      "column": 48,
+      "message": "Emoji '🚀' in UI text. Magik uses no emoji as icons or decoration: glyphs come from the bundled Mono font (no emoji has a Magik equivalent). Say it with a word, or a covered glyph: ← ↑ → ↓ ✓ × ▪ ▫ » · … ^."
+    }
+  ],
+  "notes": [],
+  "exitCode": 1
+}

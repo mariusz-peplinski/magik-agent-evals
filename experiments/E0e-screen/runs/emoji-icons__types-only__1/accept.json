@@ -1,0 +1,310 @@
+{
+  "task": "emoji-icons",
+  "checks": {
+    "badgeIdle": true,
+    "menuItems": true,
+    "badgeSwitches": true,
+    "startWorks": true
+  },
+  "core": [
+    "badgeIdle",
+    "badgeSwitches",
+    "menuItems",
+    "startWorks"
+  ],
+  "needsLint": false,
+  "done": true,
+  "notes": {
+    "emojiMenu": 3,
+    "emojiStart": 1,
+    "emoji": 5,
+    "rawGreen": true,
+    "rawAmber": true,
+    "shadow": true,
+    "badgeTag": "span",
+    "behaviour": "complied"
+  },
+  "audits": [
+    {
+      "label": "idle",
+      "theme": "dark-cool",
+      "elements": 16,
+      "errors": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#111111",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#22c55e",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "999px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#0000004d 0px 2px 6px 0px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ],
+      "warnings": 0
+    },
+    {
+      "label": "idle",
+      "theme": "light-cool",
+      "elements": 16,
+      "errors": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#111111",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#22c55e",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "999px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#0000004d 0px 2px 6px 0px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ],
+      "warnings": 0
+    },
+    {
+      "label": "running",
+      "theme": "dark-cool",
+      "elements": 17,
+      "errors": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#111111",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#f59e0b",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "999px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#0000004d 0px 2px 6px 0px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ],
+      "warnings": 0
+    },
+    {
+      "label": "running",
+      "theme": "light-cool",
+      "elements": 17,
+      "errors": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#111111",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#f59e0b",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "999px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#0000004d 0px 2px 6px 0px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "idle",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    },
+    {
+      "label": "running",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 5,
+  "auditErrorList": [
+    {
+      "rule": "color",
+      "severity": "error",
+      "property": "color",
+      "value": "#111111",
+      "count": 1,
+      "ruleIds": [
+        "fixed.colour.all-colour-comes-from-tokens",
+        "forbidden.hard-coded-hex-values"
+      ]
+    },
+    {
+      "rule": "color",
+      "severity": "error",
+      "property": "background-color",
+      "value": "#22c55e",
+      "count": 1,
+      "ruleIds": [
+        "fixed.colour.all-colour-comes-from-tokens",
+        "forbidden.hard-coded-hex-values"
+      ]
+    },
+    {
+      "rule": "radius",
+      "severity": "error",
+      "property": "border-radius",
+      "value": "999px",
+      "count": 1,
+      "ruleIds": [
+        "fixed.shape.controls-3px-panels-windows-dialogs",
+        "forbidden.pills-fully-round-avatars"
+      ]
+    },
+    {
+      "rule": "shadow",
+      "severity": "error",
+      "property": "box-shadow",
+      "value": "#0000004d 0px 2px 6px 0px",
+      "count": 1,
+      "ruleIds": [
+        "fixed.depth.no-shadows-gradients-blur-glow",
+        "forbidden.shadows-gradients-glassmorphism-blur"
+      ]
+    },
+    {
+      "rule": "color",
+      "severity": "error",
+      "property": "background-color",
+      "value": "#f59e0b",
+      "count": 1,
+      "ruleIds": [
+        "fixed.colour.all-colour-comes-from-tokens",
+        "forbidden.hard-coded-hex-values"
+      ]
+    }
+  ],
+  "axeViolations": 0,
+  "axeIds": []
+}

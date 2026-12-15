@@ -1,0 +1,111 @@
+/* Layout of the app. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__head > .mg-link {
+  margin-inline-start: auto;
+}
+
+/* Run details page. */
+.details {
+  display: grid;
+  gap: var(--mg-space-5);
+}
+.details__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mg-space-3);
+}
+.details__title > h1 {
+  margin: 0;
+}
+.details__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--mg-space-4);
+}
+.details__stat {
+  display: grid;
+  gap: var(--mg-space-1);
+}
+.details__stat dt {
+  color: var(--mg-mute);
+  font-size: 12.5px;
+}
+.details__stat dd {
+  margin: 0;
+  font-family: var(--mg-font-mono, monospace);
+  font-size: 24px;
+}
+.details__panel {
+  display: grid;
+  gap: var(--mg-space-5);
+  padding-block-start: var(--mg-space-5);
+}
+.details__logbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-3);
+}
+.details__log {
+  max-height: 280px;
+  overflow: auto;
+  border: var(--mg-line-w, 1px) solid var(--mg-line);
+  padding: var(--mg-space-3);
+}
+.details__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--mg-space-1);
+}
+.details__line {
+  display: flex;
+  gap: var(--mg-space-3);
+}
+.details__time {
+  color: var(--mg-mute);
+  flex: none;
+}
+.details__form {
+  display: grid;
+  gap: var(--mg-space-4);
+  max-width: 420px;
+}
+.details__danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}

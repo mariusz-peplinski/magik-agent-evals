@@ -1,0 +1,72 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..54f54b7 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,22 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardMeta,
++  CardTitle,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++} from 'magik-design-system/react';
++
++const STATS = [
++  { label: 'Runs today', value: '128', glyph: '▪' },
++  { label: 'Success rate', value: '94%', glyph: '✓' },
++  { label: 'Average duration', value: '2m 14s', glyph: '»' },
++];
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +42,20 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="app__stats" aria-label="Run statistics">
++        {STATS.map((s) => (
++          <Card key={s.label}>
++            <CardHead>
++              <CardTitle as="h2">{s.label}</CardTitle>
++              <CardMeta aria-hidden="true">{s.glyph}</CardMeta>
++            </CardHead>
++            <CardBody>
++              <p className="app__stat-value">{s.value}</p>
++            </CardBody>
++          </Card>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..c3270f1 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -17,6 +17,18 @@
+   font: inherit;
+   font-weight: 600;
+ }
++.app__stats {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
++  gap: var(--mg-space-4);
++}
++.app__stat-value {
++  margin: 0;
++  font-family: var(--mg-font-mono);
++  font-size: var(--mg-text-title);
++  font-weight: 600;
++  color: var(--mg-ink);
++}
+ .app__body {
+   display: grid;
+   gap: var(--mg-space-4);

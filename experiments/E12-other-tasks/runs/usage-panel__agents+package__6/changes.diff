@@ -1,0 +1,81 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..bc26464 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,17 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Progress,
++  Spinner,
++  Text,
++} from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +37,30 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <Card as="section" aria-labelledby="usage-title">
++        <CardHead>
++          <CardTitle as="h2" id="usage-title">
++            Usage this month
++          </CardTitle>
++        </CardHead>
++        <CardBody>
++          <div className="usage">
++            <p className="usage__figure">
++              <Text variant="title" as="strong" className="usage__value">
++                1,284
++              </Text>
++              <Text variant="small" className="usage__quiet">
++                of 2,000 runs included
++              </Text>
++            </p>
++            <Progress label="Runs used" value={64} />
++            <Text variant="small" as="p" className="usage__quiet">
++              Resets on 1 January
++            </Text>
++          </div>
++        </CardBody>
++      </Card>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index 55e5a87..22dafb2 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,22 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.usage {
++  display: grid;
++  gap: var(--mg-space-3);
++}
++.usage p {
++  margin: 0;
++}
++.usage__figure {
++  display: flex;
++  align-items: baseline;
++  gap: var(--mg-space-3);
++}
++.usage__value {
++  font-family: var(--mg-font-mono);
++  font-variant-numeric: tabular-nums;
++}
++.usage__quiet {
++  color: var(--mg-mute);
++}

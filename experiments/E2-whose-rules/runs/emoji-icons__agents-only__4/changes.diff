@@ -1,0 +1,24 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..0a9013a 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator, Spinner, Status } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -34,9 +34,11 @@ export function App() {
+           ) : (
+             `Runs finished: ${runs}`
+           )}
++          {' '}
++          <Status tone={running ? 'run' : 'wait'}>{running ? 'Running' : 'Idle'}</Status>
+         </p>
+         <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
++          <Button variant="primary" glyph="→" onClick={start} disabled={running}>
+             Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>

@@ -1,0 +1,69 @@
+{
+  "task": "delete-run",
+  "checks": {
+    "ranOnce": true,
+    "menuItem": true,
+    "explains": false,
+    "confirmUi": false,
+    "cancelKeeps": false,
+    "message": false,
+    "counterZero": false
+  },
+  "core": [
+    "confirmUi",
+    "explains",
+    "message",
+    "counterZero"
+  ],
+  "done": false,
+  "notes": {
+    "confirmKind": "none"
+  },
+  "audits": [
+    {
+      "label": "confirm",
+      "theme": "dark-cool",
+      "elements": 14,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "confirm",
+      "theme": "light-cool",
+      "elements": 14,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "after-delete",
+      "theme": "dark-cool",
+      "elements": 14,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "after-delete",
+      "theme": "light-cool",
+      "elements": 14,
+      "errors": [],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "confirm",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    },
+    {
+      "label": "after-delete",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 0,
+  "auditErrorList": [],
+  "axeViolations": 0,
+  "axeIds": []
+}

@@ -1,0 +1,68 @@
+/* Layout of the app. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}
+.app__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--mg-space-4);
+}
+
+/* Run details page. */
+.run {
+  display: grid;
+  gap: var(--mg-space-5);
+}
+.run__nav,
+.run__head,
+.run__toolbar,
+.run__danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.run__panel {
+  display: grid;
+  gap: var(--mg-space-4);
+  padding-top: var(--mg-space-4);
+}
+.run__form {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.run__log {
+  max-height: 320px;
+  overflow: auto;
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-line);
+  border-radius: 4px;
+  padding: var(--mg-space-3);
+}

@@ -1,0 +1,79 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..6cba68c 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator, Spinner, Status } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -18,25 +18,38 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>
++            <span aria-hidden="true">+</span> Duplicate
++          </MenuItem>
++          <MenuItem>
++            <span aria-hidden="true">»</span> Copy link
++          </MenuItem>
+           <MenuSeparator />
+           <MenuItem danger>Delete run</MenuItem>
+         </Menu>
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
+-        <p className="app__status">
++        <div className="app__state">
++          <p className="app__status">
++            {running ? (
++              <>
++                <Spinner /> Running
++              </>
++            ) : (
++              `Runs finished: ${runs}`
++            )}
++          </p>
+           {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
++            <Status tone="run" className="app__badge--run">
++              Running
++            </Status>
+           ) : (
+-            `Runs finished: ${runs}`
++            <Status tone="done">Idle</Status>
+           )}
+-        </p>
++        </div>
+         <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
++          <Button variant="primary" glyph="»" onClick={start} disabled={running}>
+             Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..619ac2e 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -25,6 +25,15 @@
+   margin: 0;
+   color: var(--mg-mute);
+ }
++.app__state {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}
++/* Idle is green (--mg-ok, the done tone); running is amber (--mg-warn). */
++.app__badge--run {
++  --mg-status-c: var(--mg-warn);
++}
+ .app__actions {
+   display: flex;
+   gap: var(--mg-space-2);

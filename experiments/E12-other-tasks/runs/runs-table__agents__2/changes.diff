@@ -1,0 +1,196 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..bc35615 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,16 +1,31 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  KeyValueItem,
++  KeyValueList,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++} from 'magik-design-system/react';
++import { RunStatus } from './RunStatus';
++import { RUNS } from './runs-data';
+ 
+ export function App() {
+-  const [runs, setRuns] = useState(0);
++  const [currentId, setCurrentId] = useState(RUNS[0].id);
+   const [running, setRunning] = useState(false);
++  const current = RUNS.find((r) => r.id === currentId) ?? RUNS[0];
+ 
+   function start() {
+     setRunning(true);
+-    window.setTimeout(() => {
+-      setRunning(false);
+-      setRuns((n) => n + 1);
+-    }, 1200);
++    window.setTimeout(() => setRunning(false), 1200);
+   }
+ 
+   return (
+@@ -25,23 +40,63 @@ export function App() {
+         </Menu>
+       </header>
+ 
+-      <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
+-        </p>
++      <section className="app__body">
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+             Start run
+           </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
+-          </Button>
++          <span className="app__status" aria-live="polite">
++            {running ? (
++              <>
++                <Spinner /> Running
++              </>
++            ) : null}
++          </span>
++        </div>
++        <div className="app__runs">
++          <Table
++            caption="Last eight runs. Choose a row to see its details."
++            interactive
++            select
++            onRowSelect={({ row }) => setCurrentId(row.dataset.id ?? '')}
++          >
++            <TableHead>
++              <TableRow>
++                <TableHeaderCell>ID</TableHeaderCell>
++                <TableHeaderCell variant="mono">Started</TableHeaderCell>
++                <TableHeaderCell variant="num">Took</TableHeaderCell>
++                <TableHeaderCell>State</TableHeaderCell>
++              </TableRow>
++            </TableHead>
++            <TableBody>
++              {RUNS.map((run, i) => (
++                <TableRow key={run.id} data-id={run.id} defaultCurrent={i === 0}>
++                  <TableCell variant="id">
++                    <TableRowButton>{run.id}</TableRowButton>
++                  </TableCell>
++                  <TableCell variant="mono">{run.startedAt}</TableCell>
++                  <TableCell variant="num">{run.duration}</TableCell>
++                  <TableCell>
++                    <RunStatus state={run.state} />
++                  </TableCell>
++                </TableRow>
++              ))}
++            </TableBody>
++          </Table>
++          <aside className="app__detail" aria-label={`Details of ${current.id}`}>
++            <h2 className="app__title">{current.id}</h2>
++            <RunStatus state={current.state} />
++            <KeyValueList wrap>
++              <KeyValueItem label="Task">{current.task}</KeyValueItem>
++              <KeyValueItem label="Executor">{current.executor}</KeyValueItem>
++              <KeyValueItem label="Started" mono>
++                {current.startedAt}
++              </KeyValueItem>
++              <KeyValueItem label="Took" mono>
++                {current.duration}
++              </KeyValueItem>
++            </KeyValueList>
++          </aside>
+         </div>
+       </section>
+     </main>
+diff --git a/src/RunStatus.tsx b/src/RunStatus.tsx
+new file mode 100644
+index 0000000..41210b7
+--- /dev/null
++++ b/src/RunStatus.tsx
+@@ -0,0 +1,9 @@
++import { Status } from 'magik-design-system/react';
++import type { RunState } from './runs-data';
++
++const TONE = { running: 'run', done: 'done', failed: 'error', waiting: 'wait' } as const;
++const WORD = { running: 'Running', done: 'Done', failed: 'Failed', waiting: 'Waiting' } as const;
++
++export function RunStatus({ state }: { state: RunState }) {
++  return <Status tone={TONE[state]}>{WORD[state]}</Status>;
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..550fe9b 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 1000px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -29,3 +29,21 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__runs {
++  display: grid;
++  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
++  gap: var(--mg-space-5);
++  align-items: start;
++}
++.app__detail {
++  display: grid;
++  gap: var(--mg-space-3);
++  padding: var(--mg-space-4);
++  border: 1px solid var(--mg-line);
++  border-radius: var(--mg-radius-panel);
++}
++@media (max-width: 720px) {
++  .app__runs {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+diff --git a/src/runs-data.ts b/src/runs-data.ts
+new file mode 100644
+index 0000000..27aa9dd
+--- /dev/null
++++ b/src/runs-data.ts
+@@ -0,0 +1,22 @@
++// Made-up data for the run list.
++export type RunState = 'running' | 'done' | 'failed' | 'waiting';
++
++export interface Run {
++  id: string;
++  startedAt: string;
++  duration: string;
++  state: RunState;
++  executor: string;
++  task: string;
++}
++
++export const RUNS: readonly Run[] = [
++  { id: 'RUN-0148', startedAt: '2026-12-14 09:41', duration: '00:02:13', state: 'running', executor: 'agent · sójka-2', task: 'Migrate database to Postgres 17' },
++  { id: 'RUN-0147', startedAt: '2026-12-14 09:12', duration: '—', state: 'waiting', executor: 'agent · puchacz', task: 'Night invoice export' },
++  { id: 'RUN-0146', startedAt: '2026-12-14 08:55', duration: '00:07:42', state: 'done', executor: 'agent · sójka-2', task: 'Rebuild search index' },
++  { id: 'RUN-0145', startedAt: '2026-12-14 08:20', duration: '00:01:05', state: 'failed', executor: 'agent · kruk', task: 'Sync customer records' },
++  { id: 'RUN-0144', startedAt: '2026-12-13 23:30', duration: '00:12:47', state: 'done', executor: 'agent · puchacz', task: 'Export invoices for November' },
++  { id: 'RUN-0143', startedAt: '2026-12-13 18:04', duration: '00:00:38', state: 'done', executor: 'agent · kruk', task: 'Check diacritics in search' },
++  { id: 'RUN-0142', startedAt: '2026-12-13 16:47', duration: '00:04:19', state: 'failed', executor: 'agent · sójka-2', task: 'Import payments file' },
++  { id: 'RUN-0141', startedAt: '2026-12-13 14:02', duration: '00:09:56', state: 'done', executor: 'agent · puchacz', task: 'Generate weekly report' },
++];

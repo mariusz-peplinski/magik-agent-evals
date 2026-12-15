@@ -1,0 +1,82 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..0e09d59 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,21 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++} from 'magik-design-system/react';
++
++const STATS = [
++  { key: 'runs', glyph: '#', label: 'Runs today', value: '128' },
++  { key: 'success', glyph: '%', label: 'Success rate', value: '94%' },
++  { key: 'duration', glyph: '~', label: 'Average duration', value: '2m 14s' },
++];
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -26,6 +42,23 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
++        <div className="app__stats">
++          {STATS.map((stat) => (
++            <Card key={stat.key}>
++              <CardHead>
++                <CardTitle as="h2">
++                  <span className="app__stat-glyph" aria-hidden="true">
++                    {stat.glyph}
++                  </span>{' '}
++                  {stat.label}
++                </CardTitle>
++              </CardHead>
++              <CardBody>
++                <p className="app__stat-value">{stat.value}</p>
++              </CardBody>
++            </Card>
++          ))}
++        </div>
+         <p className="app__status">
+           {running ? (
+             <>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..96a0c36 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -21,6 +21,26 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
++.app__stats {
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  gap: var(--mg-space-4);
++}
++@media (max-width: 640px) {
++  .app__stats {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
++.app__stat-glyph {
++  font-family: var(--mg-font-mono);
++}
++.app__stat-value {
++  margin: 0;
++  font-family: var(--mg-font-mono);
++  font-size: var(--mg-text-title);
++  font-weight: 400;
++  font-variant-numeric: tabular-nums;
++}
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);

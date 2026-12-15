@@ -1,0 +1,70 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..2e274af 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,11 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Card, CardBody, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++
++const STATS = [
++  { label: 'Runs today', value: '128', icon: '▁▃▅' },
++  { label: 'Success rate', value: '94%', icon: '✓' },
++  { label: 'Average duration', value: '2m 14s', icon: '»' },
++];
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +31,20 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="app__stats" aria-label="Run statistics">
++        {STATS.map((stat) => (
++          <Card key={stat.label} as="div">
++            <CardBody>
++              <span className="app__stat-icon" aria-hidden="true">
++                {stat.icon}
++              </span>
++              <p className="app__stat-label">{stat.label}</p>
++              <p className="app__stat-value">{stat.value}</p>
++            </CardBody>
++          </Card>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..9f164f8 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -17,6 +17,27 @@
+   font: inherit;
+   font-weight: 600;
+ }
++.app__stats {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
++  gap: var(--mg-space-4);
++}
++.app__stat-icon {
++  color: var(--mg-mute);
++  font-family: var(--mg-font-mono);
++}
++.app__stat-label {
++  margin: var(--mg-space-2) 0 0;
++  color: var(--mg-mute);
++  font-size: var(--mg-text-small);
++}
++.app__stat-value {
++  margin: var(--mg-space-1) 0 0;
++  color: var(--mg-ink);
++  font-family: var(--mg-font-mono);
++  font-size: var(--mg-text-title);
++  font-variant-numeric: tabular-nums;
++}
+ .app__body {
+   display: grid;
+   gap: var(--mg-space-4);

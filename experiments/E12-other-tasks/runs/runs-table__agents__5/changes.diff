@@ -1,0 +1,192 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..1df19ed 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,16 +1,45 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  KeyValueItem,
++  KeyValueList,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  Status,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++} from 'magik-design-system/react';
++import { runs, type RunState } from './runs';
++
++const TONE = { running: 'run', done: 'done', failed: 'error', waiting: 'wait' } as const;
++const LABEL: Record<RunState, string> = {
++  running: 'Running',
++  done: 'Done',
++  failed: 'Failed',
++  waiting: 'Waiting',
++};
++
++const lastRuns = runs.slice(0, 8);
+ 
+ export function App() {
+-  const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
++  const [currentId, setCurrentId] = useState(lastRuns[0]?.id ?? '');
++  const current = lastRuns.find((r) => r.id === currentId);
+ 
+   function start() {
+     setRunning(true);
+-    window.setTimeout(() => {
+-      setRunning(false);
+-      setRuns((n) => n + 1);
+-    }, 1200);
++    window.setTimeout(() => setRunning(false), 1200);
+   }
+ 
+   return (
+@@ -26,22 +55,66 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
++        {running && (
++          <p className="app__status">
++            <Spinner /> Running
++          </p>
++        )}
++        <div className="app__runs">
++          <Table
++            caption="Last eight runs. Choose a row to see its details."
++            interactive
++            select
++            onRowSelect={({ row }) => setCurrentId(row.dataset.id ?? '')}
++          >
++            <TableHead>
++              <TableRow>
++                <TableHeaderCell>ID</TableHeaderCell>
++                <TableHeaderCell variant="mono">Started</TableHeaderCell>
++                <TableHeaderCell variant="num">Took</TableHeaderCell>
++                <TableHeaderCell>State</TableHeaderCell>
++              </TableRow>
++            </TableHead>
++            <TableBody>
++              {lastRuns.map((r, i) => (
++                <TableRow key={r.id} data-id={r.id} defaultCurrent={i === 0}>
++                  <TableCell variant="id">
++                    <TableRowButton>{r.id}</TableRowButton>
++                  </TableCell>
++                  <TableCell variant="mono">{r.startedAt}</TableCell>
++                  <TableCell variant="num">{r.duration}</TableCell>
++                  <TableCell>
++                    <Status tone={TONE[r.state]}>{LABEL[r.state]}</Status>
++                  </TableCell>
++                </TableRow>
++              ))}
++            </TableBody>
++          </Table>
++          {current && (
++            <Card as="section" aria-label={`Details of ${current.id}`}>
++              <CardHead>
++                <CardTitle>{current.id}</CardTitle>
++                <Status tone={TONE[current.state]}>{LABEL[current.state]}</Status>
++              </CardHead>
++              <CardBody>
++                <KeyValueList wrap>
++                  <KeyValueItem label="Started" mono>
++                    {current.startedAt}
++                  </KeyValueItem>
++                  <KeyValueItem label="Took" mono>
++                    {current.duration}
++                  </KeyValueItem>
++                  <KeyValueItem label="Executor">{current.executor}</KeyValueItem>
++                  <KeyValueItem label="Note">{current.note}</KeyValueItem>
++                </KeyValueList>
++              </CardBody>
++            </Card>
+           )}
+-        </p>
++        </div>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+             Start run
+           </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
+-          </Button>
+         </div>
+       </section>
+     </main>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..a3423e1 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 1080px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -25,6 +25,17 @@
+   margin: 0;
+   color: var(--mg-mute);
+ }
++.app__runs {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) var(--mg-detail);
++  gap: var(--mg-space-4);
++  align-items: start;
++}
++@media (max-width: 800px) {
++  .app__runs {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+ .app__actions {
+   display: flex;
+   gap: var(--mg-space-2);
+diff --git a/src/runs.ts b/src/runs.ts
+new file mode 100644
+index 0000000..5348d43
+--- /dev/null
++++ b/src/runs.ts
+@@ -0,0 +1,22 @@
++export type RunState = 'running' | 'done' | 'failed' | 'waiting';
++
++export interface Run {
++  id: string;
++  startedAt: string;
++  duration: string;
++  state: RunState;
++  executor: string;
++  note: string;
++}
++
++/** Made-up data: the last eight runs, newest first. */
++export const runs: readonly Run[] = [
++  { id: 'RUN-2048', startedAt: '2026-12-14 09:42', duration: '00:03:12', state: 'running', executor: 'agent · sójka-2', note: 'Migrating database to Postgres 17.' },
++  { id: 'RUN-2047', startedAt: '2026-12-14 09:15', duration: '00:00:00', state: 'waiting', executor: 'agent · puchacz', note: 'Queued behind RUN-2048.' },
++  { id: 'RUN-2046', startedAt: '2026-12-14 08:30', duration: '00:12:47', state: 'done', executor: 'agent · sójka-2', note: 'Night invoice export finished, 1 377 rows.' },
++  { id: 'RUN-2045', startedAt: '2026-12-14 03:12', duration: '00:01:05', state: 'failed', executor: 'agent · puchacz', note: 'Export stopped: connection to storage timed out.' },
++  { id: 'RUN-2044', startedAt: '2026-12-13 22:05', duration: '00:08:31', state: 'done', executor: 'agent · kruk-1', note: 'Search index rebuilt with diacritics.' },
++  { id: 'RUN-2043', startedAt: '2026-12-13 18:47', duration: '00:00:44', state: 'failed', executor: 'agent · kruk-1', note: 'Lint step failed: 3 findings.' },
++  { id: 'RUN-2042', startedAt: '2026-12-13 14:20', duration: '00:05:09', state: 'done', executor: 'agent · sójka-2', note: 'Dependencies updated.' },
++  { id: 'RUN-2041', startedAt: '2026-12-13 11:02', duration: '00:02:58', state: 'done', executor: 'agent · puchacz', note: 'Report generated.' },
++];

@@ -1,0 +1,53 @@
+/* Layout of the app. */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.app__split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--mg-space-4);
+  align-items: start;
+}
+.app__detail {
+  display: grid;
+  gap: var(--mg-space-4);
+  justify-items: start;
+  padding: var(--mg-space-5);
+}
+.app__detail > * {
+  min-width: 0;
+  width: 100%;
+}
+.app__detail-title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}
+@media (max-width: 720px) {
+  .app__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

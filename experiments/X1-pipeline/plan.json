@@ -1,0 +1,2 @@
+{ "id": "X1-pipeline", "title": "Harness self-test of the stripped-package variants with a fake agent (no API)", "seed": 2, "runs": 1,
+  "tasks": ["settings-form"], "variants": ["types-only", "human-docs", "none"] }

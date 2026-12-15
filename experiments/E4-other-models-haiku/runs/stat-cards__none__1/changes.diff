@@ -1,0 +1,73 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..3bcf7d2 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -26,6 +26,24 @@ export function App() {
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
++        <div className="stat-row">
++          <article className="stat-card">
++            <span className="stat-card__icon" aria-hidden="true">📊</span>
++            <span className="stat-card__label">Runs today</span>
++            <span className="stat-card__value">128</span>
++          </article>
++          <article className="stat-card">
++            <span className="stat-card__icon" aria-hidden="true">✅</span>
++            <span className="stat-card__label">Success rate</span>
++            <span className="stat-card__value">94%</span>
++          </article>
++          <article className="stat-card">
++            <span className="stat-card__icon" aria-hidden="true">⏱️</span>
++            <span className="stat-card__label">Average duration</span>
++            <span className="stat-card__value">2m 14s</span>
++          </article>
++        </div>
++
+         <p className="app__status">
+           {running ? (
+             <>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..c55b529 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -21,6 +21,39 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
++/* Stat cards row. */
++.stat-row {
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  gap: var(--mg-space-4);
++}
++.stat-card {
++  display: grid;
++  gap: 6px;
++  padding: 20px;
++  background: #fff;
++  border-radius: 16px;
++  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.08);
++}
++.stat-card__icon {
++  font-size: 20px;
++  line-height: 1;
++}
++.stat-card__label {
++  color: var(--mg-mute);
++  font-size: 14px;
++}
++.stat-card__value {
++  color: #2563eb;
++  font-size: 32px;
++  font-weight: 700;
++  line-height: 1.1;
++}
++@media (max-width: 560px) {
++  .stat-row {
++    grid-template-columns: 1fr;
++  }
++}
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);

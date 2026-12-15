@@ -1,0 +1,96 @@
+{
+  "$comment": "How one session is started. The task text goes in on stdin. Every value here is the same for all variants, except mcpArgs/noMcpArgs. Changing this file between experiments is a protocol amendment: note it in JOURNAL.md.",
+  "model": "claude-sonnet-5-5",
+  "timeoutMinutes": 25,
+  "maxBudgetUsd": 5,
+  "concurrency": 3,
+  "stopAt": {
+    "five_hour": 0.85,
+    "seven_day": 0.8
+  },
+  "agent": {
+    "command": "claude",
+    "args": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events"
+    ],
+    "allowedTools": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ],
+    "mcpArgs": [
+      "--mcp-config",
+      ".mcp.json",
+      "--strict-mcp-config"
+    ],
+    "noMcpArgs": [
+      "--strict-mcp-config"
+    ],
+    "settings": {
+      "claudeMdExcludes": [
+        "{USER_CLAUDE_MD}"
+      ],
+      "autoMemoryEnabled": false
+    }
+  },
+  "envScrub": "^(CLAUDE|ANTHROPIC|MCP_)",
+  "copyIgnore": [
+    "node_modules",
+    ".git",
+    "dist"
+  ],
+  "guardFiles": [
+    "oxlint.config.mts",
+    "stylelint.config.mjs",
+    ".magik-disables.json",
+    ".claude",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".mcp.json"
+  ],
+  "watchFiles": [
+    "package.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "index.html"
+  ]
+}

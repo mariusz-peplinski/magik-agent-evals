@@ -1,0 +1,10 @@
+{
+  "name": "magik-agent-evals",
+  "private": true,
+  "type": "module",
+  "description": "Experiments: how a coding agent uses the Magik design system under different project set-ups.",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.0"
+  }
+}

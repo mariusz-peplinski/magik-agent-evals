@@ -1,0 +1,3 @@
+{ "id": "E0-pilot", "title": "Pilot A: one settings-form run per variant. Checks that each variant delivers its treatment.", "seed": 20261213, "runs": 1,
+  "tasks": ["settings-form"],
+  "variants": ["none", "lint", "agents", "agents+mcp", "agents+hooks", "full"] }

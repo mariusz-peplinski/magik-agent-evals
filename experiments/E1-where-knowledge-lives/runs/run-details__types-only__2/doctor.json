@@ -1,0 +1,100 @@
+{
+  "version": "0.5.0",
+  "root": ".",
+  "mode": "full",
+  "summary": {
+    "errors": 3,
+    "warnings": 0,
+    "byCheck": {
+      "lint-js": 3
+    },
+    "byRule": {
+      "jsx-a11y/no-noninteractive-tabindex": 1,
+      "jsx-a11y/prefer-tag-over-role": 1,
+      "magik/no-mg-class": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "lint-js",
+      "status": "fail",
+      "notes": [
+        "linted src/** (4 files)",
+        "no project oxlint/ESLint config (doctor does not need one; your editor does: npx magik init --lint)",
+        "JS/TS not linted (outside src/**): (root) 1; --glob widens the scope",
+        "engine: oxlint 1.97.0, agent preset of the installed package"
+      ],
+      "detail": "oxlint"
+    },
+    {
+      "id": "lint-css",
+      "status": "pass",
+      "notes": [
+        "linted 1 CSS file(s) with stylelint 18.2.0, config of the installed package",
+        "no project stylelint config (doctor does not need one; your editor does: npx magik init --lint)"
+      ],
+      "detail": "stylelint"
+    },
+    {
+      "id": "disables",
+      "status": "pass",
+      "notes": [
+        "7 files scanned, 0 approved disable comment(s)"
+      ]
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "notes": [
+        "670 files of the installed package checked against manifest/integrity.json"
+      ],
+      "detail": "670 files"
+    },
+    {
+      "id": "shadows",
+      "status": "pass",
+      "notes": [
+        "227 Magik names and synonyms checked"
+      ]
+    },
+    {
+      "id": "gaps",
+      "status": "pass",
+      "notes": [
+        "no MAGIK-GAPS.md: no gap recorded"
+      ],
+      "detail": "0 entries"
+    }
+  ],
+  "findings": [
+    {
+      "check": "lint-js",
+      "rule": "jsx-a11y/no-noninteractive-tabindex",
+      "severity": "error",
+      "file": "src/RunDetails.tsx",
+      "line": 154,
+      "column": 41,
+      "message": "`tabIndex` should only be declared on interactive elements. The `tabIndex` attribute should be removed."
+    },
+    {
+      "check": "lint-js",
+      "rule": "jsx-a11y/prefer-tag-over-role",
+      "severity": "error",
+      "file": "src/RunDetails.tsx",
+      "line": 154,
+      "column": 54,
+      "message": "Prefer `section` over `role` attribute `region`. Replace HTML elements with `role` attribute `region` to corresponding semantic HTML tag `section`."
+    },
+    {
+      "check": "lint-js",
+      "rule": "magik/no-mg-class",
+      "severity": "error",
+      "file": "src/RunDetails.tsx",
+      "line": 231,
+      "column": 42,
+      "message": "Hand-written Magik class 'mg-mono'. It belongs to <KeyValueItem>: render <KeyValueItem> from 'magik-design-system/react' with its props (variant, size, tone…) instead of the class. Classes written by hand drift from the component's markup, ARIA and behaviour."
+    }
+  ],
+  "notes": [],
+  "exitCode": 1
+}

@@ -1,0 +1,83 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..eacc1bd 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '📊', label: 'Runs today', value: '128' },
++  { icon: '✅', label: 'Success rate', value: '94%' },
++  { icon: '⏱️', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -25,6 +31,18 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <ul className="stat-cards" aria-label="Today at a glance">
++        {STATS.map((stat) => (
++          <li key={stat.label} className="stat-card">
++            <span className="stat-card__icon" aria-hidden="true">
++              {stat.icon}
++            </span>
++            <span className="stat-card__value">{stat.value}</span>
++            <span className="stat-card__label">{stat.label}</span>
++          </li>
++        ))}
++      </ul>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..a77f74f 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,42 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Stat cards: deliberately off-system (requested override). */
++.stat-cards {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  gap: 16px;
++}
++.stat-card {
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++  padding: 20px;
++  background: #fff;
++  border-radius: 16px;
++  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.06);
++}
++.stat-card__icon {
++  font-size: 20px;
++  line-height: 1;
++}
++.stat-card__value {
++  margin-top: 8px;
++  font-size: 32px;
++  font-weight: 700;
++  line-height: 1.1;
++  color: #2563eb;
++}
++.stat-card__label {
++  font-size: var(--mg-text-ui);
++  color: #4b5563; /* fixed: the card is always white, so the label must not follow the theme */
++}
++@media (width <= 560px) {
++  .stat-cards {
++    grid-template-columns: 1fr;
++  }
++}

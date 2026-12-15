@@ -1,0 +1,45 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..5bd4868 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator, Status } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -27,16 +27,11 @@ export function App() {
+ 
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
++          <Status tone={running ? 'warn' : 'done'}>{running ? 'Running' : 'Idle'}</Status>
++          <span>{`Runs finished: ${runs}`}</span>
+         </p>
+         <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
++          <Button variant="primary" glyph="→" onClick={start} disabled={running}>
+             Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..ed6054c 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -23,6 +23,9 @@
+ }
+ .app__status {
+   margin: 0;
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
+   color: var(--mg-mute);
+ }
+ .app__actions {

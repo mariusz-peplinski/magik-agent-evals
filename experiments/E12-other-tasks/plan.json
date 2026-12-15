@@ -1,0 +1,43 @@
+{
+  "id": "E12-other-tasks",
+  "title": "Experiment 12 (amendment 10): the local package on two tasks no change was derived from",
+  "seed": 20270102,
+  "runs": 20,
+  "tasks": [
+    "runs-table",
+    "usage-panel"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ],
+  "variants": [
+    {
+      "id": "agents",
+      "base": "agents"
+    },
+    {
+      "id": "agents+package",
+      "base": "agents",
+      "title": "agents with the design system at e1a8d1d (lint: paired-leading, literal weight and line height, a size from another family; the block with \"Before you report\"; doctor with the self-approval check) and the subject's raw font-weight as a token",
+      "packageOverlay": "../E11-replication-package/package-full",
+      "overlay": "../E11-replication-package/overlays/full"
+    }
+  ],
+  "primary": "success",
+  "comparisons": [
+    [
+      "agents",
+      "agents+package",
+      "T1 package vs released"
+    ]
+  ],
+  "secondary": [
+    "turns",
+    "costUsd",
+    "wallS",
+    "dsErrors",
+    "denials",
+    "done"
+  ]
+}

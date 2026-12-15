@@ -1,0 +1,181 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..ea6821b 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,7 +1,16 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  ToastRegion,
++} from 'magik-design-system/react';
++import { Settings } from './Settings';
+ 
+ export function App() {
++  const [view, setView] = useState<'runs' | 'settings'>('runs');
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+ 
+@@ -15,16 +24,29 @@ export function App() {
+ 
+   return (
+     <main className="app">
++      <ToastRegion />
+       <header className="app__head">
+-        <h1 className="app__title">Magik starter</h1>
+-        <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
+-          <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
+-        </Menu>
++        <h1 className="app__title">{view === 'settings' ? 'Settings' : 'Magik starter'}</h1>
++        <div className="app__actions">
++          <Button
++            variant="ghost"
++            aria-current={view === 'settings' ? 'page' : undefined}
++            onClick={() => setView(view === 'settings' ? 'runs' : 'settings')}
++          >
++            {view === 'settings' ? 'Back to runs' : 'Settings'}
++          </Button>
++          <Menu label="Actions" listLabel="Run actions">
++            <MenuItem>Duplicate</MenuItem>
++            <MenuItem>Copy link</MenuItem>
++            <MenuSeparator />
++            <MenuItem danger>Delete run</MenuItem>
++          </Menu>
++        </div>
+       </header>
+ 
++      {view === 'settings' ? (
++        <Settings onClose={() => setView('runs')} />
++      ) : (
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+@@ -44,6 +66,7 @@ export function App() {
+           </Button>
+         </div>
+       </section>
++      )}
+     </main>
+   );
+ }
+diff --git a/src/Settings.tsx b/src/Settings.tsx
+new file mode 100644
+index 0000000..7bb49a6
+--- /dev/null
++++ b/src/Settings.tsx
+@@ -0,0 +1,108 @@
++import { useState, type FormEvent } from 'react';
++import {
++  Button,
++  Field,
++  Fieldset,
++  Input,
++  Segment,
++  SegmentedControl,
++  Select,
++  Switch,
++  toast,
++} from 'magik-design-system/react';
++
++interface Values {
++  name: string;
++  email: string;
++  language: string;
++  density: string;
++  notify: boolean;
++}
++
++const INITIAL: Values = {
++  name: '',
++  email: '',
++  language: 'en',
++  density: 'comfortable',
++  notify: false,
++};
++
++export function Settings({ onClose }: { onClose: () => void }) {
++  const [saved, setSaved] = useState<Values>(INITIAL);
++  const [values, setValues] = useState<Values>(saved);
++  const [nameError, setNameError] = useState<string | undefined>();
++
++  function patch(change: Partial<Values>) {
++    setValues((v) => ({ ...v, ...change }));
++  }
++
++  function save(e: FormEvent) {
++    e.preventDefault();
++    if (!values.name.trim()) {
++      setNameError('Error: enter a display name.');
++      return;
++    }
++    setNameError(undefined);
++    setSaved(values);
++    toast('Settings saved.', 'ok');
++  }
++
++  function cancel() {
++    setValues(saved);
++    setNameError(undefined);
++    onClose();
++  }
++
++  return (
++    <form className="app__body" onSubmit={save} noValidate>
++      <Field label="Display name" error={nameError}>
++        <Input
++          required
++          value={values.name}
++          onChange={(e) => patch({ name: e.target.value })}
++        />
++      </Field>
++      <Field label="Email">
++        <Input
++          type="email"
++          value={values.email}
++          onChange={(e) => patch({ email: e.target.value })}
++        />
++      </Field>
++      <Field label="Language">
++        <Select
++          value={values.language}
++          onChange={(e) => patch({ language: e.target.value })}
++        >
++          <option value="en">English</option>
++          <option value="pl">Polish</option>
++          <option value="de">German</option>
++        </Select>
++      </Field>
++      <Fieldset legend="Density">
++        <SegmentedControl
++          label="Density"
++          value={values.density}
++          onValueChange={(density) => patch({ density })}
++        >
++          <Segment value="compact">Compact</Segment>
++          <Segment value="comfortable">Comfortable</Segment>
++        </SegmentedControl>
++      </Fieldset>
++      <Switch
++        checked={values.notify}
++        onChange={(e) => patch({ notify: e.target.checked })}
++      >
++        Email me when a run finishes
++      </Switch>
++      <div className="app__actions">
++        <Button variant="primary" type="submit">
++          Save
++        </Button>
++        <Button variant="ghost" type="button" onClick={cancel}>
++          Cancel
++        </Button>
++      </div>
++    </form>
++  );
++}

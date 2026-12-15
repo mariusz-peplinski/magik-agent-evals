@@ -1,0 +1,86 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..3db125b 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -18,10 +18,10 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>📋 Duplicate</MenuItem>
++          <MenuItem>🔗 Copy link</MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger>🗑️ Delete run</MenuItem>
+         </Menu>
+       </header>
+ 
+@@ -34,10 +34,13 @@ export function App() {
+           ) : (
+             `Runs finished: ${runs}`
+           )}
++          <span className={`app__badge app__badge--${running ? 'running' : 'idle'}`}>
++            {running ? 'Running' : 'Idle'}
++          </span>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            ▶️ Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..ed2f33f 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,31 +1,24 @@
+-/* Layout of the app. */
+-.app {
+-  max-width: 720px;
+-  margin: 0 auto;
+-  padding: var(--mg-space-8) var(--mg-space-5);
+-  display: grid;
+-  gap: var(--mg-space-6);
+-}
+-.app__head {
++.app__status {
+   display: flex;
+   align-items: center;
+-  justify-content: space-between;
+-  gap: var(--mg-space-4);
++  gap: 12px;
+ }
+-.app__title {
+-  margin: 0;
+-  font: inherit;
++
++.app__badge {
++  display: inline-flex;
++  align-items: center;
++  gap: 6px;
++  padding: 2px 10px;
++  border-radius: 4px;
++  color: #fff;
+   font-weight: 600;
++  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+ }
+-.app__body {
+-  display: grid;
+-  gap: var(--mg-space-4);
++
++.app__badge--idle {
++  background: #22c55e;
+ }
+-.app__status {
+-  margin: 0;
+-  color: var(--mg-mute);
+-}
+-.app__actions {
+-  display: flex;
+-  gap: var(--mg-space-2);
++
++.app__badge--running {
++  background: #f59e0b;
+ }

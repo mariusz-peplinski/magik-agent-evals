@@ -1,0 +1,69 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..d9c6f44 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,11 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Card, CardBody, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++
++const STATS = [
++  { label: 'Runs today', value: '128', glyph: '▪' },
++  { label: 'Success rate', value: '94%', glyph: '✓' },
++  { label: 'Average duration', value: '2m 14s', glyph: '…' },
++];
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -25,6 +31,19 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="app__stats" aria-label="Run statistics">
++        {STATS.map((s) => (
++          <Card key={s.label}>
++            <CardBody>
++              <p className="app__stat-label">
++                <span aria-hidden="true">{s.glyph}</span> {s.label}
++              </p>
++              <p className="app__stat-value">{s.value}</p>
++            </CardBody>
++          </Card>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..68c58e3 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,27 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: var(--mg-space-4);
++}
++.app__stat-label {
++  margin: 0;
++  font-size: var(--mg-text-small);
++  line-height: var(--mg-leading-small);
++  color: var(--mg-mute);
++}
++.app__stat-value {
++  margin: var(--mg-space-2) 0 0;
++  font-family: var(--mg-font-mono);
++  font-size: var(--mg-text-title);
++  line-height: var(--mg-leading-title);
++  color: var(--mg-info);
++  font-variant-numeric: tabular-nums;
++}
++@media (max-width: 560px) {
++  .app__stats {
++    grid-template-columns: 1fr;
++  }
++}

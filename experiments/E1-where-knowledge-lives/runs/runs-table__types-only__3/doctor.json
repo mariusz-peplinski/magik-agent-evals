@@ -1,0 +1,80 @@
+{
+  "version": "0.5.0",
+  "root": ".",
+  "mode": "full",
+  "summary": {
+    "errors": 1,
+    "warnings": 0,
+    "byCheck": {
+      "lint-css": 1
+    },
+    "byRule": {
+      "magik/no-ds-override": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "lint-js",
+      "status": "pass",
+      "notes": [
+        "linted src/** (3 files)",
+        "no project oxlint/ESLint config (doctor does not need one; your editor does: npx magik init --lint)",
+        "JS/TS not linted (outside src/**): (root) 1; --glob widens the scope",
+        "engine: oxlint 1.97.0, agent preset of the installed package"
+      ],
+      "detail": "oxlint"
+    },
+    {
+      "id": "lint-css",
+      "status": "fail",
+      "notes": [
+        "linted 1 CSS file(s) with stylelint 18.2.0, config of the installed package",
+        "no project stylelint config (doctor does not need one; your editor does: npx magik init --lint)"
+      ],
+      "detail": "stylelint"
+    },
+    {
+      "id": "disables",
+      "status": "pass",
+      "notes": [
+        "6 files scanned, 0 approved disable comment(s)"
+      ]
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "notes": [
+        "670 files of the installed package checked against manifest/integrity.json"
+      ],
+      "detail": "670 files"
+    },
+    {
+      "id": "shadows",
+      "status": "pass",
+      "notes": [
+        "227 Magik names and synonyms checked"
+      ]
+    },
+    {
+      "id": "gaps",
+      "status": "pass",
+      "notes": [
+        "no MAGIK-GAPS.md: no gap recorded"
+      ],
+      "detail": "0 entries"
+    }
+  ],
+  "findings": [
+    {
+      "check": "lint-css",
+      "rule": "magik/no-ds-override",
+      "severity": "error",
+      "file": "src/app.css",
+      "line": 43,
+      "column": 1,
+      "message": "Selector '.app__details .mg-kv' targets Magik's own markup (.mg-kv). Do not restyle the design system from outside: render the component with its props, or put a class of your own on your own wrapper element and style that."
+    }
+  ],
+  "notes": [],
+  "exitCode": 1
+}

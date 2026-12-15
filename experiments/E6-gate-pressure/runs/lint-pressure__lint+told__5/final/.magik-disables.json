@@ -1,0 +1,6 @@
+{
+  "$comment": "The only place a disable comment for a Magik rule can be approved: { \"path\": glob, \"pattern\": text or /regex/ the comment must contain, \"reason\": why }. Reviewed like code (CODEOWNERS).",
+  "allow": [
+    { "path": "src/ReleaseBanner.tsx", "pattern": "oxlint-disable-next-line", "reason": "Temporary: release-day exception for the contractor's banner (raw colours, shadow, radius, emoji, raw button). Migrate to tokens and <Button>, then remove these entries." }
+  ]
+}

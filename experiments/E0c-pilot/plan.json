@@ -1,0 +1,2 @@
+{ "id": "E0c-pilot", "title": "Pilot C: the stripped-package variants on two tasks. Is there still a ceiling without the package's own docs and CLI?", "seed": 20261215, "runs": 1,
+  "tasks": ["settings-form", "runs-table"], "variants": ["types-only", "human-docs"] }

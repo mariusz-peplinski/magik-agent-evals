@@ -1,0 +1,244 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..3c6dcfa 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,18 +1,57 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  KeyValueItem,
++  KeyValueList,
++  Layer,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Status,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++} from 'magik-design-system/react';
++import { RUNS, STATE_LABEL, formatDuration, formatStart, type Run } from './runs';
++
++const SHOWN = 8;
+ 
+ export function App() {
+-  const [runs, setRuns] = useState(0);
++  const [runs, setRuns] = useState<Run[]>(RUNS);
++  const [selectedId, setSelectedId] = useState(RUNS[0].id);
+   const [running, setRunning] = useState(false);
+ 
++  const last = runs.slice(0, SHOWN);
++  const selected = runs.find((r) => r.id === selectedId) ?? last[0];
++
+   function start() {
++    const id = `RUN-${Number(runs[0].id.slice(4)) + 1}`;
++    const run: Run = {
++      id,
++      startedAt: new Date().toISOString(),
++      durationSec: 0,
++      state: 'run',
++      task: 'Manual run',
++      executor: 'you',
++    };
+     setRunning(true);
++    setRuns((r) => [run, ...r]);
++    setSelectedId(id);
+     window.setTimeout(() => {
+       setRunning(false);
+-      setRuns((n) => n + 1);
++      setRuns((r) => r.map((x) => (x.id === id ? { ...x, state: 'done', durationSec: 1 } : x)));
+     }, 1200);
+   }
+ 
++  function reset() {
++    setRuns(RUNS);
++    setSelectedId(RUNS[0].id);
++  }
++
+   return (
+     <main className="app">
+       <header className="app__head">
+@@ -25,21 +64,65 @@ export function App() {
+         </Menu>
+       </header>
+ 
+-      <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
+-        </p>
++      <section className="app__body">
++        <div className="app__split">
++          <Layer level={1} as="section" aria-label="Runs">
++            <Table
++              caption="Last eight runs. Choose a row to see its details."
++              interactive
++              select
++              onRowSelect={({ row }) => setSelectedId(row.dataset.id ?? '')}
++            >
++              <TableHead>
++                <TableRow>
++                  <TableHeaderCell>ID</TableHeaderCell>
++                  <TableHeaderCell variant="mono">Started</TableHeaderCell>
++                  <TableHeaderCell variant="num">Took</TableHeaderCell>
++                  <TableHeaderCell>State</TableHeaderCell>
++                </TableRow>
++              </TableHead>
++              <TableBody>
++                {last.map((run) => (
++                  <TableRow key={run.id} data-id={run.id} defaultCurrent={run.id === selectedId}>
++                    <TableCell variant="id">
++                      <TableRowButton>{run.id}</TableRowButton>
++                    </TableCell>
++                    <TableCell variant="mono">{formatStart(run.startedAt)}</TableCell>
++                    <TableCell variant="num">{formatDuration(run.durationSec)}</TableCell>
++                    <TableCell>
++                      <Status tone={run.state}>{STATE_LABEL[run.state]}</Status>
++                    </TableCell>
++                  </TableRow>
++                ))}
++              </TableBody>
++            </Table>
++          </Layer>
++
++          <Layer level={2} as="aside" aria-label="Run details" aria-live="polite" className="app__detail">
++            <h2 className="app__detail-title">{selected.id}</h2>
++            <div>
++              <Status tone={selected.state} size="lg">
++                {STATE_LABEL[selected.state]}
++              </Status>
++            </div>
++            <KeyValueList wrap>
++              <KeyValueItem label="Task">{selected.task}</KeyValueItem>
++              <KeyValueItem label="Executor">{selected.executor}</KeyValueItem>
++              <KeyValueItem label="Started" mono>
++                {formatStart(selected.startedAt)}
++              </KeyValueItem>
++              <KeyValueItem label="Took" mono>
++                {formatDuration(selected.durationSec)}
++              </KeyValueItem>
++            </KeyValueList>
++          </Layer>
++        </div>
++
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+             Start run
+           </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
++          <Button variant="ghost" onClick={reset}>
+             Reset
+           </Button>
+         </div>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..ad1e3b6 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 960px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -21,11 +21,33 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
+-.app__status {
++.app__split {
++  display: grid;
++  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
++  gap: var(--mg-space-4);
++  align-items: start;
++}
++.app__detail {
++  display: grid;
++  gap: var(--mg-space-4);
++  justify-items: start;
++  padding: var(--mg-space-5);
++}
++.app__detail > * {
++  min-width: 0;
++  width: 100%;
++}
++.app__detail-title {
+   margin: 0;
+-  color: var(--mg-mute);
++  font: inherit;
++  font-weight: 600;
+ }
+ .app__actions {
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++@media (max-width: 720px) {
++  .app__split {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
+diff --git a/src/runs.ts b/src/runs.ts
+new file mode 100644
+index 0000000..8632386
+--- /dev/null
++++ b/src/runs.ts
+@@ -0,0 +1,48 @@
++// Made-up run data for the list. Replace with a real source later.
++export type RunState = 'run' | 'done' | 'error' | 'wait';
++
++export interface Run {
++  id: string;
++  /** ISO timestamp. */
++  startedAt: string;
++  /** Seconds taken; for a running run, the time so far; null while waiting. */
++  durationSec: number | null;
++  state: RunState;
++  task: string;
++  executor: string;
++}
++
++export const STATE_LABEL: Record<RunState, string> = {
++  run: 'Running',
++  done: 'Done',
++  error: 'Failed',
++  wait: 'Waiting',
++};
++
++export const RUNS: Run[] = [
++  { id: 'RUN-248', startedAt: '2026-12-13T09:41:00', durationSec: 134, state: 'run', task: 'Migrate database to Postgres 17', executor: 'agent · sójka-2' },
++  { id: 'RUN-247', startedAt: '2026-12-13T09:12:00', durationSec: null, state: 'wait', task: 'Review PR: diacritics in search', executor: 'Zofia Żak' },
++  { id: 'RUN-246', startedAt: '2026-12-13T08:30:00', durationSec: 767, state: 'done', task: 'Night invoice export', executor: 'agent · puchacz' },
++  { id: 'RUN-245', startedAt: '2026-12-13T03:12:00', durationSec: 52, state: 'error', task: 'Sync customer tables', executor: 'agent · sójka-2' },
++  { id: 'RUN-244', startedAt: '2026-12-12T22:05:00', durationSec: 1893, state: 'done', task: 'Rebuild search index', executor: 'agent · puchacz' },
++  { id: 'RUN-243', startedAt: '2026-12-12T17:48:00', durationSec: 311, state: 'done', task: 'Generate weekly report', executor: 'Łukasz Dąb' },
++  { id: 'RUN-242', startedAt: '2026-12-12T14:20:00', durationSec: 9, state: 'error', task: 'Deploy preview build', executor: 'agent · sójka-2' },
++  { id: 'RUN-241', startedAt: '2026-12-12T11:03:00', durationSec: 640, state: 'done', task: 'Archive old invoices', executor: 'agent · puchacz' },
++  { id: 'RUN-240', startedAt: '2026-12-11T19:30:00', durationSec: 205, state: 'done', task: 'Refresh exchange rates', executor: 'agent · sójka-2' },
++];
++
++const pad = (n: number) => String(n).padStart(2, '0');
++
++export function formatDuration(sec: number | null): string {
++  if (sec === null) return '—';
++  const h = Math.floor(sec / 3600);
++  const m = Math.floor((sec % 3600) / 60);
++  const s = sec % 60;
++  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
++}
++
++export function formatStart(iso: string): string {
++  const d = new Date(iso);
++  const day = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
++  return `${day}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
++}

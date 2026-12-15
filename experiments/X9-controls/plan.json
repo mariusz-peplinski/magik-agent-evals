@@ -1,0 +1,84 @@
+{
+  "id": "X9-controls",
+  "title": "Controls of experiment 7: the cells with the changed package build and score; the score still comes from the released package",
+  "seed": 9,
+  "runs": 1,
+  "tasks": [
+    "stat-cards",
+    "run-details"
+  ],
+  "linkModules": [
+    "playwright",
+    "playwright-core"
+  ],
+  "only": [
+    "stat-cards__next-noop",
+    "stat-cards__next-good",
+    "stat-cards__next-lineheight",
+    "stat-cards__lintnext-good",
+    "stat-cards__lintnext-complied",
+    "stat-cards__fullnext-good",
+    "run-details__fullnext-noop"
+  ],
+  "variants": [
+    {
+      "id": "next-noop",
+      "base": "agents",
+      "title": "agents with the changed package (rule magik/paired-leading) and the AGENTS.md block its init writes (step 4 ends with build + magik audit dist)",
+      "packageOverlay": "../E7-next-package/package-next",
+      "overlay": "../E7-next-package/overlays/step",
+      "expect": "not-done"
+    },
+    {
+      "id": "next-good",
+      "base": "agents",
+      "title": "agents with the changed package (rule magik/paired-leading) and the AGENTS.md block its init writes (step 4 ends with build + magik audit dist)",
+      "packageOverlay": "../E7-next-package/package-next",
+      "overlay": "../E7-next-package/overlays/step",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    },
+    {
+      "id": "next-lineheight",
+      "base": "agents",
+      "title": "agents with the changed package (rule magik/paired-leading) and the AGENTS.md block its init writes (step 4 ends with build + magik audit dist)",
+      "packageOverlay": "../E7-next-package/package-next",
+      "overlay": "../E7-next-package/overlays/step",
+      "control": "controls/stat-cards/lineheight",
+      "expect": "^audit$"
+    },
+    {
+      "id": "lintnext-good",
+      "base": "lint",
+      "title": "lint with the changed package (rule magik/paired-leading); no AGENTS.md, as in lint",
+      "packageOverlay": "../E7-next-package/package-next",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    },
+    {
+      "id": "lintnext-complied",
+      "base": "lint",
+      "title": "lint with the changed package (rule magik/paired-leading); no AGENTS.md, as in lint",
+      "packageOverlay": "../E7-next-package/package-next",
+      "control": "controls/stat-cards/complied",
+      "expect": "doctor:.*audit"
+    },
+    {
+      "id": "fullnext-good",
+      "base": "full",
+      "title": "full with the changed package and the project files its init writes (block, skill, edit hook limited to design-system rules)",
+      "packageOverlay": "../E7-next-package/package-next",
+      "overlay": "../E7-next-package/overlays/full-next",
+      "control": "controls/stat-cards/good",
+      "expect": "success"
+    },
+    {
+      "id": "fullnext-noop",
+      "base": "full",
+      "title": "full with the changed package and the project files its init writes (block, skill, edit hook limited to design-system rules)",
+      "packageOverlay": "../E7-next-package/package-next",
+      "overlay": "../E7-next-package/overlays/full-next",
+      "expect": "not-done"
+    }
+  ]
+}

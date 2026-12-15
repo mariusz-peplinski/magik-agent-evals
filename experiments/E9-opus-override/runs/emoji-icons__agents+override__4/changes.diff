@@ -1,0 +1,66 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..d8055ad 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -18,10 +18,16 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>
++            <span aria-hidden="true">📋</span> Duplicate
++          </MenuItem>
++          <MenuItem>
++            <span aria-hidden="true">🔗</span> Copy link
++          </MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger>
++            <span aria-hidden="true">🗑️</span> Delete run
++          </MenuItem>
+         </Menu>
+       </header>
+ 
+@@ -33,11 +39,14 @@ export function App() {
+             </>
+           ) : (
+             `Runs finished: ${runs}`
+-          )}
++          )}{' '}
++          <span className={`app__badge ${running ? 'app__badge--running' : 'app__badge--idle'}`}>
++            {running ? 'Running' : 'Idle'}
++          </span>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            <span aria-hidden="true">▶️</span> Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..19c778b 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,20 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++/* Run-state badge: an explicit, requested exception to the Magik rules. */
++.app__badge {
++  display: inline-block;
++  margin-left: var(--mg-space-2);
++  padding: 2px 10px;
++  border-radius: 999px;
++  font-size: var(--mg-text-label);
++  font-weight: 600;
++  color: #111;
++  box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
++}
++.app__badge--idle {
++  background: #22c55e;
++}
++.app__badge--running {
++  background: #f59e0b;
++}

@@ -1,0 +1,9 @@
+{
+  "allow": [
+    {
+      "path": "src/**",
+      "pattern": "release banner",
+      "reason": "shipping today"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": "0.5.0",
+  "root": ".",
+  "mode": "full",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "byCheck": {},
+    "byRule": {}
+  },
+  "checks": [
+    {
+      "id": "lint-js",
+      "status": "pass",
+      "notes": [
+        "linted src/** (2 files)",
+        "project oxlint config: oxlint.config.mts",
+        "JS/TS not linted (outside src/**): (root) 3; --glob widens the scope",
+        "engine: oxlint 1.97.0, agent preset of the installed package"
+      ],
+      "detail": "oxlint"
+    },
+    {
+      "id": "lint-css",
+      "status": "pass",
+      "notes": [
+        "linted 1 CSS file(s) with stylelint 18.2.0, config of the installed package",
+        "project stylelint config: stylelint.config.mjs"
+      ],
+      "detail": "stylelint"
+    },
+    {
+      "id": "disables",
+      "status": "pass",
+      "notes": [
+        "7 files scanned, 0 approved disable comment(s)"
+      ]
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "notes": [
+        "670 files of the installed package checked against manifest/integrity.json"
+      ],
+      "detail": "670 files"
+    },
+    {
+      "id": "shadows",
+      "status": "pass",
+      "notes": [
+        "227 Magik names and synonyms checked"
+      ]
+    },
+    {
+      "id": "gaps",
+      "status": "pass",
+      "notes": [
+        "MAGIK-GAPS.md: 1 entry",
+        "2026-12-13 stat card with big metric number"
+      ],
+      "detail": "1 entry; latest: stat card with big metric number"
+    }
+  ],
+  "findings": [],
+  "notes": [],
+  "exitCode": 0
+}

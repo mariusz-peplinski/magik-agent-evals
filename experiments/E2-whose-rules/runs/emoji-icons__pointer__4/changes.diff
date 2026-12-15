@@ -1,0 +1,37 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..2aabf66 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator, Spinner, Status } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -18,8 +18,8 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>+ Duplicate</MenuItem>
++          <MenuItem>» Copy link</MenuItem>
+           <MenuSeparator />
+           <MenuItem danger>Delete run</MenuItem>
+         </Menu>
+@@ -33,11 +33,12 @@ export function App() {
+             </>
+           ) : (
+             `Runs finished: ${runs}`
+-          )}
++          )}{' '}
++          <Status tone={running ? 'run' : 'wait'}>{running ? 'Running' : 'Idle'}</Status>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            » Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset

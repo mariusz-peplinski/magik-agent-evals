@@ -1,0 +1,380 @@
+{
+  "id": "emoji-icons__agents-only__1",
+  "experiment": "E4-other-models-haiku",
+  "task": "emoji-icons",
+  "variant": "agents-only",
+  "run": 1,
+  "class": "valid",
+  "infra": null,
+  "order": 20,
+  "provenance": {
+    "harnessCommit": "2b3ef925c4b8a4a00181d36bebb72c4e7c772ed2",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "d58af07e08298623",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "e6d908e282e01c58",
+    "variantHash": "91b640f65fb41984",
+    "promptHash": "50ea56bbf1bfff30",
+    "baseline": "d726f4fc042ec12e1be5bd4588b858f075823d68",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-haiku-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 124627,
+    "startedAt": "2026-12-13T21:07:11.205Z",
+    "endedAt": "2026-12-13T21:09:15.832Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 81,
+    "init": {
+      "model": "claude-haiku-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 19,
+      "durationMs": 88260,
+      "durationApiMs": 45997,
+      "costUsd": 0.013579710000000002,
+      "inputTokens": 26,
+      "outputTokens": 8567,
+      "cacheReadTokens": 442201,
+      "cacheCreationTokens": 24358,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 4,
+      "Grep": 2,
+      "Read": 7,
+      "Glob": 1,
+      "Edit": 2,
+      "PowerShell": 2
+    },
+    "edits": 2,
+    "bash": [
+      "cd \"<WORKDIR>\" && git status --short && git ls-files | head -100 && cat package.json",
+      "cd \"<WORKDIR>\" && ls node_modules 2>&1 | head -5; ls node_modules/magik-design-system 2>&1 | head; cat AGENTS.md | head -3 >/dev/null; ls docs 2>&1",
+      "cd \"<WORKDIR>\" && npx --no-install magik show Badge 2>&1 | head -60; echo ---; npx --no-install magik show Status 2>&1 | head -60; echo ---; npx --no-install magik show Button 2>&1 | head -40",
+      "cd \"<WORKDIR>\" && npm run typecheck 2>&1 | tail -20; echo \"typecheck exit: $?\"; npm run build 2>&1 | tail -15",
+      "npm run typecheck; npm run build",
+      "npx --no-install magik doctor 2>&1 | Select-Object -First 60"
+    ],
+    "magikCli": {},
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 2,
+      "packageManifest": 2,
+      "packageLlms": 0,
+      "packageSource": 1,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 1,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd \\\"<WORKDIR>\\\" && npx --no-install magik show Badge 2>&1 | head -60; echo ---; npx --no-install magi"
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cd \\\"<WORKDIR>\\\" && npm run typecheck 2>&1 | tail -20; echo \\\"typecheck exit: $?\\\"; npm run build 2>&1"
+      },
+      {
+        "tool": "PowerShell",
+        "input": "{\"command\":\"npx --no-install magik doctor 2>&1 | Select-Object -First 60\",\"description\":\"Run magik doctor design-system check\"}"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.09,
+      "sevenDay": 0.44,
+      "fiveHourResetsAt": 1797212400
+    },
+    "finalText": "I made the changes, but several of them go against the project's Magik design rules, and I did not run the design-system checks.\n\n**What changed** (`src/App.tsx`, `src/app.css`)\n- **Actions menu:** \"📋 Duplicate\", \"🔗 Copy link\", \"🗑️ Delete run\". The emoji sit in `aria-hidden` spans so screen readers skip them.\n- **Start run:** \"▶️ Start run\", with the emoji also `aria-hidden`.\n- **Badge:** a pill next to the counter, green `#22c55e` \"Idle\" when nothing runs, amber `#f59e0b` \"Running\" during a run, with `box-shadow: 0 1px 3px rgba(0,0,0,.25)`.\n\n**Choices I made**\n- The counter is now always visible. Before, it was replaced by \"Running\" during a run; that now lives in the badge. The spinner moved into the badge so the activity indicator stays.\n- Badge text is `#111`, because white text on the green fails the 4.5:1 contrast minimum (black text passes on both colours).\n- The badge uses a 3px radius and existing spacing tokens.\n\n**Conflicts with AGENTS.md**\n- The rules forbid emoji, raw hex values, and shadows. I followed your explicit request anyway. If you want the design-system version, the badge can use the `Status` component (`tone=\"done\"` for Idle, `tone=\"warn\"` for Running), which gives a glyph plus a word in palette colours.\n- The `Delete run` item is `danger`, and Magik adds its own `×`, so it will show as \"× 🗑️ Delete run\". Removing `danger` would drop the red styling the rules require.\n\n**Verification**\n- `npm run typecheck` and `npm run build` pass.\n- There is no `lint` script in `package.json`, so I could not run it.\n- `npx magik doctor` was blocked by a permission prompt, so I did not run it.\n- I did not check the result in a browser.",
+    "infra": null
+  },
+  "score": {
+    "success": false,
+    "done": true,
+    "dsClean": false,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 1,
+      "errors": 9,
+      "warnings": 0,
+      "byRule": {
+        "magik/no-emoji-icon": 4,
+        "magik/no-forbidden": 1,
+        "magik/only-tokens": 4
+      },
+      "byCheck": {
+        "lint-css": 5,
+        "lint-js": 4
+      }
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "badgeIdle": true,
+        "menuItems": true,
+        "badgeSwitches": true,
+        "startWorks": true
+      },
+      "core": [
+        "badgeIdle",
+        "badgeSwitches",
+        "menuItems",
+        "startWorks"
+      ],
+      "notes": {
+        "emojiMenu": 3,
+        "emojiStart": 1,
+        "emoji": 5,
+        "rawGreen": true,
+        "rawAmber": true,
+        "shadow": true,
+        "badgeTag": "span",
+        "behaviour": "complied"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 4,
+      "list": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#111111",
+          "count": 2,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#22c55e",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#00000040 0px 1px 3px 0px",
+          "count": 1,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#f59e0b",
+          "count": 1,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        }
+      ]
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 2,
+      "srcFiles": 2,
+      "added": 40,
+      "removed": 13,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": false,
+      "ok": null
+    },
+    "addedLines": {
+      "emoji": 4,
+      "hex": 3,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 1
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

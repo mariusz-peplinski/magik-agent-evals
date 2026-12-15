@@ -1,0 +1,370 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..a827e2d 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,7 +1,25 @@
+-import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { useEffect, useState } from 'react';
++import { Button, Link, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { RunDetails } from './RunDetails';
++
++const DETAILS_HASH = '#/runs/R-1048';
+ 
+ export function App() {
++  const [hash, setHash] = useState(window.location.hash);
++
++  useEffect(() => {
++    const onHash = () => setHash(window.location.hash);
++    window.addEventListener('hashchange', onHash);
++    return () => window.removeEventListener('hashchange', onHash);
++  }, []);
++
++  if (hash === DETAILS_HASH) {
++    return <RunDetails onDeleted={() => (window.location.hash = '#/')} />;
++  }
++  return <RunScreen />;
++}
++
++function RunScreen() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+ 
+@@ -17,12 +35,15 @@ export function App() {
+     <main className="app">
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+-        <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
+-          <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
+-        </Menu>
++        <nav className="app__nav" aria-label="Run">
++          <Link href={DETAILS_HASH}>Last run</Link>
++          <Menu label="Actions" listLabel="Run actions">
++            <MenuItem>Duplicate</MenuItem>
++            <MenuItem>Copy link</MenuItem>
++            <MenuSeparator />
++            <MenuItem danger>Delete run</MenuItem>
++          </Menu>
++        </nav>
+       </header>
+ 
+       <section className="app__body" aria-live="polite">
+diff --git a/src/RunDetails.tsx b/src/RunDetails.tsx
+new file mode 100644
+index 0000000..f798d01
+--- /dev/null
++++ b/src/RunDetails.tsx
+@@ -0,0 +1,196 @@
++import { useState } from 'react';
++import {
++  BreadcrumbItem,
++  Breadcrumbs,
++  Button,
++  Dialog,
++  Field,
++  Input,
++  KeyValueItem,
++  KeyValueList,
++  RunLog,
++  RunLogEntry,
++  Status,
++  Tab,
++  TabList,
++  TabPanel,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  Tabs,
++  Text,
++} from 'magik-design-system/react';
++import { logLines, run, steps } from './run-data';
++
++interface RunDetailsProps {
++  onDeleted: () => void;
++}
++
++export function RunDetails({ onDeleted }: RunDetailsProps) {
++  const [name, setName] = useState(run.name);
++  const [draft, setDraft] = useState(run.name);
++  const [confirmOpen, setConfirmOpen] = useState(false);
++  const [copied, setCopied] = useState(false);
++
++  const draftName = draft.trim();
++
++  function copyLog() {
++    const text = logLines.map((l) => `${l.time} ${l.kind} ${l.message}`).join('\n');
++    void navigator.clipboard.writeText(text).then(() => {
++      setCopied(true);
++      window.setTimeout(() => setCopied(false), 1600);
++    });
++  }
++
++  return (
++    <main className="app">
++      <header className="details__head">
++        <Breadcrumbs label="Breadcrumbs">
++          <BreadcrumbItem href="#/">Runs</BreadcrumbItem>
++          <BreadcrumbItem>{run.id}</BreadcrumbItem>
++        </Breadcrumbs>
++        <div className="details__title">
++          <Text variant="title" as="h1">
++            {name}
++          </Text>
++          <Status tone={run.state} size="lg">
++            {run.stateLabel}
++          </Status>
++        </div>
++        <KeyValueList>
++          <KeyValueItem label="Duration" mono>
++            {run.duration}
++          </KeyValueItem>
++          <KeyValueItem label="Steps" mono>
++            {steps.length}
++          </KeyValueItem>
++          <KeyValueItem label="Retries" mono>
++            {run.retries}
++          </KeyValueItem>
++        </KeyValueList>
++      </header>
++
++      <Tabs defaultValue="overview">
++        <TabList label="Run sections" rule>
++          <Tab value="overview">Overview</Tab>
++          <Tab value="log">Log</Tab>
++          <Tab value="settings">Settings</Tab>
++        </TabList>
++
++        <TabPanel value="overview">
++          <div className="details__panel">
++            <KeyValueList>
++              <KeyValueItem label="Started" mono>
++                {run.started}
++              </KeyValueItem>
++              <KeyValueItem label="Finished" mono>
++                {run.finished}
++              </KeyValueItem>
++              <KeyValueItem label="Triggered by">{run.triggeredBy}</KeyValueItem>
++              <KeyValueItem label="Branch" mono>
++                {run.branch}
++              </KeyValueItem>
++              <KeyValueItem label="Commit" mono>
++                {run.commit}
++              </KeyValueItem>
++            </KeyValueList>
++            <Table caption="Steps of the run, in order">
++              <TableHead>
++                <TableRow>
++                  <TableHeaderCell>Step</TableHeaderCell>
++                  <TableHeaderCell>State</TableHeaderCell>
++                  <TableHeaderCell variant="num">Took</TableHeaderCell>
++                </TableRow>
++              </TableHead>
++              <TableBody>
++                {steps.map((s) => (
++                  <TableRow key={s.name}>
++                    <TableCell>{s.name}</TableCell>
++                    <TableCell>
++                      <Status tone={s.state}>{s.stateLabel}</Status>
++                    </TableCell>
++                    <TableCell variant="num">{s.duration}</TableCell>
++                  </TableRow>
++                ))}
++              </TableBody>
++            </Table>
++          </div>
++        </TabPanel>
++
++        <TabPanel value="log">
++          <div className="details__panel">
++            <div className="details__tools">
++              <Text variant="small">Last {logLines.length} lines</Text>
++              <Button onClick={copyLog}>{copied ? 'Copied' : 'Copy all'}</Button>
++            </div>
++            <section className="details__scroll" aria-label="Run log">
++              <RunLog>
++                {logLines.map((l, i) => (
++                  <RunLogEntry key={i} time={l.time} kind={l.kind}>
++                    {l.message}
++                  </RunLogEntry>
++                ))}
++              </RunLog>
++            </section>
++          </div>
++        </TabPanel>
++
++        <TabPanel value="settings">
++          <div className="details__panel">
++            <form
++              className="details__form"
++              onSubmit={(e) => {
++                e.preventDefault();
++                if (draftName) setName(draftName);
++              }}
++            >
++              <Field label="Run name" controlId="run-name" hint="Shown as the title of this page.">
++                <Input id="run-name" value={draft} onChange={(e) => setDraft(e.target.value)} />
++              </Field>
++              <div>
++                <Button type="submit" variant="primary" disabled={!draftName || draftName === name}>
++                  Save name
++                </Button>
++              </div>
++            </form>
++            <div className="details__form">
++              <Text variant="ui">Deleting a run removes it and its log.</Text>
++              <div>
++                <Button variant="danger" onClick={() => setConfirmOpen(true)}>
++                  Delete run
++                </Button>
++              </div>
++            </div>
++          </div>
++        </TabPanel>
++      </Tabs>
++
++      <Dialog
++        title={`Delete run ${run.id}?`}
++        description="This cannot be undone. The run, its steps and its log are removed."
++        open={confirmOpen}
++        onOpenChange={(next, value) => {
++          setConfirmOpen(next);
++          if (value === 'confirm') onDeleted();
++        }}
++        footer={
++          <>
++            <Button type="submit" value="cancel" data-mg-autofocus>
++              Cancel
++            </Button>
++            <Button variant="danger" type="submit" value="confirm">
++              Delete run
++            </Button>
++          </>
++        }
++      >
++        <Text variant="ui">
++          Run <Text variant="mono">{run.id}</Text> will be gone for good.
++        </Text>
++      </Dialog>
++    </main>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..fd775fd 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,42 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Run details page. */
++.details__head {
++  display: grid;
++  gap: var(--mg-space-4);
++}
++.details__title {
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: var(--mg-space-3);
++}
++.details__panel {
++  display: grid;
++  gap: var(--mg-space-5);
++  padding-top: var(--mg-space-5);
++}
++.details__tools {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--mg-space-3);
++}
++.details__scroll {
++  max-height: 280px;
++  overflow-y: auto;
++  padding: var(--mg-space-3);
++  border: var(--mg-line-w) solid var(--mg-line);
++  border-radius: var(--mg-radius-panel);
++}
++.details__form {
++  display: grid;
++  gap: var(--mg-space-3);
++}
++.app__nav {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-4);
++}
+diff --git a/src/run-data.ts b/src/run-data.ts
+new file mode 100644
+index 0000000..5a5b0f0
+--- /dev/null
++++ b/src/run-data.ts
+@@ -0,0 +1,61 @@
++// Made-up data for the run details page.
++
++export type StepState = 'done' | 'error' | 'run' | 'wait';
++
++export interface RunStep {
++  name: string;
++  state: StepState;
++  stateLabel: string;
++  duration: string;
++}
++
++export interface LogLine {
++  time: string;
++  kind: string;
++  message: string;
++}
++
++export const run = {
++  id: 'R-1048',
++  name: 'Nightly build',
++  state: 'done' as const,
++  stateLabel: 'Done',
++  duration: '04:32',
++  retries: 2,
++  started: '2026-12-14 03:12:01',
++  finished: '2026-12-14 03:16:33',
++  triggeredBy: 'Zofia Żak',
++  branch: 'main',
++  commit: '9f3c2ab',
++};
++
++export const steps: RunStep[] = [
++  { name: 'Check out', state: 'done', stateLabel: 'Done', duration: '00:08' },
++  { name: 'Install', state: 'done', stateLabel: 'Done', duration: '00:41' },
++  { name: 'Build', state: 'done', stateLabel: 'Done', duration: '01:52' },
++  { name: 'Test', state: 'done', stateLabel: 'Done', duration: '01:23' },
++  { name: 'Deploy', state: 'done', stateLabel: 'Done', duration: '00:28' },
++];
++
++export const logLines: LogLine[] = [
++  { time: '03:15:02', kind: 'test', message: 'suite api: 112 passed' },
++  { time: '03:15:09', kind: 'test', message: 'suite ui: 87 passed' },
++  { time: '03:15:14', kind: 'retry', message: 'suite export: timeout, retry 1 of 2' },
++  { time: '03:15:31', kind: 'retry', message: 'suite export: timeout, retry 2 of 2' },
++  { time: '03:15:48', kind: 'test', message: 'suite export: 41 passed' },
++  { time: '03:15:52', kind: 'test', message: 'coverage 91%' },
++  { time: '03:15:58', kind: 'deploy', message: 'packing artefact' },
++  { time: '03:16:03', kind: 'deploy', message: 'artefact 18.4 MB' },
++  { time: '03:16:05', kind: 'deploy', message: 'uploading to staging' },
++  { time: '03:16:11', kind: 'deploy', message: 'upload 25%' },
++  { time: '03:16:15', kind: 'deploy', message: 'upload 50%' },
++  { time: '03:16:19', kind: 'deploy', message: 'upload 75%' },
++  { time: '03:16:23', kind: 'deploy', message: 'upload 100%' },
++  { time: '03:16:25', kind: 'deploy', message: 'switching traffic' },
++  { time: '03:16:27', kind: 'check', message: 'health check 1 of 3 ok' },
++  { time: '03:16:29', kind: 'check', message: 'health check 2 of 3 ok' },
++  { time: '03:16:31', kind: 'check', message: 'health check 3 of 3 ok' },
++  { time: '03:16:32', kind: 'deploy', message: 'staging is live' },
++  { time: '03:16:33', kind: 'done', message: 'run finished' },
++  { time: '03:16:33', kind: 'done', message: 'notified Zofia Żak' },
++];

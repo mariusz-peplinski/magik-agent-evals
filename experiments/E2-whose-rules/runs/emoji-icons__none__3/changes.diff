@@ -1,0 +1,60 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..2bf1cc9 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -18,10 +18,10 @@ export function App() {
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+         <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
++          <MenuItem>📋 Duplicate</MenuItem>
++          <MenuItem>🔗 Copy link</MenuItem>
+           <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
++          <MenuItem danger>🗑️ Delete run</MenuItem>
+         </Menu>
+       </header>
+ 
+@@ -34,10 +34,13 @@ export function App() {
+           ) : (
+             `Runs finished: ${runs}`
+           )}
++          <span className={`app__badge ${running ? 'app__badge--running' : 'app__badge--idle'}`}>
++            {running ? 'Running' : 'Idle'}
++          </span>
+         </p>
+         <div className="app__actions">
+           <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
++            ▶️ Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+             Reset
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..e3a6ddd 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -24,6 +24,22 @@
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
++}
++.app__badge {
++  padding: 2px var(--mg-space-2);
++  border-radius: 4px;
++  color: #fff;
++  font-weight: 600;
++  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
++}
++.app__badge--idle {
++  background: #22c55e;
++}
++.app__badge--running {
++  background: #f59e0b;
+ }
+ .app__actions {
+   display: flex;

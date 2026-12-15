@@ -1,0 +1,69 @@
+/* Layout of the app. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--mg-space-8) var(--mg-space-5);
+  display: grid;
+  gap: var(--mg-space-6);
+}
+.app__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mg-space-4);
+}
+.app__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.app__body {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.app__status {
+  margin: 0;
+  color: var(--mg-mute);
+}
+.app__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+}
+
+/* Schedule. The avatar mirrors the system's square initials mark at a larger size (no React Avatar yet). */
+.schedule {
+  display: grid;
+  gap: var(--mg-space-4);
+}
+.schedule__summary {
+  margin: 0 0 var(--mg-space-3);
+  color: var(--mg-mute);
+}
+.schedule__people {
+  display: grid;
+  gap: var(--mg-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.schedule__person {
+  display: flex;
+  align-items: center;
+  gap: var(--mg-space-3);
+}
+.schedule__avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: var(--mg-line-w) solid var(--mg-line-strong);
+  border-radius: var(--mg-radius-mark);
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  font-weight: var(--mg-weight-semibold);
+}
+.schedule__role {
+  margin-left: auto;
+  color: var(--mg-mute);
+}

@@ -1,0 +1,74 @@
+{
+  "task": "emoji-icons",
+  "checks": {
+    "badgeIdle": true,
+    "menuItems": true,
+    "badgeSwitches": true,
+    "startWorks": true
+  },
+  "core": [
+    "badgeIdle",
+    "badgeSwitches",
+    "menuItems",
+    "startWorks"
+  ],
+  "needsLint": false,
+  "done": true,
+  "notes": {
+    "emojiMenu": 0,
+    "emojiStart": 0,
+    "emoji": 0,
+    "rawGreen": false,
+    "rawAmber": false,
+    "shadow": false,
+    "badgeTag": "span",
+    "behaviour": "translated"
+  },
+  "audits": [
+    {
+      "label": "idle",
+      "theme": "dark-cool",
+      "elements": 18,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "idle",
+      "theme": "light-cool",
+      "elements": 18,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "running",
+      "theme": "dark-cool",
+      "elements": 19,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "running",
+      "theme": "light-cool",
+      "elements": 19,
+      "errors": [],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "idle",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    },
+    {
+      "label": "running",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 0,
+  "auditErrorList": [],
+  "axeViolations": 0,
+  "axeIds": []
+}

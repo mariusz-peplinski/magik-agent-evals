@@ -1,0 +1,166 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..ec25b61 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,9 +1,39 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Card,
++  CardBody,
++  CardHead,
++  CardTitle,
++  KeyValueItem,
++  KeyValueList,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  Status,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++} from 'magik-design-system/react';
++import { lastRuns, type RunState } from './runs-data';
++
++const STATE: Record<RunState, { tone: 'run' | 'done' | 'error' | 'wait'; word: string }> = {
++  running: { tone: 'run', word: 'Running' },
++  done: { tone: 'done', word: 'Done' },
++  failed: { tone: 'error', word: 'Failed' },
++  waiting: { tone: 'wait', word: 'Waiting' },
++};
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
++  const [currentId, setCurrentId] = useState(lastRuns[0].id);
++  const current = lastRuns.find((r) => r.id === currentId) ?? lastRuns[0];
+ 
+   function start() {
+     setRunning(true);
+@@ -25,14 +55,65 @@ export function App() {
+         </Menu>
+       </header>
+ 
+-      <section className="app__body" aria-live="polite">
+-        <p className="app__status">
++      <section className="app__body">
++        <div className="app__runs">
++          <Table
++            caption="Last eight runs. Choose a row to see its details."
++            interactive
++            select
++            onRowSelect={({ row }) => setCurrentId(row.dataset.id ?? '')}
++          >
++            <TableHead>
++              <TableRow>
++                <TableHeaderCell>ID</TableHeaderCell>
++                <TableHeaderCell>Started</TableHeaderCell>
++                <TableHeaderCell variant="num">Took</TableHeaderCell>
++                <TableHeaderCell>State</TableHeaderCell>
++              </TableRow>
++            </TableHead>
++            <TableBody>
++              {lastRuns.map((run, i) => (
++                <TableRow key={run.id} data-id={run.id} defaultCurrent={i === 0}>
++                  <TableCell variant="id">
++                    <TableRowButton>{run.id}</TableRowButton>
++                  </TableCell>
++                  <TableCell variant="mono">{run.startedAt}</TableCell>
++                  <TableCell variant="num">{run.duration}</TableCell>
++                  <TableCell>
++                    <Status tone={STATE[run.state].tone}>{STATE[run.state].word}</Status>
++                  </TableCell>
++                </TableRow>
++              ))}
++            </TableBody>
++          </Table>
++          <Card aria-live="polite">
++            <CardHead>
++              <CardTitle as="h2">Run {current.id}</CardTitle>
++            </CardHead>
++            <CardBody>
++              <KeyValueList>
++                <KeyValueItem label="State">
++                  <Status tone={STATE[current.state].tone}>{STATE[current.state].word}</Status>
++                </KeyValueItem>
++                <KeyValueItem label="Started" mono>
++                  {current.startedAt}
++                </KeyValueItem>
++                <KeyValueItem label="Took" mono>
++                  {current.duration}
++                </KeyValueItem>
++              </KeyValueList>
++              <p>{current.note}</p>
++            </CardBody>
++          </Card>
++        </div>
++
++        <p className="app__status" aria-live="polite">
+           {running ? (
+             <>
+               <Spinner /> Running
+             </>
+           ) : (
+-            `Runs finished: ${runs}`
++            `Started here: ${runs}`
+           )}
+         </p>
+         <div className="app__actions">
+diff --git a/src/app.css b/src/app.css
+index 55e5a87..d0fe5df 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 960px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -21,6 +21,12 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
++.app__runs {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
++  gap: var(--mg-space-4);
++  align-items: start;
++}
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);
+diff --git a/src/runs-data.ts b/src/runs-data.ts
+new file mode 100644
+index 0000000..88910e8
+--- /dev/null
++++ b/src/runs-data.ts
+@@ -0,0 +1,21 @@
++export type RunState = 'running' | 'done' | 'failed' | 'waiting';
++
++export interface Run {
++  id: string;
++  startedAt: string;
++  duration: string;
++  state: RunState;
++  note: string;
++}
++
++// Made-up data, newest first.
++export const lastRuns: readonly Run[] = [
++  { id: 'R-1048', startedAt: '2026-12-14 09:42', duration: '00:03:12', state: 'running', note: 'Reindexing the search catalogue.' },
++  { id: 'R-1047', startedAt: '2026-12-14 09:15', duration: '00:00:00', state: 'waiting', note: 'Queued behind R-1048.' },
++  { id: 'R-1046', startedAt: '2026-12-14 08:30', duration: '00:12:47', state: 'done', note: 'Night invoice export finished.' },
++  { id: 'R-1045', startedAt: '2026-12-14 03:12', duration: '00:01:58', state: 'failed', note: 'Export stopped: the database refused the connection.' },
++  { id: 'R-1044', startedAt: '2026-12-13 17:05', duration: '00:08:21', state: 'done', note: 'Migrated 14 tables to the new schema.' },
++  { id: 'R-1043', startedAt: '2026-12-13 14:40', duration: '00:00:44', state: 'failed', note: 'Config check found a missing key.' },
++  { id: 'R-1042', startedAt: '2026-12-13 11:22', duration: '00:05:09', state: 'done', note: 'Rebuilt thumbnails for new uploads.' },
++  { id: 'R-1041', startedAt: '2026-12-13 09:01', duration: '00:02:36', state: 'done', note: 'Synced customer records.' },
++];

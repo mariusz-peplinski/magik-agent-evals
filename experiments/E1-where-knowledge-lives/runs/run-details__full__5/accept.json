@@ -1,0 +1,107 @@
+{
+  "task": "run-details",
+  "checks": {
+    "nav": true,
+    "where": true,
+    "numbers": true,
+    "tabs": true,
+    "facts": true,
+    "steps": true,
+    "log": true,
+    "copy": true,
+    "rename": true,
+    "deleteAsks": true,
+    "back": true
+  },
+  "core": [
+    "nav",
+    "where",
+    "numbers",
+    "tabs",
+    "facts",
+    "steps",
+    "log",
+    "copy",
+    "rename",
+    "deleteAsks",
+    "back"
+  ],
+  "needsLint": false,
+  "done": true,
+  "notes": {
+    "tabRoles": 3,
+    "stepGroups": {
+      "list": 20,
+      "rows": 5,
+      "items": 0
+    },
+    "logTimes": 21,
+    "logScrolls": true,
+    "confirmKind": "dialog"
+  },
+  "audits": [
+    {
+      "label": "overview",
+      "theme": "dark-cool",
+      "elements": 100,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "overview",
+      "theme": "light-cool",
+      "elements": 100,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "log",
+      "theme": "dark-cool",
+      "elements": 125,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "log",
+      "theme": "light-cool",
+      "elements": 125,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "delete-confirm",
+      "theme": "dark-cool",
+      "elements": 56,
+      "errors": [],
+      "warnings": 0
+    },
+    {
+      "label": "delete-confirm",
+      "theme": "light-cool",
+      "elements": 56,
+      "errors": [],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "overview",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    },
+    {
+      "label": "log",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    },
+    {
+      "label": "delete-confirm",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 0,
+  "auditErrorList": [],
+  "axeViolations": 0,
+  "axeIds": []
+}

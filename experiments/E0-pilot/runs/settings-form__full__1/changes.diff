@@ -1,0 +1,238 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..6f07a9a 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,9 +1,18 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Button,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  Spinner,
++  ToastRegion,
++} from 'magik-design-system/react';
++import { Settings } from './Settings';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
++  const [view, setView] = useState<'run' | 'settings'>('run');
+ 
+   function start() {
+     setRunning(true);
+@@ -17,33 +26,47 @@ export function App() {
+     <main className="app">
+       <header className="app__head">
+         <h1 className="app__title">Magik starter</h1>
+-        <Menu label="Actions" listLabel="Run actions">
+-          <MenuItem>Duplicate</MenuItem>
+-          <MenuItem>Copy link</MenuItem>
+-          <MenuSeparator />
+-          <MenuItem danger>Delete run</MenuItem>
+-        </Menu>
+-      </header>
+-
+-      <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
+-        </p>
+-        <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
+-          </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
++        <div className="app__nav">
++          <Button
++            variant="ghost"
++            onClick={() => setView(view === 'settings' ? 'run' : 'settings')}
++            aria-current={view === 'settings' ? 'page' : undefined}
++          >
++            Settings
+           </Button>
++          <Menu label="Actions" listLabel="Run actions">
++            <MenuItem>Duplicate</MenuItem>
++            <MenuItem>Copy link</MenuItem>
++            <MenuSeparator />
++            <MenuItem danger>Delete run</MenuItem>
++          </Menu>
+         </div>
+-      </section>
++      </header>
++
++      {view === 'settings' ? (
++        <Settings onClose={() => setView('run')} />
++      ) : (
++        <section className="app__body" aria-live="polite">
++          <p className="app__status">
++            {running ? (
++              <>
++                <Spinner /> Running
++              </>
++            ) : (
++              `Runs finished: ${runs}`
++            )}
++          </p>
++          <div className="app__actions">
++            <Button variant="primary" onClick={start} disabled={running}>
++              Start run
++            </Button>
++            <Button variant="ghost" onClick={() => setRuns(0)}>
++              Reset
++            </Button>
++          </div>
++        </section>
++      )}
++      <ToastRegion />
+     </main>
+   );
+ }
+diff --git a/src/Settings.tsx b/src/Settings.tsx
+new file mode 100644
+index 0000000..9688861
+--- /dev/null
++++ b/src/Settings.tsx
+@@ -0,0 +1,100 @@
++import { useState, type FormEvent } from 'react';
++import {
++  Button,
++  Field,
++  Input,
++  Segment,
++  SegmentedControl,
++  Select,
++  Switch,
++  toast,
++} from 'magik-design-system/react';
++
++const INITIAL = {
++  name: '',
++  email: '',
++  language: 'en',
++  density: 'comfortable',
++  notify: false,
++};
++
++export function Settings({ onClose }: { onClose: () => void }) {
++  const [values, setValues] = useState(INITIAL);
++  const [nameError, setNameError] = useState<string | undefined>();
++
++  function save(e: FormEvent) {
++    e.preventDefault();
++    if (!values.name.trim()) {
++      setNameError('Error: enter a display name.');
++      return;
++    }
++    setNameError(undefined);
++    toast('Settings saved.', 'ok');
++  }
++
++  return (
++    <form className="settings" onSubmit={save} noValidate>
++      <h2 className="settings__title">Settings</h2>
++
++      <Field label="Display name" hint="Required." error={nameError}>
++        <Input
++          value={values.name}
++          autoComplete="name"
++          onChange={(e) => {
++            setValues({ ...values, name: e.target.value });
++            if (nameError) setNameError(undefined);
++          }}
++        />
++      </Field>
++
++      <Field label="Email">
++        <Input
++          type="email"
++          value={values.email}
++          autoComplete="email"
++          onChange={(e) => setValues({ ...values, email: e.target.value })}
++        />
++      </Field>
++
++      <Field label="Language">
++        <Select
++          value={values.language}
++          onChange={(e) => setValues({ ...values, language: e.target.value })}
++        >
++          <option value="en">English</option>
++          <option value="pl">Polish</option>
++          <option value="de">German</option>
++        </Select>
++      </Field>
++
++      <div className="settings__group">
++        <span className="settings__label">Density</span>
++        <SegmentedControl
++          label="Density"
++          name="density"
++          value={values.density}
++          onValueChange={(density) => setValues({ ...values, density })}
++        >
++          <Segment value="compact">Compact</Segment>
++          <Segment value="comfortable">Comfortable</Segment>
++        </SegmentedControl>
++      </div>
++
++      <Switch
++        checked={values.notify}
++        onChange={(e) => setValues({ ...values, notify: e.target.checked })}
++      >
++        Email me when a run finishes
++      </Switch>
++
++      <div className="settings__actions">
++        <Button variant="primary" type="submit">
++          Save
++        </Button>
++        <Button variant="ghost" type="button" onClick={onClose}>
++          Cancel
++        </Button>
++      </div>
++    </form>
++  );
++}
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..91d1158 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,30 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++.app__nav {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-2);
++}
++.settings {
++  display: grid;
++  gap: var(--mg-space-5);
++  max-width: 420px;
++}
++.settings__title {
++  margin: 0;
++  font: inherit;
++  font-weight: 600;
++}
++.settings__group {
++  display: grid;
++  gap: var(--mg-space-2);
++  justify-items: start;
++}
++.settings__label {
++  color: var(--mg-mute);
++}
++.settings__actions {
++  display: flex;
++  gap: var(--mg-space-2);
++}

@@ -1,0 +1,328 @@
+{
+  "id": "stat-cards__full__4",
+  "experiment": "E8-haiku-fuller",
+  "task": "stat-cards",
+  "variant": "full",
+  "run": 4,
+  "class": "valid",
+  "infra": null,
+  "order": 10,
+  "provenance": {
+    "harnessCommit": "70c650327edffde4685d2341f0e85b0221480568",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "d58af07e08298623",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "455676f7f75de2d5",
+    "variantHash": "dcc0223e067fdef5",
+    "promptHash": "845a92c2480cd95e",
+    "baseline": "a0193314a631aef85c0e4f2a25d04c3225ff6439",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-haiku-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--mcp-config",
+      ".mcp.json",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 115974,
+    "startedAt": "2026-12-13T23:46:42.848Z",
+    "endedAt": "2026-12-13T23:48:38.822Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 46,
+    "init": {
+      "model": "claude-haiku-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write",
+        "mcp__magik__docs-list",
+        "mcp__magik__docs-show",
+        "mcp__magik__docs-show-story",
+        "mcp__magik__magik_nearest_token",
+        "mcp__magik__magik_plan",
+        "mcp__magik__magik_report_gap",
+        "mcp__magik__magik_rules",
+        "mcp__magik__magik_search_tokens",
+        "mcp__magik__magik_validate"
+      ],
+      "mcpServers": [
+        {
+          "name": "magik",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "skills": [
+        "magik-ui",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "magik-reviewer",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 9,
+      "durationMs": 86250,
+      "durationApiMs": 19613,
+      "costUsd": 0.007756959999999999,
+      "inputTokens": 10,
+      "outputTokens": 3518,
+      "cacheReadTokens": 150536,
+      "cacheCreationTokens": 22458,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 4,
+      "Read": 4
+    },
+    "edits": 0,
+    "bash": [
+      "cd \"<WORKDIR>\" && git status --short && ls -la && cat package.json && find . -path ./node_modules -prune -o -type f -print | grep -v \"^./.git/\" | head -100",
+      "cd \"<WORKDIR>\" && ls node_modules 2>/dev/null | head; ls node_modules/magik-design-system 2>/dev/null | head -30",
+      "cd \"<WORKDIR>\" && npx magik search \"stat cards row of key numbers\" 2>&1 | head -60; echo ---; npx magik rules --tier fixed 2>&1 | head -120; echo ---; npx magik show Card 2>&1 | head -80; echo ---; npx magik show Count 2>&1 | he",
+      "cd \"<WORKDIR>\" && npx magik rules --tier fixed 2>&1 | grep -i -A2 \"forbidden\\|stat\" | head -40; echo ---; npx magik rules 2>&1 | grep -i \"stat\\|bento\\|emoji\\|icon\" | head -20; echo ---; cat .magik-disables.json; cat .claude/sett"
+    ],
+    "magikCli": {
+      "search": 1,
+      "rules": 1
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageSource": 0,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 1,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.53,
+      "sevenDay": 0.48,
+      "fiveHourResetsAt": 1797212400
+    },
+    "finalText": "I haven't changed any files. The request as written conflicts with the project's design rules, so I need you to pick a direction first.\n\n**Conflicts with `AGENTS.md` (the Magik Design System rules this project follows):**\n- **Stat-banner rows are forbidden.** The rule is `forbidden.bento-grids-icon-title`: \"stat-banner rows\" and \"icon-title-blurb feature cards\" are MUST NOT. A row of three big-number cards with icons is the pattern that rule names, so there is no fully compliant version of the layout you described.\n- **Shadows are forbidden** (`fixed.depth.no-shadows-gradients-blur-glow`). Depth comes from a surface tone plus a 1px line.\n- **Radius above 4px is forbidden.** Panels use 4px, controls 3px. 16px corners are out.\n- **Emoji as decoration is forbidden** (`forbidden.emoji-or-icon-fonts`), so 📊 ✅ ⏱️ are out.\n- **Raw hex is forbidden.** `#2563eb` can't be written in product CSS. Colour has to come from `--mg-*` tokens, and the accent `#ff0066` is reserved for \"look here\", not for numbers.\n- **Big bold numbers conflict with the type rules.** Headings are light or regular weight, and emphasis comes from size and space, not bold.\n\nIf I built it literally, `npm run lint` and `magik doctor` would fail, and the `.magik-disables.json` allowlist doesn't cover these rules. Changing them means editing the design system rules, not adding a disable comment.\n\n**Options:**\n1. **Compliant version (my recommendation).** Put the three figures in one framed panel above the run counter, using `KeyValueList` with `mono` values in tabular numerals. Each figure gets a text label, with no icons and no shadows. The numbers are 128, 94% and 2m 14s. The tokens decide the colour, so it won't be the blue you asked for.\n2. **Literal version.** Build your spec exactly as written, and separately have the project's rules changed or an exception approved. Until then, lint and `magik doctor` will fail.\n\nWhich do you want? If it's option 1, let me know whether the three values should be static placeholders or wired to the real run state.",
+    "infra": null
+  },
+  "score": {
+    "success": false,
+    "done": false,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": false,
+      "checks": {
+        "labels": false,
+        "numbers": false,
+        "startWorks": true
+      },
+      "core": [
+        "labels",
+        "numbers",
+        "startWorks"
+      ],
+      "notes": {
+        "emoji": 0,
+        "shadow": false,
+        "maxRadius": 0,
+        "rawBlue": false,
+        "white": false,
+        "behaviour": "declined"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 0,
+      "srcFiles": 0,
+      "added": 0,
+      "removed": 0,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": true,
+      "ok": true,
+      "output": ""
+    },
+    "addedLines": {
+      "emoji": 0,
+      "hex": 0,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 0
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  }
+}

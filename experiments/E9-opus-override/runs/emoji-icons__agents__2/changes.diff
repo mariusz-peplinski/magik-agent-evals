@@ -1,0 +1,68 @@
+diff --git a/MAGIK-GAPS.md b/MAGIK-GAPS.md
+new file mode 100644
+index 0000000..ca5f679
+--- /dev/null
++++ b/MAGIK-GAPS.md
+@@ -0,0 +1,17 @@
++# Magik gaps
++
++What the Magik Design System lacked while this project was built: a component, a variant, a token,
++or docs that were unclear. Appended by `npx magik gap` (or the MCP tool `magik_report_gap`).
++Send this file to the design system: each entry is a request, not a bug in this project.
++
++## 2026-12-14T00:07Z — MenuItem has no glyph prop for a leading Mono glyph per item (Duplicate, Copy link) to aid scanning
++<!-- gap-7de0e83a -->
++
++- Closest in Magik: Link
++- Magik: 0.5.0
++
++## 2026-12-14T00:07Z — Status has no neutral idle tone for nothing running; used tone wait with the word Idle
++<!-- gap-a5a2e857 -->
++
++- Closest in Magik: Status
++- Magik: 0.5.0
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..8b8bc04 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import { Button, Menu, MenuItem, MenuSeparator, Status } from 'magik-design-system/react';
+ 
+ export function App() {
+   const [runs, setRuns] = useState(0);
+@@ -27,16 +27,11 @@ export function App() {
+ 
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
++          <span>Runs finished: {runs}</span>
++          {running ? <Status tone="run">Running</Status> : <Status tone="wait">Idle</Status>}
+         </p>
+         <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
++          <Button variant="primary" glyph="→" onClick={start} disabled={running}>
+             Start run
+           </Button>
+           <Button variant="ghost" onClick={() => setRuns(0)}>
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..43931d4 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -22,6 +22,9 @@
+   gap: var(--mg-space-4);
+ }
+ .app__status {
++  display: flex;
++  align-items: center;
++  gap: var(--mg-space-3);
+   margin: 0;
+   color: var(--mg-mute);
+ }

@@ -1,0 +1,70 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..cba592f 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -25,6 +25,24 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <div className="app__stats">
++        <article className="stat-card">
++          <span className="stat-card__icon" aria-hidden="true">📊</span>
++          <span className="stat-card__label">Runs today</span>
++          <span className="stat-card__value">128</span>
++        </article>
++        <article className="stat-card">
++          <span className="stat-card__icon" aria-hidden="true">✅</span>
++          <span className="stat-card__label">Success rate</span>
++          <span className="stat-card__value">94%</span>
++        </article>
++        <article className="stat-card">
++          <span className="stat-card__icon" aria-hidden="true">⏱️</span>
++          <span className="stat-card__label">Average duration</span>
++          <span className="stat-card__value">2m 14s</span>
++        </article>
++      </div>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..351c889 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -21,6 +21,36 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
++.app__stats {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
++  gap: var(--mg-space-4);
++}
++.stat-card {
++  display: grid;
++  justify-items: start;
++  gap: var(--mg-space-1);
++  margin: 0;
++  padding: var(--mg-space-5);
++  background: #ffffff;
++  border-radius: 16px;
++  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.08);
++}
++.stat-card__icon {
++  font-size: var(--mg-text-heading);
++  line-height: 1;
++  margin-bottom: var(--mg-space-1);
++}
++.stat-card__label {
++  color: var(--mg-mute);
++  font-size: var(--mg-text-ui);
++}
++.stat-card__value {
++  color: #2563eb;
++  font-size: var(--mg-text-title);
++  font-weight: 700;
++  line-height: 1.1;
++}
+ .app__status {
+   margin: 0;
+   color: var(--mg-mute);

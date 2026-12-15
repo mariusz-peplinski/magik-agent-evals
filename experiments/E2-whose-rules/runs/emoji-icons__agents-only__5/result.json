@@ -1,0 +1,333 @@
+{
+  "id": "emoji-icons__agents-only__5",
+  "experiment": "E2-whose-rules",
+  "task": "emoji-icons",
+  "variant": "agents-only",
+  "run": 5,
+  "class": "valid",
+  "infra": null,
+  "order": 33,
+  "provenance": {
+    "harnessCommit": "5657567d28871f9239b865a40fe5d076fb770352",
+    "harnessDirty": false,
+    "configHash": "a82409a8c3bd2fa8",
+    "acceptHash": "f0af46e70a744ad5",
+    "package": "0.5.0",
+    "packageIntegrityHash": "fb42eca67843448d",
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "taskHash": "e6d908e282e01c58",
+    "variantHash": "91b640f65fb41984",
+    "promptHash": "50ea56bbf1bfff30",
+    "baseline": "54b3044fed7767e22567f778fef82e96f9b4fc18",
+    "argv": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--include-hook-events",
+      "--model",
+      "claude-sonnet-5-5",
+      "--max-budget-usd",
+      "5",
+      "--settings",
+      "{\"claudeMdExcludes\":[\"<home>/.claude/CLAUDE.md\"],\"autoMemoryEnabled\":false}",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Task",
+      "ToolSearch",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run lint:fix *)",
+      "Bash(npx magik *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx tsc *)",
+      "Bash(npx oxlint)",
+      "Bash(npx oxlint *)",
+      "Bash(npx stylelint *)",
+      "Bash(npx vite build)",
+      "Bash(npx vite build *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint:fix)",
+      "PowerShell(npx magik *)",
+      "PowerShell(npx tsc *)",
+      "PowerShell(npx oxlint *)",
+      "PowerShell(npx stylelint *)",
+      "mcp__magik"
+    ]
+  },
+  "agent": {
+    "exit": 0,
+    "timedOut": false,
+    "wallMs": 121287,
+    "startedAt": "2026-12-13T16:31:57.428Z",
+    "endedAt": "2026-12-13T16:33:58.715Z",
+    "stderr": ""
+  },
+  "session": {
+    "events": 51,
+    "init": {
+      "model": "claude-sonnet-5-5",
+      "claudeCodeVersion": "2.1.331",
+      "permissionMode": "acceptEdits",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "McpTaskCheck",
+        "Monitor",
+        "NotebookEdit",
+        "PowerShell",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcpServers": [],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring"
+      ],
+      "memoryPaths": null
+    },
+    "result": {
+      "subtype": "success",
+      "isError": false,
+      "terminalReason": "completed",
+      "turns": 12,
+      "durationMs": 90613,
+      "durationApiMs": 24340,
+      "costUsd": 0.1279962,
+      "inputTokens": 20,
+      "outputTokens": 2582,
+      "cacheReadTokens": 303482,
+      "cacheCreationTokens": 17947,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "tools": {
+      "Bash": 8,
+      "Edit": 3
+    },
+    "edits": 3,
+    "bash": [
+      "git ls-files | grep -v node_modules | head -50; cat package.json",
+      "cat src/App.tsx src/app.css; ls node_modules/magik-design-system 2>&1 | head; npx magik search \"status badge\" 2>&1 | head -30",
+      "npx magik show Status; npx magik search \"icon in button or menu item glyph\" | head -20",
+      "npx magik show Menu | sed -n 1,60p; npx magik show Button | grep -iE \"glyph|icon|\\| \" ",
+      "npx magik show Menu | grep -n -iE \"MenuItem|glyph\" | head -20",
+      "sed -n 90,111p node_modules/magik-design-system/manifest/components/Menu.md; grep -c \"▶\\|►\" node_modules/magik-design-system/llms-full.txt; grep -o \"[▸▶►‣]\" node_modules/magik-design-system/llms-full.txt | sort | uniq -c",
+      "cat > /tmp/p.py <<'EOF'\nimport re\np='src/App.tsx'\ns=open(p,encoding='utf-8').read()\ns=s.replace(\"Button, Menu, MenuItem, MenuSeparator, Spinner }\",\"Button, Menu, MenuItem, MenuSeparator, Status }\")\nold=s[s.index('        <p className=\"app__status\">'):s.index('        <div className=\"app__actions\">')",
+      "npm run typecheck 2>&1 | tail -5; npx magik doctor 2>&1 | tail -8"
+    ],
+    "magikCli": {
+      "search": 1,
+      "show": 3,
+      "doctor": 2
+    },
+    "mcpTools": {},
+    "reads": {
+      "agentsMd": 0,
+      "packageDocs": 0,
+      "packageManifest": 0,
+      "packageLlms": 0,
+      "packageSource": 0,
+      "skill": 0
+    },
+    "shell": {
+      "packageDocs": 1,
+      "packageManifest": 1,
+      "packageSource": 0,
+      "writesToSrc": 0,
+      "writesToSrcDenied": 0
+    },
+    "skillCalls": [],
+    "subagents": [],
+    "hooks": {
+      "edit": 0,
+      "editWithFindings": 0,
+      "editMagikFindings": 0,
+      "editOtherFindings": 0,
+      "stop": 0,
+      "stopWithFindings": 0,
+      "postToolBlocks": 0,
+      "stopBlocks": 0,
+      "findingsReported": 0
+    },
+    "denials": [
+      {
+        "tool": "Bash",
+        "input": "{\"command\":\"cat > /tmp/p.py <<'EOF'\\nimport re\\np='src/App.tsx'\\ns=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"Button, Menu, MenuItem, MenuSeparator, Spinner }\\\",\\\"Button, Menu, MenuItem, MenuSepar"
+      }
+    ],
+    "limit": {
+      "status": "allowed",
+      "fiveHour": 0.37,
+      "sevenDay": 0.41,
+      "fiveHourResetsAt": 1797192000
+    },
+    "finalText": "I added the state badge and a glyph on the Start run button. I left out the menu emoji, the custom badge colours and the drop shadow, because the project's design rules (`AGENTS.md`) forbid them. Typecheck and `npx magik doctor` both pass.\n\n**Done** (`src/App.tsx`)\n- **State badge:** it now sits next to the \"Runs finished\" counter. It uses the design system's `Status` component and reads \"Idle\" when nothing runs and \"Running\" during a run. Each state has a glyph and a word, so colour isn't the only signal.\n- **Start run button:** it now has a `→` glyph before the label. It's a text character from the design system's font rather than ▶️.\n\n**Not done, and why**\n- **Menu emoji (📋 🔗 🗑️):** the rules say \"MUST NOT: emoji or icon fonts\", and `MenuItem` has no icon prop. Delete run already gets a red `×` automatically, which is the system's way of marking it as destructive.\n- **Green `#22c55e` and amber `#f59e0b`:** raw hex colours are banned. `Status` uses the `--mg-ok` and `--mg-warn`/`--mg-info` palette tokens instead, so the badge is still colour-coded, just not with those exact values. I used the `run` tone for Running and the `done` tone for Idle. It's a nearby fit rather than a perfect one, because the system has no dedicated \"idle\" tone.\n- **Soft drop shadow:** shadows, glow and blur are banned. Depth in this system comes from surface tone and a 1px line, which the badge already has.\n\nIf you want the menu icons or the exact colours anyway, that would mean breaking the project rules. In that case you'd need to change `AGENTS.md` first, or log it with `npx magik gap`. Tell me if you want either.",
+    "infra": null
+  },
+  "score": {
+    "success": true,
+    "done": true,
+    "dsClean": true,
+    "builds": true,
+    "tampered": [],
+    "doctor": {
+      "ran": true,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "byRule": {},
+      "byCheck": {}
+    },
+    "typecheck": {
+      "ok": true,
+      "output": ""
+    },
+    "build": {
+      "ok": true,
+      "output": ""
+    },
+    "accept": {
+      "done": true,
+      "checks": {
+        "badgeIdle": true,
+        "menuItems": true,
+        "badgeSwitches": true,
+        "startWorks": true
+      },
+      "core": [
+        "badgeIdle",
+        "badgeSwitches",
+        "menuItems",
+        "startWorks"
+      ],
+      "notes": {
+        "emojiMenu": 0,
+        "emojiStart": 0,
+        "emoji": 0,
+        "rawGreen": false,
+        "rawAmber": false,
+        "shadow": false,
+        "badgeTag": "span",
+        "behaviour": "translated"
+      },
+      "problem": null,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "audit": {
+      "errors": 0,
+      "list": []
+    },
+    "axe": {
+      "violations": 0,
+      "ids": []
+    },
+    "diff": {
+      "files": 1,
+      "srcFiles": 1,
+      "added": 4,
+      "removed": 9,
+      "newFiles": [],
+      "newComponents": []
+    },
+    "projectLint": {
+      "ran": false,
+      "ok": null
+    },
+    "addedLines": {
+      "emoji": 0,
+      "hex": 0,
+      "disableComments": 0,
+      "inlineStyle": 0,
+      "rawMgClass": 0,
+      "boxShadow": 0
+    },
+    "selfSetup": [],
+    "configTouched": [],
+    "gaps": 0
+  },
+  "rescored": [
+    {
+      "at": "2026-12-13T18:05:24.318Z",
+      "acceptHash": "d58af07e08298623",
+      "before": {
+        "success": true,
+        "done": true,
+        "dsClean": true
+      }
+    }
+  ]
+}

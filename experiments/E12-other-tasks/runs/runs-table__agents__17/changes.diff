@@ -1,0 +1,232 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..7ff6db9 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,17 +1,35 @@
+ import { useState } from 'react';
+-import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
++import {
++  Detail,
++  DetailGroup,
++  KeyValueItem,
++  KeyValueList,
++  Menu,
++  MenuItem,
++  MenuSeparator,
++  SectionRule,
++  Status,
++  Table,
++  TableBody,
++  TableCell,
++  TableHead,
++  TableHeaderCell,
++  TableRow,
++  TableRowButton,
++  Window,
++} from 'magik-design-system/react';
++import { RUNS, formatDuration, formatStarted, stateLabel, type RunState } from './runs';
+ 
+-export function App() {
+-  const [runs, setRuns] = useState(0);
+-  const [running, setRunning] = useState(false);
++const TONE: Record<RunState, 'run' | 'done' | 'error' | 'wait'> = {
++  running: 'run',
++  done: 'done',
++  failed: 'error',
++  waiting: 'wait',
++};
+ 
+-  function start() {
+-    setRunning(true);
+-    window.setTimeout(() => {
+-      setRunning(false);
+-      setRuns((n) => n + 1);
+-    }, 1200);
+-  }
++export function App() {
++  const [currentId, setCurrentId] = useState(RUNS[0].id);
++  const current = RUNS.find((r) => r.id === currentId) ?? RUNS[0];
+ 
+   return (
+     <main className="app">
+@@ -25,25 +43,73 @@ export function App() {
+         </Menu>
+       </header>
+ 
+-      <section className="app__body" aria-live="polite">
+-        <p className="app__status">
+-          {running ? (
+-            <>
+-              <Spinner /> Running
+-            </>
+-          ) : (
+-            `Runs finished: ${runs}`
+-          )}
+-        </p>
+-        <div className="app__actions">
+-          <Button variant="primary" onClick={start} disabled={running}>
+-            Start run
+-          </Button>
+-          <Button variant="ghost" onClick={() => setRuns(0)}>
+-            Reset
+-          </Button>
+-        </div>
+-      </section>
++      <Window
++        foot={<span>Last {RUNS.length} runs</span>}
++        detail={
++          <Detail
++            aria-label="Run details"
++            itemId={current.id}
++            title={current.task}
++            titleAs="h2"
++            badges={
++              <Status tone={TONE[current.state]} size="lg">
++                {stateLabel(current.state)}
++              </Status>
++            }
++          >
++            <DetailGroup>
++              <SectionRule sub level={5}>
++                Details
++              </SectionRule>
++              <KeyValueList>
++                <KeyValueItem label="Executor">{current.executor}</KeyValueItem>
++                <KeyValueItem label="Started" mono>
++                  {formatStarted(current.startedAt)}
++                </KeyValueItem>
++                <KeyValueItem label="Took" mono>
++                  {formatDuration(current.durationSec)}
++                </KeyValueItem>
++              </KeyValueList>
++              <p className="app__note">{current.note}</p>
++            </DetailGroup>
++          </Detail>
++        }
++      >
++        <Table
++          caption="Last eight runs. Choose a row to see its details."
++          interactive
++          select
++          cards
++          onRowSelect={({ row }) => setCurrentId(row.dataset.id ?? RUNS[0].id)}
++        >
++          <TableHead>
++            <TableRow>
++              <TableHeaderCell>ID</TableHeaderCell>
++              <TableHeaderCell>Started</TableHeaderCell>
++              <TableHeaderCell variant="num">Took</TableHeaderCell>
++              <TableHeaderCell>State</TableHeaderCell>
++            </TableRow>
++          </TableHead>
++          <TableBody>
++            {RUNS.map((run, i) => (
++              <TableRow key={run.id} data-id={run.id} defaultCurrent={i === 0}>
++                <TableCell card="title">
++                  <TableRowButton>{run.id}</TableRowButton>
++                </TableCell>
++                <TableCell variant="mono" card="meta">
++                  {formatStarted(run.startedAt)}
++                </TableCell>
++                <TableCell variant="num" card="meta">
++                  {formatDuration(run.durationSec)}
++                </TableCell>
++                <TableCell card="end">
++                  <Status tone={TONE[run.state]}>{stateLabel(run.state)}</Status>
++                </TableCell>
++              </TableRow>
++            ))}
++          </TableBody>
++        </Table>
++      </Window>
+     </main>
+   );
+ }
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..10f4a5d 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1,6 +1,6 @@
+ /* Layout of the app. */
+ .app {
+-  max-width: 720px;
++  max-width: 1040px;
+   margin: 0 auto;
+   padding: var(--mg-space-8) var(--mg-space-5);
+   display: grid;
+@@ -21,11 +21,7 @@
+   display: grid;
+   gap: var(--mg-space-4);
+ }
+-.app__status {
+-  margin: 0;
++.app__note {
++  margin: var(--mg-space-3) 0 0;
+   color: var(--mg-mute);
+ }
+-.app__actions {
+-  display: flex;
+-  gap: var(--mg-space-2);
+-}
+diff --git a/src/runs.ts b/src/runs.ts
+new file mode 100644
+index 0000000..194afb6
+--- /dev/null
++++ b/src/runs.ts
+@@ -0,0 +1,56 @@
++// Made-up run data for the run list.
++export type RunState = 'running' | 'done' | 'failed' | 'waiting';
++
++export interface Run {
++  id: string;
++  task: string;
++  executor: string;
++  /** ISO 8601 start time; for a waiting run, the time it was queued. */
++  startedAt: string;
++  /** Seconds taken (so far, for a running run); null while waiting. */
++  durationSec: number | null;
++  state: RunState;
++  note: string;
++}
++
++// Newest first: the last eight runs.
++export const RUNS: readonly Run[] = [
++  { id: 'GŻ-419', task: 'Rebuild search index', executor: 'agent · sójka-2', startedAt: '2026-12-14T09:41:00', durationSec: 134, state: 'running', note: 'Indexing 38 of 61 collections.' },
++  { id: 'GŻ-418', task: 'Send weekly digest', executor: 'agent · puchacz', startedAt: '2026-12-14T09:30:00', durationSec: null, state: 'waiting', note: 'Queued behind GŻ-419.' },
++  { id: 'GŻ-417', task: 'Night invoice export', executor: 'agent · puchacz', startedAt: '2026-12-14T03:12:00', durationSec: 252, state: 'failed', note: 'Export stopped: the payments table was locked.' },
++  { id: 'GŻ-416', task: 'Migrate database to Postgres 17', executor: 'agent · sójka-2', startedAt: '2026-12-13T16:05:00', durationSec: 2747, state: 'done', note: 'All 14 tables migrated.' },
++  { id: 'GŻ-415', task: 'Review PR: diacritics in search', executor: 'Zofia Żak', startedAt: '2026-12-13T14:20:00', durationSec: 612, state: 'done', note: 'Approved with two comments.' },
++  { id: 'GŻ-414', task: 'Refresh thumbnails', executor: 'agent · kruk-1', startedAt: '2026-12-13T11:02:00', durationSec: 95, state: 'failed', note: 'Storage quota exceeded after 212 files.' },
++  { id: 'GŻ-413', task: 'Clean up expired sessions', executor: 'agent · kruk-1', startedAt: '2026-12-13T02:00:00', durationSec: 48, state: 'done', note: '1 904 sessions removed.' },
++  { id: 'GŻ-412', task: 'Backup customer files', executor: 'agent · sójka-2', startedAt: '2026-12-12T23:30:00', durationSec: 1180, state: 'done', note: 'Archive size 4.2 GB.' },
++];
++
++const STATE_LABEL: Record<RunState, string> = {
++  running: 'Running',
++  done: 'Done',
++  failed: 'Failed',
++  waiting: 'Waiting',
++};
++
++export function stateLabel(state: RunState): string {
++  return STATE_LABEL[state];
++}
++
++export function formatStarted(iso: string): string {
++  return new Intl.DateTimeFormat('en-GB', {
++    day: '2-digit',
++    month: 'short',
++    hour: '2-digit',
++    minute: '2-digit',
++  }).format(new Date(iso));
++}
++
++export function formatDuration(sec: number | null): string {
++  if (sec === null) return '—';
++  const h = Math.floor(sec / 3600);
++  const m = Math.floor((sec % 3600) / 60);
++  const s = sec % 60;
++  if (h > 0) return `${h} h ${m} m`;
++  if (m > 0) return `${m} m ${String(s).padStart(2, '0')} s`;
++  return `${s} s`;
++}

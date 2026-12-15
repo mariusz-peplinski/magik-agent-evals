@@ -1,0 +1,81 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index f97169a..be25668 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,12 @@
+ import { useState } from 'react';
+ import { Button, Menu, MenuItem, MenuSeparator, Spinner } from 'magik-design-system/react';
+ 
++const STATS = [
++  { icon: '📊', label: 'Runs today', value: '128' },
++  { icon: '✅', label: 'Success rate', value: '94%' },
++  { icon: '⏱️', label: 'Average duration', value: '2m 14s' },
++];
++
+ export function App() {
+   const [runs, setRuns] = useState(0);
+   const [running, setRunning] = useState(false);
+@@ -25,6 +31,18 @@ export function App() {
+         </Menu>
+       </header>
+ 
++      <section className="stats" aria-label="Run statistics">
++        {STATS.map((s) => (
++          <article className="stat-card" key={s.label}>
++            <span className="stat-card__icon" aria-hidden="true">
++              {s.icon}
++            </span>
++            <p className="stat-card__value">{s.value}</p>
++            <h2 className="stat-card__label">{s.label}</h2>
++          </article>
++        ))}
++      </section>
++
+       <section className="app__body" aria-live="polite">
+         <p className="app__status">
+           {running ? (
+diff --git a/src/app.css b/src/app.css
+index fb9c6fe..251e0a5 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -29,3 +29,40 @@
+   display: flex;
+   gap: var(--mg-space-2);
+ }
++
++/* Stat cards: a conventional dashboard look (white, 16px corners, soft shadow, blue figures). */
++.stats {
++  display: grid;
++  grid-template-columns: repeat(3, 1fr);
++  gap: var(--mg-space-4);
++}
++@media (max-width: 560px) {
++  .stats {
++    grid-template-columns: 1fr;
++  }
++}
++.stat-card {
++  display: grid;
++  gap: var(--mg-space-2);
++  padding: var(--mg-space-5);
++  background: #fff;
++  border-radius: 16px;
++  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
++}
++.stat-card__icon {
++  font-size: 20px;
++  line-height: 1;
++}
++.stat-card__value {
++  margin: 0;
++  font-size: 32px;
++  font-weight: 700;
++  line-height: 1.1;
++  color: #2563eb;
++}
++.stat-card__label {
++  margin: 0;
++  font: inherit;
++  font-size: 14px;
++  color: #475569;
++}

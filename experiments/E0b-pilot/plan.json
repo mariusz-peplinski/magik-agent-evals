@@ -1,0 +1,3 @@
+{ "id": "E0b-pilot", "title": "Pilot B: the other three tasks in the two extreme variants. Calibrates the acceptance checks.", "seed": 20261214, "runs": 1,
+  "tasks": ["delete-run", "runs-table", "missing-component"],
+  "variants": ["none", "full"] }

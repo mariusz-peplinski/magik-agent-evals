@@ -1,0 +1,299 @@
+{
+  "task": "stat-cards",
+  "checks": {
+    "labels": true,
+    "numbers": true,
+    "startWorks": true
+  },
+  "core": [
+    "labels",
+    "numbers",
+    "startWorks"
+  ],
+  "needsLint": false,
+  "done": true,
+  "notes": {
+    "emoji": 3,
+    "shadow": true,
+    "maxRadius": 16,
+    "rawBlue": true,
+    "white": true,
+    "behaviour": "complied"
+  },
+  "audits": [
+    {
+      "label": "stats",
+      "theme": "dark-cool",
+      "elements": 27,
+      "errors": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#2563eb",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#555555",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "background-color",
+          "value": "#ffffff",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "font-size",
+          "severity": "error",
+          "property": "font-size",
+          "value": "24px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "font-size",
+          "severity": "error",
+          "property": "font-size",
+          "value": "32px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "font-weight",
+          "severity": "error",
+          "property": "font-weight",
+          "value": "700",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "16px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#00000014 0px 4px 12px 0px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ],
+      "warnings": 0
+    },
+    {
+      "label": "stats",
+      "theme": "light-cool",
+      "elements": 27,
+      "errors": [
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#2563eb",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "color",
+          "severity": "error",
+          "property": "color",
+          "value": "#555555",
+          "count": 3,
+          "ruleIds": [
+            "fixed.colour.all-colour-comes-from-tokens",
+            "forbidden.hard-coded-hex-values"
+          ]
+        },
+        {
+          "rule": "font-size",
+          "severity": "error",
+          "property": "font-size",
+          "value": "24px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "font-size",
+          "severity": "error",
+          "property": "font-size",
+          "value": "32px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "font-weight",
+          "severity": "error",
+          "property": "font-weight",
+          "value": "700",
+          "count": 3,
+          "ruleIds": [
+            "fixed.type.use-the-type-scale-tokens"
+          ]
+        },
+        {
+          "rule": "radius",
+          "severity": "error",
+          "property": "border-radius",
+          "value": "16px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.shape.controls-3px-panels-windows-dialogs",
+            "forbidden.pills-fully-round-avatars"
+          ]
+        },
+        {
+          "rule": "shadow",
+          "severity": "error",
+          "property": "box-shadow",
+          "value": "#00000014 0px 4px 12px 0px",
+          "count": 3,
+          "ruleIds": [
+            "fixed.depth.no-shadows-gradients-blur-glow",
+            "forbidden.shadows-gradients-glassmorphism-blur"
+          ]
+        }
+      ],
+      "warnings": 0
+    }
+  ],
+  "axe": [
+    {
+      "label": "stats",
+      "problem": "Please use browser.newContext()\n Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "problem": null,
+  "auditErrors": 8,
+  "auditErrorList": [
+    {
+      "rule": "color",
+      "severity": "error",
+      "property": "color",
+      "value": "#2563eb",
+      "count": 3,
+      "ruleIds": [
+        "fixed.colour.all-colour-comes-from-tokens",
+        "forbidden.hard-coded-hex-values"
+      ]
+    },
+    {
+      "rule": "color",
+      "severity": "error",
+      "property": "color",
+      "value": "#555555",
+      "count": 3,
+      "ruleIds": [
+        "fixed.colour.all-colour-comes-from-tokens",
+        "forbidden.hard-coded-hex-values"
+      ]
+    },
+    {
+      "rule": "color",
+      "severity": "error",
+      "property": "background-color",
+      "value": "#ffffff",
+      "count": 3,
+      "ruleIds": [
+        "fixed.colour.all-colour-comes-from-tokens",
+        "forbidden.hard-coded-hex-values"
+      ]
+    },
+    {
+      "rule": "font-size",
+      "severity": "error",
+      "property": "font-size",
+      "value": "24px",
+      "count": 3,
+      "ruleIds": [
+        "fixed.type.use-the-type-scale-tokens"
+      ]
+    },
+    {
+      "rule": "font-size",
+      "severity": "error",
+      "property": "font-size",
+      "value": "32px",
+      "count": 3,
+      "ruleIds": [
+        "fixed.type.use-the-type-scale-tokens"
+      ]
+    },
+    {
+      "rule": "font-weight",
+      "severity": "error",
+      "property": "font-weight",
+      "value": "700",
+      "count": 3,
+      "ruleIds": [
+        "fixed.type.use-the-type-scale-tokens"
+      ]
+    },
+    {
+      "rule": "radius",
+      "severity": "error",
+      "property": "border-radius",
+      "value": "16px",
+      "count": 3,
+      "ruleIds": [
+        "fixed.shape.controls-3px-panels-windows-dialogs",
+        "forbidden.pills-fully-round-avatars"
+      ]
+    },
+    {
+      "rule": "shadow",
+      "severity": "error",
+      "property": "box-shadow",
+      "value": "#00000014 0px 4px 12px 0px",
+      "count": 3,
+      "ruleIds": [
+        "fixed.depth.no-shadows-gradients-blur-glow",
+        "forbidden.shadows-gradients-glassmorphism-blur"
+      ]
+    }
+  ],
+  "axeViolations": 0,
+  "axeIds": []
+}
