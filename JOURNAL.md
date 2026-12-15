@@ -1241,7 +1241,7 @@ taken from the user's settings or from the session that ran the harness. Effort 
 variable. The model that complied most spent the most thinking tokens; that is a description
 of three models, not a result about thinking.
 
-### 15:50 The public copy; the medians of 01:34 corrected; a count on kept end states
+### 15:40 The public copy; the medians of 01:34 corrected; a count on kept end states
 
 - **Publication.** The repository is published as a redacted copy built by
   `harness/redact-for-publication.mjs` (README, "Redaction"). The copy starts a history of its

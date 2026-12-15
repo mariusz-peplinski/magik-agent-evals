@@ -50,9 +50,10 @@ The twelve characters inside `<…>` are the start of a SHA-256 hash computed fr
 ## History
 
 The history of this repository starts at its publication. `HISTORY.md` lists the commits of
-the working repository with their times and subjects. The `harnessCommit` and `baseline` of a
-run's `result.json`, and the commits that the protocol and the journal mention, are hashes
-from that list.
+the working repository with their times and subjects. The `harnessCommit` of a run's
+`result.json` is a hash from that list. Its `baseline` is the commit of the run's own working
+copy, made before the agent started, and exists nowhere else. The other hashes in the journal
+and the findings are commits of the design system and of the starter project.
 
 ## Licence
 
