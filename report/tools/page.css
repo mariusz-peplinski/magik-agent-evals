@@ -1,0 +1,17 @@
+/* Page layout of the two standalone pages. Colours, sizes and spacing come from Magik tokens only. */
+.top { display: flex; justify-content: space-between; align-items: center; gap: var(--mg-space-4); max-width: 860px; margin: 0 auto; padding: var(--mg-space-4) var(--mg-space-5); }
+.top__mark { font-family: var(--mg-font-mono); font-size: var(--mg-text-small); line-height: var(--mg-leading-small); color: var(--mg-mute); }
+.page { max-width: 860px; margin: 0 auto; padding: var(--mg-space-5) var(--mg-space-5) var(--mg-space-9); }
+.page .mg-prose { max-width: none; }
+.lead { font-size: var(--mg-text-lead); line-height: var(--mg-leading-lead); color: var(--mg-ink-2); }
+.toc { border-top: var(--mg-line-w) solid var(--mg-line); border-bottom: var(--mg-line-w) solid var(--mg-line); padding: var(--mg-space-4) 0; margin: var(--mg-space-6) 0; }
+.toc__label { font-family: var(--mg-font-mono); font-size: var(--mg-text-small); line-height: var(--mg-leading-small); color: var(--mg-mute); text-transform: uppercase; letter-spacing: var(--mg-tracking-caps); margin: 0 0 var(--mg-space-2); }
+.toc ol { margin: 0; padding-left: var(--mg-space-5); columns: 2; column-gap: var(--mg-space-6); font-size: var(--mg-text-ui); line-height: var(--mg-leading-ui); }
+.toc li { margin: 0 0 var(--mg-space-1); break-inside: avoid; }
+@media (max-width: 640px) {
+  .page, .top { padding-left: var(--mg-space-4); padding-right: var(--mg-space-4); }
+  .toc ol { columns: 1; }
+}
+@media print {
+  .top { display: none; }
+}

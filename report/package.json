@@ -1,0 +1,9 @@
+{
+  "name": "magik-agent-evals-report",
+  "private": true,
+  "type": "module",
+  "description": "Sources and build of the report and the article about the study in this repository",
+  "dependencies": {
+    "marked": "^18.4.1"
+  }
+}

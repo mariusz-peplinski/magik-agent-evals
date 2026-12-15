@@ -1,3 +1,9 @@
 node_modules/
 subject/dist/
 *.log
+report/paper/paper.html
+report/article/preview*.html
+report/article/index.md
+report/article/index.en.md
+report/article/images/
+report/package-lock.json

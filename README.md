@@ -4,6 +4,10 @@ Experiments on one question: which parts of a project's set-up make a coding age
 the [Magik design system](https://github.com/mariusz-peplinski/magik-design-system) instead of
 around it, and what does each part cost?
 
+The results: [the full report](https://cyrkumfleks.pl/en/reports/coding-agent-design-system/) and a shorter
+[article](https://cyrkumfleks.pl/en/articles/coding-agents-design-system/) ([po polsku](https://cyrkumfleks.pl/artykuly/agenci-ai-design-system/)). Their sources and the tools that build them
+are in `report/`.
+
 - `PROTOCOL.md`: the question, the variants, the outcomes and the analysis plan, written before
   the first scored session. Changes are appended as dated amendments.
 - `JOURNAL.md`: the lab notebook, in order of time: what was run, what was seen, what was decided.
@@ -58,9 +62,11 @@ and the findings are commits of the design system and of the starter project.
 ## Licence
 
 The code is under the MIT licence, see `LICENSE`: `harness/`, `subject/`, `controls/`,
-`overlays/`, and the scripts and package sources an experiment keeps beside its `plan.json`.
+`overlays/`, `report/tools/`, and the scripts and package sources an experiment keeps beside its
+`plan.json`.
 The protocol, the journal, the findings, the ledger, the tasks and everything under
-`experiments/*/runs/`, with the analyses built from it, are under
+`experiments/*/runs/`, with the analyses built from it, and the texts, figures and screenshots of
+`report/`, are under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The records of a session quote what the agent read and ran: files of npm packages, output of

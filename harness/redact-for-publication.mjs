@@ -225,7 +225,9 @@ function build(source, target) {
   const readme = fs.readFileSync(readmeFile, 'utf8');
   const notPublic = /\n\*\*Not public\.\*\*[^]*?(?=\n\s*\n|\s*$)/;
   if (!notPublic.test(readme)) throw new Error('README.md has no "Not public" paragraph to remove');
-  fs.writeFileSync(readmeFile, `${readme.replace(notPublic, '').trimEnd()}\n\n${README_SECTIONS}`);
+  const opening = 'around it, and what does each part cost?\n';
+  if (!readme.includes(opening)) throw new Error('README.md: the opening paragraph has changed, so the links to the results have no place');
+  fs.writeFileSync(readmeFile, `${readme.replace(notPublic, '').replace(opening, `${opening}\n${README_RESULTS}`).trimEnd()}\n\n${README_SECTIONS}`);
   const licenceFile = path.join(target, 'LICENSE');
   if (!fs.existsSync(licenceFile)) fs.writeFileSync(licenceFile, LICENCE);
   const self = path.join(target, 'harness', path.basename(fileURLToPath(import.meta.url)));
@@ -246,6 +248,12 @@ function build(source, target) {
   console.log(`${pseudonyms.size} distinct identifiers given a pseudonym\n`);
   console.log(table('Replacements', replaced, [...kinds].sort()));
 }
+
+// Where the results are published; goes under the opening paragraph of the README.
+const README_RESULTS = `The results: [the full report](https://cyrkumfleks.pl/en/reports/coding-agent-design-system/) and a shorter
+[article](https://cyrkumfleks.pl/en/articles/coding-agents-design-system/) ([po polsku](https://cyrkumfleks.pl/artykuly/agenci-ai-design-system/)). Their sources and the tools that build them
+are in \`report/\`.
+`;
 
 const README_SECTIONS = `## Redaction
 
@@ -279,9 +287,11 @@ and the findings are commits of the design system and of the starter project.
 ## Licence
 
 The code is under the MIT licence, see \`LICENSE\`: \`harness/\`, \`subject/\`, \`controls/\`,
-\`overlays/\`, and the scripts and package sources an experiment keeps beside its \`plan.json\`.
+\`overlays/\`, \`report/tools/\`, and the scripts and package sources an experiment keeps beside its
+\`plan.json\`.
 The protocol, the journal, the findings, the ledger, the tasks and everything under
-\`experiments/*/runs/\`, with the analyses built from it, are under
+\`experiments/*/runs/\`, with the analyses built from it, and the texts, figures and screenshots of
+\`report/\`, are under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The records of a session quote what the agent read and ran: files of npm packages, output of

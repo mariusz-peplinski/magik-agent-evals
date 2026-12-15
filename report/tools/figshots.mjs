@@ -1,0 +1,23 @@
+// Screenshots of every figure of a built page, for a visual check. node tools/figshots.mjs <evals repo> <html> <out dir> [width] [light]
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+import { mkdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const [evals, html, out, width = '1100', theme = 'dark'] = process.argv.slice(2);
+const { chromium } = createRequire(join(resolve(evals), 'package.json'))('playwright');
+mkdirSync(out, { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: +width, height: 900 }, deviceScaleFactor: 1 });
+const errors = [];
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', (e) => errors.push(String(e)));
+await page.goto(pathToFileURL(resolve(html)).href);
+if (theme === 'light') await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+await page.waitForTimeout(500);
+await page.screenshot({ path: join(out, `top-${width}-${theme}.png`) });
+const figs = await page.$$('figure');
+let i = 0;
+for (const f of figs) await f.screenshot({ path: join(out, `fig-${String(++i).padStart(2, '0')}-${width}-${theme}.png`) });
+const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth ? [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 5).map((e) => e.className || e.tagName) : []);
+console.log(`${figs.length} figures; console errors: ${errors.length ? errors.join(' | ') : 'none'}; overflow: ${JSON.stringify(overflow)}; words: ${await page.evaluate(() => document.querySelector('article').innerText.split(/\s+/).length)}`);
+await browser.close();
