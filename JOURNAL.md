@@ -1240,3 +1240,32 @@ So the sessions of the study ran at the CLI's default, `medium`, and that defaul
 taken from the user's settings or from the session that ran the harness. Effort was not a
 variable. The model that complied most spent the most thinking tokens; that is a description
 of three models, not a result about thinking.
+
+### 15:50 The public copy; the medians of 01:34 corrected; a count on kept end states
+
+- **Publication.** The repository is published as a redacted copy built by
+  `harness/redact-for-publication.mjs` (README, "Redaction"). The copy starts a history of its
+  own; `HISTORY.md` lists the commits of the working repository.
+- **Cost.** Every session ran on a flat-rate subscription of the command-line client. `costUsd`
+  in the ledger and every USD figure in the findings is the API-equivalent cost that the client
+  reports at list prices. Nothing was billed per token.
+- **Correction to the entry of 01:34.** For a group with an even number of sessions that entry
+  gives the lower of the two middle values and calls it the median. The medians of thinking
+  tokens per session are:
+
+  | Conflict tasks | Haiku | Sonnet | Opus |
+  | --- | ---: | ---: | ---: |
+  | Package only | 648 (8 sessions) | 332 (30) | 817 (8) |
+  | Four-line pointer | 2718.5 (8) | 524.5 (10) | 501.5 (8) |
+  | Block | 3650 (8) | 294 (10) | 513.5 (8) |
+
+  Over all sessions with a result: Sonnet 296 (697), Opus 606 (40), Haiku 2718.5 (40). The
+  order of the models in every row is the one the entry gave. `harness/thinking-tokens.mjs`
+  prints these figures.
+- **A count after the fact: how the big number of `stat-cards` got its size.**
+  `harness/check-type-usage.mjs` reads the kept end states. In the control cell of experiment 11
+  (released package and block, 60 runs), 45 runs use `Text` and set no `font-size` of their own,
+  and none of them has the fault of finding 18. The other 15 set `font-size: var(--mg-text-*)` in
+  a class of their own, in a rule with no `line-height` and no `font` shorthand; they are the 15
+  failures of the cell. Nine of the 15 set `var(--mg-font-mono)` in the same rule. No variant of
+  `Text` gives Mono at a display size (`mono` is 12.5px). Not planned; a description.

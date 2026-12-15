@@ -7,7 +7,11 @@ around it, and what does each part cost?
 - `PROTOCOL.md`: the question, the variants, the outcomes and the analysis plan, written before
   the first scored session. Changes are appended as dated amendments.
 - `JOURNAL.md`: the lab notebook, in order of time: what was run, what was seen, what was decided.
-- `LEDGER.csv`: one line per agent session, whatever it was for.
+- `LEDGER.csv`: one line per agent session, whatever it was for: the 780 sessions of the study and
+  22 probe sessions of the day after (rows 781 to 802, entered by hand with one time). `costUsd`
+  is the API-equivalent cost that the command-line client reports at list prices; the sessions ran
+  on a flat-rate subscription. `fiveHour` and `sevenDay` are the shares of that subscription's
+  usage windows in use, as the session reported them.
 - `subject/`: the project the agent works in (a frozen copy of `magik-starter`).
 - `variants.json`, `tasks/`: what is varied and what is asked.
 - `harness/`: `run.mjs` runs an experiment; `lib/score.mjs` scores a run; `accept/` holds the
@@ -18,8 +22,8 @@ around it, and what does each part cost?
 ```sh
 npm install && (cd subject && npm install)
 node harness/run.mjs experiments/X0-pipeline --agent "node harness/fake/noop.mjs"   # no API
-node harness/run.mjs experiments/E1-setup-ladder --dry-run
-node harness/analyze.mjs experiments/E1-setup-ladder
+node harness/run.mjs experiments/E1-where-knowledge-lives --dry-run
+node harness/analyze.mjs experiments/E1-where-knowledge-lives
 ```
 
 ## Redaction
